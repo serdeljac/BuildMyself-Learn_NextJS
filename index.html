@@ -1,0 +1,2504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MarketMap Build Guide</title>
+<meta name="description" content="Step-by-step guide to learning Next.js, from first page to intermediate, by building MarketMap, a farmers' market guide for Metro Vancouver.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bar g"><div class="w">
+  <a class="mark x" href="#top">MarketMap</a>
+  <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+  <span class="count" id="barCount">0/59</span>
+  <a class="next" data-next href="#s0-1"><span class="nn">Next: 0.1</span><span class="nt"> Install the tools</span></a>
+</div></div>
+
+<header class="top g" id="top"><div class="w">
+  <div>
+    <h1 class="x">MarketMap build guide</h1>
+    <p class="lede">Learn Next.js from your first page to intermediate by building a farmers' market guide for Metro Vancouver, one checked step at a time. You write every line. This page says what to build next, what Next.js is doing underneath, and how to know it works.</p>
+    <p class="lede">14 phases, 59 steps. Most steps take one to three hours, so at 8 to 10 hours a week the whole build is about three months. Ticks are saved in this browser only.</p>
+  </div>
+  <div class="score">
+    <div class="big x"><span id="doneN">0</span><small>of <span data-total>59</span> steps</small></div>
+    <div class="btns">
+      <a class="btn primary" data-next href="#s0-1">Continue at <span class="nn2">&nbsp;0.1</span></a>
+      <button class="btn" id="reset" type="button">Reset ticks</button>
+    </div>
+  </div>
+</div></header>
+
+<nav class="routeband g" aria-label="Phases"><div class="w">
+<ol class="route">
+  <li data-p="0"><a href="#p0"><i class="dot"></i><span class="n x">0</span><span class="t">Set-up</span><span class="c"></span></a></li>
+  <li data-p="1"><a href="#p1"><i class="dot"></i><span class="n x">1</span><span class="t">First app</span><span class="c"></span></a></li>
+  <li data-p="2"><a href="#p2"><i class="dot"></i><span class="n x">2</span><span class="t">Routing</span><span class="c"></span></a></li>
+  <li data-p="3"><a href="#p3"><i class="dot"></i><span class="n x">3</span><span class="t">Server &amp; client</span><span class="c"></span></a></li>
+  <li data-p="4"><a href="#p4"><i class="dot"></i><span class="n x">4</span><span class="t">Database</span><span class="c"></span></a></li>
+  <li data-p="5"><a href="#p5"><i class="dot"></i><span class="n x">5</span><span class="t">Streaming</span><span class="c"></span></a></li>
+  <li data-p="6"><a href="#p6"><i class="dot"></i><span class="n x">6</span><span class="t">Forms</span><span class="c"></span></a></li>
+  <li data-p="7"><a href="#p7"><i class="dot"></i><span class="n x">7</span><span class="t">Login</span><span class="c"></span></a></li>
+  <li data-p="8"><a href="#p8"><i class="dot"></i><span class="n x">8</span><span class="t">Members</span><span class="c"></span></a></li>
+  <li data-p="9"><a href="#p9"><i class="dot"></i><span class="n x">9</span><span class="t">Caching</span><span class="c"></span></a></li>
+  <li data-p="10"><a href="#p10"><i class="dot"></i><span class="n x">10</span><span class="t">Beyond pages</span><span class="c"></span></a></li>
+  <li data-p="11"><a href="#p11"><i class="dot"></i><span class="n x">11</span><span class="t">Tests</span><span class="c"></span></a></li>
+  <li data-p="12"><a href="#p12"><i class="dot"></i><span class="n x">12</span><span class="t">Deploy</span><span class="c"></span></a></li>
+  <li data-p="13"><a href="#p13"><i class="dot"></i><span class="n x">13</span><span class="t">Finish</span><span class="c"></span></a></li>
+</ol>
+</div></nav>
+
+<section class="band g"><div class="w two">
+  <div>
+    <h2 class="x">One app instead of two</h2>
+    <p>RouteDesk splits the work in two: React runs in the browser and asks an Express API for JSON. Next.js closes that gap. Components run on the server and read the database themselves, forms call functions that run on the server, and the browser gets finished HTML plus only the JavaScript the interactive parts need.</p>
+    <p>So for your own pages there's no REST layer to design. You'll still write a few HTTP endpoints in phase 10, but only where someone outside the app needs one: a public JSON feed, a calendar file, a webhook.</p>
+    <p>What carries over: React, TypeScript, SQL, Zod, testing and deploys. What's new is two questions you'll answer for every piece of code: <b>where does this run</b>, and <b>how long may this result be cached</b>. Answering those well is most of what "intermediate Next.js" means, and most of what interviewers ask.</p>
+    <p class="mute">You don't need RouteDesk finished first. If React still feels new, step 0.2 says what to brush up. Written for Next.js 16.5, with Cache Components on, which is the default for new apps. React's own docs recommend starting new apps with a framework, and Next.js is the first one they list.</p>
+  </div>
+  <div class="skills" role="table" aria-label="Where the guide spends its steps">
+    <div class="sk h" role="row"><span role="columnheader">Topic and the phases that teach it</span><span role="columnheader">Steps that practise it (of 59)</span><span role="columnheader"></span></div>
+    <div class="sk" role="row"><span class="nm" role="cell">Caching and rendering<small>use cache, tags, static shell. Phases 1, 4, 5, 7 to 10</small></span><span class="barw" role="cell"><i style="width:27%"></i></span><span class="v" role="cell">16</span></div>
+    <div class="sk" role="row"><span class="nm" role="cell">Server and Client Components<small>Phases 3, 5, 7, 8, 10, 11</small></span><span class="barw" role="cell"><i style="width:22%"></i></span><span class="v" role="cell">13</span></div>
+    <div class="sk" role="row"><span class="nm" role="cell">Data with Drizzle and PostgreSQL<small>Phases 4 to 8</small></span><span class="barw" role="cell"><i style="width:22%"></i></span><span class="v" role="cell">13</span></div>
+    <div class="sk" role="row"><span class="nm" role="cell">Forms and Server Actions<small>Phases 6, 7, 8</small></span><span class="barw" role="cell"><i style="width:19%"></i></span><span class="v" role="cell">11</span></div>
+    <div class="sk" role="row"><span class="nm" role="cell">Login, roles and proxy<small>Phases 7 and 8</small></span><span class="barw" role="cell"><i style="width:17%"></i></span><span class="v" role="cell">10</span></div>
+    <div class="sk" role="row"><span class="nm" role="cell">Routing, layouts and metadata<small>Phases 1, 2, 3, 7, 10</small></span><span class="barw" role="cell"><i style="width:15%"></i></span><span class="v" role="cell">9</span></div>
+    <div class="sk" role="row"><span class="nm" role="cell">Streaming, loading and errors<small>Phases 3, 5, 7, 9, 10</small></span><span class="barw" role="cell"><i style="width:12%"></i></span><span class="v" role="cell">7</span></div>
+    <div class="sk" role="row"><span class="nm" role="cell">Route handlers and SEO files<small>Phases 2 and 10</small></span><span class="barw" role="cell"><i style="width:8%"></i></span><span class="v" role="cell">5</span></div>
+    <div class="sk" role="row"><span class="nm" role="cell">Automated testing<small>Phases 11 and 12</small></span><span class="barw" role="cell"><i style="width:8%"></i></span><span class="v" role="cell">5</span></div>
+    <div class="sk" role="row"><span class="nm" role="cell">Deploy and CI<small>Phase 12</small></span><span class="barw" role="cell"><i style="width:5%"></i></span><span class="v" role="cell">3</span></div>
+  </div>
+</div></section>
+
+<section class="band g"><div class="w two">
+  <div>
+    <h2 class="x">A market guide you'd actually use</h2>
+    <p>MarketMap answers a Saturday morning question: which farmers' markets are open, who's selling there, and how do I get there? Visitors browse and filter markets and see them on a map. Members save favourites and write reviews. Organisers edit their own market's hours and vendor list, and the public page updates the moment they save.</p>
+    <p>That mix is what Next.js is built for: pages that are the same for everyone and can be served instantly, small parts that depend on who's signed in, and forms that change data. Every Next.js job you'd apply for has the same mix, whether it's a shop, a dashboard or a marketing site.</p>
+    <p class="mute">The markets are invented, placed in real neighbourhoods. Real names, hours and seasons change, and your demo shouldn't be wrong about a real business.</p>
+    <div class="arch" aria-label="How the parts talk">
+      <div class="box"><b>Browser</b><span>Client Components: map, filters, save button, forms</span></div>
+      <div class="arrow">HTML, RSC payload, Server Actions</div>
+      <div class="box"><b>Next.js server</b><span>Server Components, Server Actions, Route Handlers, proxy</span></div>
+      <div class="arrow">SQL via Drizzle</div>
+      <div class="box"><b>PostgreSQL</b><span>markets, vendors, reviews, favourites, users</span></div>
+    </div>
+    <p class="stack"><b>Also:</b> TypeScript everywhere, Tailwind CSS, Zod, Better Auth, react-leaflet, Vitest, React Testing Library, Playwright, GitHub Actions, Vercel, Neon.</p>
+  </div>
+  <div class="screens">
+    <div class="scr"><div><span class="who">Visitor</span><b>Home</b></div><span>Markets open today, with an "Open now" badge worked out from Vancouver time, plus a few featured markets.</span></div>
+    <div class="scr"><div><span class="who">Visitor</span><b>Markets</b></div><span>Every market, filtered by day and area. The filters live in the URL, so a filtered list can be shared or bookmarked.</span></div>
+    <div class="scr"><div><span class="who">Visitor</span><b>Market page</b></div><span>Photo, schedule, season, address, vendors and reviews. Opening a vendor shows a modal that's also a real page.</span></div>
+    <div class="scr"><div><span class="who">Visitor</span><b>Map</b></div><span>All markets as dots on a Leaflet map, each linking to its page.</span></div>
+    <div class="scr"><div><span class="who">Member</span><b>Saved and reviews</b></div><span>A Save button that responds at once and rolls back if the server says no, a review form, and a page of your saved markets.</span></div>
+    <div class="scr"><div><span class="who">Organiser</span><b>My market</b></div><span>Edit hours, season and description, add and remove vendors. Changes show on the public page straight away.</span></div>
+    <div class="scr"><div><span class="who">Everyone</span><b>Sign in</b></div><span>Email and password, with the demo logins printed on the page so a recruiter can try each role.</span></div>
+  </div>
+</div></section>
+
+<main class="guide g"><div class="w">
+<nav class="toc" aria-label="Contents"><ol>
+  <li><a href="#p0"><span class="k">0</span><span>Set-up and rules</span><span class="c"></span></a></li>
+  <li><a href="#p1"><span class="k">1</span><span>Your first app</span><span class="c"></span></a></li>
+  <li><a href="#p2"><span class="k">2</span><span>Routing and layouts</span><span class="c"></span></a></li>
+  <li><a href="#p3"><span class="k">3</span><span>Server and Client Components</span><span class="c"></span></a></li>
+  <li><a href="#p4"><span class="k">4</span><span>Database</span><span class="c"></span></a></li>
+  <li><a href="#p5"><span class="k">5</span><span>Streaming and errors</span><span class="c"></span></a></li>
+  <li><a href="#p6"><span class="k">6</span><span>Forms and Server Actions</span><span class="c"></span></a></li>
+  <li><a href="#p7"><span class="k">7</span><span>Login and roles</span><span class="c"></span></a></li>
+  <li><a href="#p8"><span class="k">8</span><span>Members and organisers</span><span class="c"></span></a></li>
+  <li><a href="#p9"><span class="k">9</span><span>Caching, in depth</span><span class="c"></span></a></li>
+  <li><a href="#p10"><span class="k">10</span><span>Beyond pages</span><span class="c"></span></a></li>
+  <li><a href="#p11"><span class="k">11</span><span>Testing</span><span class="c"></span></a></li>
+  <li><a href="#p12"><span class="k">12</span><span>Deploy and CI</span><span class="c"></span></a></li>
+  <li><a href="#p13"><span class="k">13</span><span>Portfolio finish</span><span class="c"></span></a></li>
+</ol></nav>
+
+<div class="phases">
+
+<!-- ============ PHASE 0 ============ -->
+<section class="phase" id="p0">
+<div class="phead"><div class="pn x">0</div><div>
+  <span class="lvl">Beginner</span>
+  <h2 class="x">Set-up and rules</h2>
+  <p class="pmeta"><b>You build:</b> your tools, an honest check of the React you'll need, and the rules that keep the work yours.</p>
+  <p class="pmeta"><b>Why it matters:</b> Next.js is React plus a server. Gaps in React show up as confusing Next.js errors, so close them first.</p>
+  <p class="pc" data-pc></p>
+</div></div>
+<div class="body">
+
+<article class="step" id="s0-1">
+  <h3><span class="n">0.1</span> Install the tools</h3>
+  <p>If you set these up for RouteDesk, check the versions and move on.</p>
+  <ul>
+    <li><b>Node.js LTS</b> (24 or later) from nodejs.org. Next.js 16 needs at least 20.9.</li>
+    <li><b>Docker Desktop</b>. It runs PostgreSQL for you from phase 4.</li>
+    <li><b>Git</b> and your GitHub account.</li>
+    <li><b>VS Code</b> with the ESLint, Prettier, Tailwind CSS IntelliSense and REST Client extensions.</li>
+    <li><b>React Developer Tools</b> for your browser. It shows which components are Client Components, which matters from phase 3.</li>
+  </ul>
+  <div class="code sh"><pre><code>node -v
+npm -v
+docker --version
+docker run --rm hello-world</code></pre></div>
+  <div class="dw"><b>Done when</b><ul><li><code>node -v</code> prints v24 or later.</li><li><code>docker run --rm hello-world</code> prints "Hello from Docker!".</li></ul></div>
+  <details><summary>Stuck?</summary><p>If Docker says the engine isn't running, open Docker Desktop and wait until it says "Engine running". If it asks you to update WSL, run <code>wsl --update</code> in PowerShell as administrator, then restart.</p></details>
+  <label class="tick"><input type="checkbox" id="c0-1"> Step done</label>
+</article>
+
+<article class="step" id="s0-2">
+  <h3><span class="n">0.2</span> Check the React you need</h3>
+  <p>Answer honestly, without looking anything up. Can you:</p>
+  <ul>
+    <li>write a component that takes typed props, and render a list of them with keys?</li>
+    <li>keep a value in <code>useState</code> and change it from a button click?</li>
+    <li>say when a <code>useEffect</code> runs, and why most data loading shouldn't use one?</li>
+    <li>move state up to a parent so two children share it?</li>
+    <li>pass a component as <code>children</code>?</li>
+  </ul>
+  <p>If two or more are shaky, spend a week on react.dev's Learn section first: "Quick Start", "Thinking in React", "Describing the UI" and "Adding Interactivity". If you've done RouteDesk's phase 4, you're ready.</p>
+  <h4>What Next.js adds on top of React</h4>
+  <div class="scroll"><table>
+    <thead><tr><th>Job</th><th>Plain React (RouteDesk)</th><th>Next.js</th></tr></thead>
+    <tbody>
+      <tr><td>Routes</td><td>React Router, declared in code</td><td>Folders and files in <code>app/</code></td></tr>
+      <tr><td>Rendering</td><td>In the browser, after the JavaScript loads</td><td>On the server first, then interactive parts wake up in the browser</td></tr>
+      <tr><td>Reading data</td><td>Fetch JSON from your API, cache it with TanStack Query</td><td>Server Components query the database directly</td></tr>
+      <tr><td>Changing data</td><td>POST to an Express route</td><td>Call a Server Action from a form</td></tr>
+      <tr><td>Caching</td><td>TanStack Query in the browser</td><td><code>"use cache"</code> on the server, plus a router cache in the browser</td></tr>
+      <tr><td>Images, fonts, code splitting</td><td>You set them up</td><td>Built in</td></tr>
+    </tbody>
+  </table></div>
+  <div class="dw"><b>Done when</b><ul><li>You can tick all five questions above, or you've booked the react.dev week.</li><li>You can say in one sentence what Next.js adds to React.</li></ul></div>
+  <label class="tick"><input type="checkbox" id="c0-2"> Step done</label>
+</article>
+
+<article class="step" id="s0-3">
+  <h3><span class="n">0.3</span> Read the rules and set your pace</h3>
+  <ol>
+    <li><b>You type every line.</b> Don't paste generated code. Commands on this page have a Copy button. Code doesn't, on purpose: typing it is how it sticks.</li>
+    <li><b>AI explains and reviews.</b> Ask it why an error happens, what a concept means, or to review a file you wrote. Don't ask it to write the feature.</li>
+    <li><b>Log it.</b> Each time AI helps, add a row to <code>AI_LOG.md</code>.</li>
+    <li><b>One step, one commit.</b> Each step ends with a commit message. Push at least once a day you work.</li>
+    <li><b>Write down choices.</b> When a step says "decide", add an entry to <code>DECISIONS.md</code>.</li>
+  </ol>
+  <p><b>Watch out for old tutorials.</b> Next.js has changed a lot, and most answers online describe an older version. If a tutorial uses a <code>pages/</code> folder, <code>getServerSideProps</code>, <code>export const revalidate</code>, <code>export const dynamic</code>, <code>middleware.ts</code>, or reads <code>params.slug</code> without <code>await</code>, it's from before Next.js 16. The ideas may still help; the code won't match. The docs at nextjs.org are the source of truth, and this guide links its ideas to their pages by name.</p>
+  <p><b>How each step works:</b> read the goal, do the numbered parts, then check every line under "Done when" before you tick the box. "Your turn" means there's no sample code for that part: you've seen the pattern already. "Stuck?" opens hints, not answers. "Coming from RouteDesk" boxes compare with what you'd do in Express and plain React.</p>
+  <p><b>Pace:</b> keep applying for jobs while you build. Block the same hours each week. Two short sessions beat one long one.</p>
+  <div class="dw"><b>Done when</b><ul><li>You've put your build hours in your calendar for the next four weeks.</li></ul></div>
+  <label class="tick"><input type="checkbox" id="c0-3"> Step done</label>
+</article>
+
+</div></section>
+
+<!-- ============ PHASE 1 ============ -->
+<section class="phase" id="p1">
+<div class="phead"><div class="pn x">1</div><div>
+  <span class="lvl">Beginner</span>
+  <h2 class="x">Your first app</h2>
+  <p class="pmeta"><b>You build:</b> a Next.js app with four pages, a shared header, your own colours, and a production build you can read.</p>
+  <p class="pmeta"><b>Why it matters:</b> the file conventions are the whole routing system. Once you can read a folder tree as a list of URLs, the rest of Next.js has somewhere to hang.</p>
+  <p class="pc" data-pc></p>
+</div></div>
+<div class="body">
+
+<article class="step" id="s1-1">
+  <h3><span class="n">1.1</span> Create the app and the two logs</h3>
+  <p><code>create-next-app</code> makes the folder, installs everything and makes the first git commit.</p>
+  <div class="code sh"><pre><code>npx create-next-app@latest marketmap</code></pre></div>
+  <p>When it asks about the recommended defaults, choose <b>No, customize settings</b>, so you see each choice:</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Question</th><th>Answer</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>TypeScript</td><td>Yes</td><td>Strict TypeScript, as in RouteDesk</td></tr>
+      <tr><td>Linter</td><td>ESLint</td><td>The one most teams use</td></tr>
+      <tr><td>React Compiler</td><td>No</td><td>Learn what it saves you first; it's a stretch goal</td></tr>
+      <tr><td>Tailwind CSS</td><td>Yes</td><td>Most Next.js teams use it, and you already know the CSS underneath</td></tr>
+      <tr><td><code>src/</code> directory</td><td>No</td><td>The default; paths in this guide assume it</td></tr>
+      <tr><td>Cache Components</td><td>Yes</td><td>The current caching model. Phases 4 and 9 depend on it</td></tr>
+      <tr><td>Customize the import alias</td><td>No</td><td>Keep <code>@/*</code></td></tr>
+      <tr><td>AGENTS.md</td><td>Yes</td><td>Tells coding agents how to find up-to-date Next.js docs, so AI explanations match your version</td></tr>
+      <tr><td>Agent feedback</td><td>No</td><td>Not needed for learning</td></tr>
+    </tbody>
+  </table></div>
+  <div class="code sh"><pre><code>cd marketmap
+npm run dev</code></pre></div>
+  <p>Open http://localhost:3000 and you'll see the starter page. Now make a <b>public</b> repo called <code>marketmap</code> on github.com, with no README, and add two files at the project root:</p>
+  <div class="code"><div class="file">AI_LOG.md</div><pre><code># AI log
+
+I write MarketMap's code. I use Claude to explain errors and concepts
+and to review code I've written. It doesn't write features.
+
+| Date | What I asked | What I changed after |
+|---|---|---|
+| 2026-12-07 | What does the ○ in the build output mean? | Nothing. It means the page was prerendered as static HTML. |</code></pre></div>
+  <div class="code"><div class="file">DECISIONS.md</div><pre><code># Decisions
+
+## 001: Cache Components on from the start
+- Context: new apps get it by default. Older tutorials use
+  `export const revalidate` and `export const dynamic` instead.
+- Decision: keep it on and follow the current docs.
+- Why: it's one caching model, and it's where Next.js is going.
+- Trade-off: many tutorials and answers online don't apply as written.</code></pre></div>
+  <p>Open <code>.gitignore</code> and find <code>.env*</code>. It keeps secrets out of git, but it would also hide the <code>.env.example</code> you'll commit in phase 4. Add this line under it:</p>
+  <div class="code"><div class="file">.gitignore (add)</div><pre><code>!.env.example
+!.env.test</code></pre></div>
+  <div class="code sh"><pre><code>git add .
+git commit -m "Add AI log and decision log"
+git branch -M main
+git remote add origin https://github.com/serdeljac/marketmap.git
+git push -u origin main</code></pre></div>
+  <div class="dw"><b>Done when</b><ul><li>The starter page shows at http://localhost:3000.</li><li>The repo is public on GitHub with two commits: the one <code>create-next-app</code> made and yours.</li></ul></div>
+  <details><summary>Stuck?</summary><p>No git repo was made? <code>create-next-app</code> skips <code>git init</code> when the folder is already inside one. Run <code>git init</code> yourself, then commit. Port 3000 busy (RouteDesk's API uses it)? Stop the other server, or run <code>npm run dev -- -p 3001</code> for now.</p></details>
+  <label class="tick"><input type="checkbox" id="c1-1"> Step done</label>
+</article>
+
+<article class="step" id="s1-2">
+  <h3><span class="n">1.2</span> Tour the files and clear the template</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>File</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>app/layout.tsx</code></td><td>The root layout. Wraps every page, holds <code>&lt;html&gt;</code> and <code>&lt;body&gt;</code>, loads the fonts and sets the default page title.</td></tr>
+      <tr><td><code>app/page.tsx</code></td><td>The page at <code>/</code>. A file called <code>page.tsx</code> is what makes a folder a URL.</td></tr>
+      <tr><td><code>app/globals.css</code></td><td>Tailwind and your global styles.</td></tr>
+      <tr><td><code>public/</code></td><td>Files served as they are: <code>public/logo.png</code> is at <code>/logo.png</code>.</td></tr>
+      <tr><td><code>next.config.ts</code></td><td>Next.js settings. Yours has <code>cacheComponents: true</code>.</td></tr>
+      <tr><td><code>AGENTS.md</code></td><td>Notes for coding agents. Read it once.</td></tr>
+      <tr><td><code>tsconfig.json</code></td><td>Find <code>"@/*": ["./*"]</code>: <code>@/components/x</code> means <code>./components/x</code> from the project root.</td></tr>
+      <tr><td><code>next-env.d.ts</code></td><td>Generated. Don't edit it.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="code"><div class="file">next.config.ts (yours may have more; leave it)</div><pre><code>import type { NextConfig } from 'next';
+
+const nextConfig: NextConfig = {
+  cacheComponents: true,
+  partialPrefetching: true,
+};
+
+export default nextConfig;</code></pre></div>
+  <ol>
+    <li>Delete the starter SVGs in <code>public/</code>.</li>
+    <li>Replace <code>app/page.tsx</code> with the sample. <code>className</code> values are Tailwind classes.</li>
+    <li>Every route file is called <code>page.tsx</code>, so VS Code tabs get confusing fast. Add the labels file below so each tab shows its folder.</li>
+  </ol>
+  <div class="code"><div class="file">app/page.tsx</div><pre><code>export default function HomePage() {
+  return (
+    &lt;main className="mx-auto max-w-5xl px-4 py-12"&gt;
+      &lt;h1 className="text-4xl font-bold"&gt;MarketMap&lt;/h1&gt;
+      &lt;p className="mt-3 text-lg"&gt;
+        Farmers markets in Metro Vancouver: who is open, who is selling, and where.
+      &lt;/p&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+  <div class="code"><div class="file">.vscode/settings.json</div><pre><code>{
+  "workbench.editor.customLabels.patterns": {
+    "**/app/**/page.tsx": "${dirname(1)}/${dirname} - page.tsx",
+    "**/app/**/layout.tsx": "${dirname(1)}/${dirname} - layout.tsx",
+    "**/app/**/route.ts": "${dirname(1)}/${dirname} - route.ts"
+  }
+}</code></pre></div>
+  <div class="dw"><b>Done when</b><ul><li>The home page shows "MarketMap" and your sentence, and nothing from the template.</li><li><code>npm run lint</code> passes.</li></ul></div>
+  <details><summary>Stuck?</summary><p>ESLint says an apostrophe "can be escaped"? In JSX text, <code>'</code> trips the <code>react/no-unescaped-entities</code> rule. Write <code>&amp;apos;</code>, use a curly ’, or reword. That's why the sample says "who is open".</p></details>
+  <p class="cm">Commit: <code>Clear the starter template</code></p>
+  <label class="tick"><input type="checkbox" id="c1-2"> Step done</label>
+</article>
+
+<article class="step" id="s1-3">
+  <h3><span class="n">1.3</span> Add pages and a shared header</h3>
+  <p>A folder with a <code>page.tsx</code> is a URL. Make three placeholder pages, each a component that returns a heading:</p>
+  <div class="scroll"><table>
+    <thead><tr><th>File</th><th>URL</th></tr></thead>
+    <tbody>
+      <tr><td><code>app/markets/page.tsx</code></td><td><code>/markets</code></td></tr>
+      <tr><td><code>app/map/page.tsx</code></td><td><code>/map</code></td></tr>
+      <tr><td><code>app/about/page.tsx</code></td><td><code>/about</code></td></tr>
+    </tbody>
+  </table></div>
+  <p>Then write the header and render it in <code>app/layout.tsx</code>, just above <code>{children}</code>.</p>
+  <div class="code"><div class="file">components/site-header.tsx</div><pre><code>import Link from 'next/link';
+
+export function SiteHeader() {
+  return (
+    &lt;header className="border-b"&gt;
+      &lt;nav className="mx-auto flex max-w-5xl items-center gap-6 px-4 py-3"&gt;
+        &lt;Link href="/" className="font-bold"&gt;MarketMap&lt;/Link&gt;
+        &lt;Link href="/markets"&gt;Markets&lt;/Link&gt;
+        &lt;Link href="/map"&gt;Map&lt;/Link&gt;
+        &lt;Link href="/about"&gt;About&lt;/Link&gt;
+      &lt;/nav&gt;
+    &lt;/header&gt;
+  );
+}</code></pre></div>
+  <h4>See what a layout does</h4>
+  <ol>
+    <li>Add a temporary <code>&lt;input placeholder="Type here, then click Markets" /&gt;</code> to the header. Type in it, then click through the links. The text stays: the layout isn't rebuilt on navigation, only the page inside it changes.</li>
+    <li>Now change one link to a plain <code>&lt;a href="/about"&gt;</code> and click it. The text is gone and the Network tab shows a whole new document. <code>Link</code> swaps the page without a reload, and fetches pages it expects you to visit before you click.</li>
+    <li>Put the <code>Link</code> back and delete the input.</li>
+  </ol>
+  <div class="from"><b>Coming from RouteDesk</b>React Router declares routes in code. Here the folder tree is the route table, and there's nothing to register.</div>
+  <div class="dw"><b>Done when</b><ul><li>All four pages load from the header links without a full reload.</li><li><code>/nope</code> shows the built-in 404 page.</li></ul></div>
+  <p class="cm">Commit: <code>Add pages and a shared header</code></p>
+  <label class="tick"><input type="checkbox" id="c1-3"> Step done</label>
+</article>
+
+<article class="step" id="s1-4">
+  <h3><span class="n">1.4</span> Style it, then build it</h3>
+  <p>Tailwind 4 is set up in CSS, not in a config file. Keep the first line of <code>app/globals.css</code>, replace the rest with your own colours, and use them as classes like <code>bg-leaf</code> and <code>text-ink</code>.</p>
+  <div class="code"><div class="file">app/globals.css</div><pre><code>@import "tailwindcss";
+
+@theme {
+  --color-leaf: #2f6b3a;
+  --color-leaf-soft: #e7f1e8;
+  --color-ink: #1d1f1c;
+  --color-sun: #f2b636;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+}
+
+body {
+  @apply bg-white text-ink;
+}</code></pre></div>
+  <p>The second block says <code>inline</code> because its value points at another variable, one that <code>next/font</code> sets on <code>&lt;body&gt;</code>. The Geist font comes from <code>next/font/google</code> in <code>layout.tsx</code>. Next.js downloads it at build time and serves it from your own domain, so there's no request to Google from the visitor's browser. Style the header and home page until you like them, but don't spend more than an hour: the look can grow with the app.</p>
+  <h4>Build it like production does</h4>
+  <div class="code sh"><pre><code>npm run build
+npm run start</code></pre></div>
+  <p>Read the table <code>next build</code> prints. Each route has a symbol, and the legend under the table says what it means. Right now every page should show <b>○ (Static)</b>: the HTML was made once, at build time, and every visitor gets the same file. That's the default whenever a page doesn't need anything from the request. In later phases you'll watch pages change symbol, and phase 9 is about reading this table well.</p>
+  <div class="dw"><b>Done when</b><ul><li>The build passes and every page is ○.</li><li><code>npm run start</code> serves the built app at port 3000 (stop <code>dev</code> first).</li><li>You can say the difference between <code>npm run dev</code> and <code>npm run build</code> + <code>start</code>.</li></ul></div>
+  <details><summary>Stuck?</summary><p>Colours not applying? The class name comes from the variable: <code>--color-leaf</code> becomes <code>bg-leaf</code>, <code>text-leaf</code>, <code>border-leaf</code>. Restart <code>dev</code> after editing <code>@theme</code> if the IntelliSense extension doesn't pick them up.</p></details>
+  <p class="cm">Commit: <code>Add the MarketMap colours and check the build</code></p>
+  <label class="tick"><input type="checkbox" id="c1-4"> Step done</label>
+</article>
+
+<p class="ia"><b>In an interview:</b> "What happens when you run <code>next build</code>?" It compiles the app, then prerenders every page it can into static HTML, and lists each route with how it'll be served. Static pages cost nothing per visit, so the goal is to keep as much static as you honestly can.</p>
+</div></section>
+
+<!-- ============ PHASE 2 ============ -->
+<section class="phase" id="p2">
+<div class="phead"><div class="pn x">2</div><div>
+  <span class="lvl">Beginner</span>
+  <h2 class="x">Routing and layouts</h2>
+  <p class="pmeta"><b>You build:</b> a markets list, a page per market from a dynamic route, route groups, optimised photos and proper titles.</p>
+  <p class="pmeta"><b>Why it matters:</b> dynamic routes, layouts and metadata are in every Next.js codebase. Working from a plain TypeScript array first means you learn routing without a database in the way.</p>
+  <p class="pc" data-pc></p>
+</div></div>
+<div class="body">
+
+<article class="step" id="s2-1">
+  <h3><span class="n">2.1</span> Sample data and the markets list</h3>
+  <p>Start with a typed array. In phase 4 the same file becomes the seed for the database, so the work isn't thrown away.</p>
+  <div class="code"><div class="file">lib/sample-markets.ts</div><pre><code>export type SampleMarket = {
+  slug: string;
+  name: string;
+  area: string;
+  address: string;
+  lat: number;
+  lng: number;
+  dayOfWeek: number; // 0 is Sunday, 6 is Saturday
+  opensAt: string; // '09:00', Vancouver time
+  closesAt: string;
+  seasonal: boolean; // true: May to October only
+  description: string;
+  photo: string; // '/markets/metrotown.jpg'
+  vendors: string[];
+};
+
+export const sampleMarkets: SampleMarket[] = [
+  {
+    slug: 'metrotown-saturday',
+    name: 'Metrotown Saturday Market',
+    area: 'Burnaby',
+    address: '4700 Kingsway, Burnaby',
+    lat: 49.2276,
+    lng: -123.0076,
+    dayOfWeek: 6,
+    opensAt: '09:00',
+    closesAt: '14:00',
+    seasonal: false,
+    description: 'A year-round Saturday market with produce, bakers and hot food.',
+    photo: '/markets/metrotown.jpg',
+    vendors: ['Fraser Valley Greens', 'Kingsway Bakehouse', 'Two Rivers Honey'],
+  },
+];</code></pre></div>
+  <p><b>Your turn:</b> add seven more, one per area below, with invented names and addresses. Mix the days: mostly Saturday and Sunday, plus one Wednesday afternoon market (15:00 to 19:00). Make about half seasonal.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Area</th><th>Lat</th><th>Lng</th></tr></thead>
+    <tbody>
+      <tr><td>Burnaby, Metrotown</td><td>49.2276</td><td>-123.0076</td></tr>
+      <tr><td>Vancouver, Kitsilano</td><td>49.2684</td><td>-123.1683</td></tr>
+      <tr><td>Richmond Centre</td><td>49.1666</td><td>-123.1336</td></tr>
+      <tr><td>Surrey City Centre</td><td>49.1913</td><td>-122.8490</td></tr>
+      <tr><td>Coquitlam Centre</td><td>49.2838</td><td>-122.7932</td></tr>
+      <tr><td>New Westminster</td><td>49.2057</td><td>-122.9110</td></tr>
+      <tr><td>North Vancouver, Lonsdale</td><td>49.3200</td><td>-123.0724</td></tr>
+      <tr><td>Langley City</td><td>49.1044</td><td>-122.6600</td></tr>
+    </tbody>
+  </table></div>
+  <div class="code"><div class="file">lib/days.ts</div><pre><code>export const DAY_NAMES = [
+  'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday',
+] as const;</code></pre></div>
+  <p><b>Your turn:</b> make <code>app/markets/page.tsx</code> list every market as a card: name as a <code>Link</code> to <code>/markets/{slug}</code>, then area, day and hours, like "Burnaby · Saturdays 09:00 to 14:00".</p>
+  <div class="dw"><b>Done when</b><ul><li><code>/markets</code> lists eight markets, each with a working-looking link (the target 404s until the next step).</li><li>The page has no <code>"use client"</code> and no <code>useEffect</code>: it's a plain function that returns JSX.</li></ul></div>
+  <p class="cm">Commit: <code>List the sample markets</code></p>
+  <label class="tick"><input type="checkbox" id="c2-1"> Step done</label>
+</article>
+
+<article class="step" id="s2-2">
+  <h3><span class="n">2.2</span> A page for every market</h3>
+  <p>Square brackets make a dynamic segment: <code>app/markets/[slug]/page.tsx</code> handles <code>/markets/anything</code>, and the matched text arrives as <code>params.slug</code>.</p>
+  <div class="code"><div class="file">app/markets/[slug]/page.tsx</div><pre><code>import { notFound } from 'next/navigation';
+import { DAY_NAMES } from '@/lib/days';
+import { sampleMarkets } from '@/lib/sample-markets';
+
+export function generateStaticParams() {
+  return sampleMarkets.map((m) =&gt; ({ slug: m.slug }));
+}
+
+export default async function MarketPage(props: PageProps&lt;'/markets/[slug]'&gt;) {
+  const { slug } = await props.params;
+  const market = sampleMarkets.find((m) =&gt; m.slug === slug);
+  if (!market) notFound();
+
+  return (
+    &lt;main className="mx-auto max-w-3xl px-4 py-10"&gt;
+      &lt;p className="text-sm text-leaf"&gt;{market.area}&lt;/p&gt;
+      &lt;h1 className="text-4xl font-bold"&gt;{market.name}&lt;/h1&gt;
+      &lt;p className="mt-2"&gt;
+        {DAY_NAMES[market.dayOfWeek]}s, {market.opensAt} to {market.closesAt}
+      &lt;/p&gt;
+      &lt;p className="mt-6"&gt;{market.description}&lt;/p&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+  <h4>Three things to understand</h4>
+  <ul>
+    <li><b><code>params</code> is a Promise.</b> Next.js can start rendering before it knows everything about the request, so request values arrive as promises you <code>await</code>. Tutorials that read <code>params.slug</code> directly are from before Next.js 15.</li>
+    <li><b><code>PageProps&lt;'/markets/[slug]'&gt;</code></b> is a type Next.js writes for you from your folders, so <code>slug</code> is typed. It appears after <code>npm run dev</code> or <code>npm run build</code> has run once; <code>npx next typegen</code> makes it on its own.</li>
+    <li><b><code>generateStaticParams</code></b> lists the slugs to build ahead of time. Without it, Next.js can't know which markets exist until someone asks.</li>
+  </ul>
+  <p><b>Your turn:</b> make <code>app/not-found.tsx</code>, a friendly 404 with a link back to <code>/markets</code>. <code>notFound()</code> shows it.</p>
+  <div class="dw"><b>Done when</b><ul><li>Every card on <code>/markets</code> opens its market.</li><li><code>/markets/nope</code> shows your 404 page with a 404 status in the Network tab.</li><li><code>npm run build</code> lists each market slug under <code>/markets/[slug]</code>, marked as prerendered.</li></ul></div>
+  <details><summary>Stuck?</summary><p>"Cannot find name 'PageProps'": start <code>npm run dev</code> once, or run <code>npx next typegen</code>, then reload VS Code's TypeScript server (Ctrl+Shift+P, "Restart TS Server").</p></details>
+  <p class="cm">Commit: <code>Add a page per market</code></p>
+  <label class="tick"><input type="checkbox" id="c2-2"> Step done</label>
+</article>
+
+<article class="step" id="s2-3">
+  <h3><span class="n">2.3</span> Route groups and nested layouts</h3>
+  <p>In phase 7 the sign-in pages need a plain centred layout, without the site header. A folder in brackets, a <b>route group</b>, lets two sets of pages have different layouts without changing their URLs.</p>
+  <div class="code"><pre><code>app/
+  layout.tsx          html, body, fonts. Nothing visible.
+  not-found.tsx
+  (site)/
+    layout.tsx        header + footer around the public pages
+    page.tsx          /
+    about/page.tsx    /about
+    map/page.tsx      /map
+    markets/...       /markets and /markets/[slug]</code></pre></div>
+  <div class="code sh"><pre><code>mkdir "app/(site)"
+git mv app/page.tsx "app/(site)/page.tsx"
+git mv app/about app/map app/markets "app/(site)/"</code></pre></div>
+  <ol>
+    <li>Move <code>&lt;SiteHeader /&gt;</code> out of the root layout and into a new <code>app/(site)/layout.tsx</code>, which returns the header, a <code>&lt;div className="flex-1"&gt;{children}&lt;/div&gt;</code> and a small footer.</li>
+    <li>The root layout keeps <code>&lt;html&gt;</code>, <code>&lt;body&gt;</code> and the fonts, nothing else.</li>
+  </ol>
+  <p>Layouts nest: a page inside <code>(site)</code> is wrapped by its layout, which is wrapped by the root layout. The brackets keep <code>(site)</code> out of the URL.</p>
+  <div class="dw"><b>Done when</b><ul><li>Every URL from step 1.3 still works and shows the header.</li><li>Your 404 page shows without the header (it sits outside the group). That's fine for now.</li></ul></div>
+  <details><summary>Stuck?</summary><p>PowerShell needs the quotes around <code>"app/(site)"</code>, because brackets mean something to it. If <code>git mv</code> complains, move the folders in VS Code's explorer instead; git notices the move at commit time.</p></details>
+  <p class="cm">Commit: <code>Group the public pages under one layout</code></p>
+  <label class="tick"><input type="checkbox" id="c2-3"> Step done</label>
+</article>
+
+<article class="step" id="s2-4">
+  <h3><span class="n">2.4</span> Photos with next/image</h3>
+  <p>Put eight photos of produce or market stalls in <code>public/markets/</code>, named to match each <code>photo</code> path. Your own phone photos are best; Unsplash photos are fine (note the photographer in your README later). About 2000 pixels wide is plenty.</p>
+  <div class="code"><div class="file">app/(site)/markets/[slug]/page.tsx (import Image from 'next/image', then inside the main)</div><pre><code>&lt;Image
+  src={market.photo}
+  alt={`Stalls at ${market.name}`}
+  width={1200}
+  height={800}
+  sizes="(min-width: 768px) 768px, 100vw"
+  preload
+  className="mt-6 aspect-[3/2] w-full rounded object-cover"
+/&gt;</code></pre></div>
+  <ul>
+    <li><b><code>width</code> and <code>height</code></b> give the shape, so the page doesn't jump when the photo arrives.</li>
+    <li><b><code>sizes</code></b> tells the browser how wide the image shows, so it downloads a small file on a phone and a bigger one on a laptop.</li>
+    <li><b><code>preload</code></b> is for the one large image at the top of the page, so it starts loading at once. Every other image loads lazily, when it's about to scroll into view. Older tutorials call this prop <code>priority</code>.</li>
+  </ul>
+  <p><b>Your turn:</b> add a small thumbnail to each card on <code>/markets</code>, without <code>preload</code>.</p>
+  <div class="dw"><b>Done when</b><ul><li>In the Network tab, images come from <code>/_next/image?url=...&amp;w=...</code> as WebP or AVIF, much smaller than your originals.</li><li>On a narrow window the market page asks for a smaller width than on a wide one.</li><li>Every image has <code>alt</code> text that describes it.</li></ul></div>
+  <p class="cm">Commit: <code>Add market photos with next/image</code></p>
+  <label class="tick"><input type="checkbox" id="c2-4"> Step done</label>
+</article>
+
+<article class="step" id="s2-5">
+  <h3><span class="n">2.5</span> Titles, descriptions and the icon</h3>
+  <p>Next.js builds the <code>&lt;head&gt;</code> from a <code>metadata</code> object or a <code>generateMetadata</code> function. A template in the root layout gives every page the same ending.</p>
+  <div class="code"><div class="file">app/layout.tsx (replace the metadata)</div><pre><code>export const metadata: Metadata = {
+  title: { default: 'MarketMap', template: '%s · MarketMap' },
+  description: 'Farmers markets in Metro Vancouver: who is open, who is selling, and where.',
+};</code></pre></div>
+  <div class="code"><div class="file">app/(site)/markets/[slug]/page.tsx (add)</div><pre><code>import type { Metadata } from 'next';
+
+export async function generateMetadata(
+  props: PageProps&lt;'/markets/[slug]'&gt;,
+): Promise&lt;Metadata&gt; {
+  const { slug } = await props.params;
+  const market = sampleMarkets.find((m) =&gt; m.slug === slug);
+  if (!market) return {};
+  return { title: market.name, description: market.description };
+}</code></pre></div>
+  <ol>
+    <li><b>Your turn:</b> give <code>/markets</code>, <code>/map</code> and <code>/about</code> a static <code>metadata</code> with just a <code>title</code>.</li>
+    <li>Replace <code>app/favicon.ico</code> with an <code>app/icon.svg</code> of your own (a simple leaf or stall). The file name is the convention; Next.js writes the <code>&lt;link&gt;</code> tag.</li>
+  </ol>
+  <div class="dw"><b>Done when</b><ul><li>Browser tabs read "Metrotown Saturday Market · MarketMap", "Markets · MarketMap" and so on.</li><li>View source (Ctrl+U) on a market page shows the <code>&lt;title&gt;</code> and description in the HTML itself.</li></ul></div>
+  <p class="cm">Commit: <code>Add page titles, descriptions and an icon</code></p>
+  <label class="tick"><input type="checkbox" id="c2-5"> Step done</label>
+</article>
+
+<p class="ia"><b>In an interview:</b> "How does routing work in the App Router?" Folders are URL segments, <code>page.tsx</code> makes a segment reachable, <code>layout.tsx</code> wraps everything below it and keeps its state across navigation, square brackets make a dynamic segment, and round brackets group routes without touching the URL.</p>
+</div></section>
+
+<!-- ============ PHASE 3 ============ -->
+<section class="phase" id="p3">
+<div class="phead"><div class="pn x">3</div><div>
+  <span class="lvl">Beginner to intermediate</span>
+  <h2 class="x">Server and Client Components</h2>
+  <p class="pmeta"><b>You build:</b> a share button, an active header link, filters that live in the URL, the Leaflet map and a collapsible vendor list.</p>
+  <p class="pmeta"><b>Why it matters:</b> "Server or Client Component?" is the first Next.js question in most interviews, and getting the boundary wrong is behind most confusing errors.</p>
+  <p class="pc" data-pc></p>
+</div></div>
+<div class="body">
+
+<article class="step" id="s3-1">
+  <h3><span class="n">3.1</span> Where your code runs</h3>
+  <p>Every component you've written so far is a <b>Server Component</b>: it runs on the server, and its JavaScript never reaches the browser. Prove it, then make your first <b>Client Component</b>.</p>
+  <ol>
+    <li>Add <code>console.log('rendering', slug)</code> to the market page. Open a market. The line prints in the terminal, not the browser console.</li>
+    <li>Write the share button below and put it under the market's heading.</li>
+    <li>Add <code>console.log('share button')</code> inside <code>ShareButton</code>, reload, and look in both places. It prints in the terminal <i>and</i> the browser.</li>
+  </ol>
+  <div class="code"><div class="file">components/share-button.tsx</div><pre><code>'use client';
+
+import { useState } from 'react';
+
+export function ShareButton() {
+  const [copied, setCopied] = useState(false);
+
+  async function share() {
+    await navigator.clipboard.writeText(window.location.href);
+    setCopied(true);
+    setTimeout(() =&gt; setCopied(false), 2000);
+  }
+
+  return (
+    &lt;button type="button" onClick={share} className="rounded border px-3 py-1"&gt;
+      {copied ? 'Link copied' : 'Copy link'}
+    &lt;/button&gt;
+  );
+}</code></pre></div>
+  <p>That's the key fact: <code>'use client'</code> doesn't mean "browser only". A Client Component is also rendered on the server once, to make the first HTML, and then its JavaScript is sent so it can <b>hydrate</b>, which means take over that HTML and respond to clicks. The directive marks a boundary: this file, and everything it imports, goes to the browser.</p>
+  <h4>Break it on purpose</h4>
+  <p>Move <code>window.location.href</code> into a variable at the top of the component body, outside <code>share</code>. Reload: "window is not defined". The server render has no <code>window</code>. Browser-only things belong in event handlers or effects, which only run in the browser. Undo it.</p>
+  <div class="dw"><b>Done when</b><ul><li>The button copies the page link.</li><li>React DevTools' Components tab shows <code>ShareButton</code>, but not <code>MarketPage</code>: Server Components don't exist in the browser.</li><li>You can say why the log in <code>ShareButton</code> prints twice.</li></ul></div>
+  <p class="cm">Commit: <code>Add a share button, the first Client Component</code></p>
+  <label class="tick"><input type="checkbox" id="c3-1"> Step done</label>
+</article>
+
+<article class="step" id="s3-2">
+  <h3><span class="n">3.2</span> Highlight the current page</h3>
+  <p>The header should mark the page you're on. That needs <code>usePathname()</code>, a hook, so it needs a Client Component. But don't put <code>'use client'</code> on the whole header: push it down to the smallest piece that needs it.</p>
+  <div class="code"><div class="file">components/nav-link.tsx</div><pre><code>'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
+export function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
+  const pathname = usePathname();
+  const active = pathname === href || pathname.startsWith(`${href}/`);
+
+  return (
+    &lt;Link
+      href={href}
+      aria-current={active ? 'page' : undefined}
+      className={active ? 'font-semibold text-leaf underline' : undefined}
+    &gt;
+      {children}
+    &lt;/Link&gt;
+  );
+}</code></pre></div>
+  <p><b>Your turn:</b> use <code>NavLink</code> for Markets, Map and About in <code>SiteHeader</code>. <code>SiteHeader</code> itself stays a Server Component, with no directive.</p>
+  <div class="dw"><b>Done when</b><ul><li>The current section is highlighted, including on a market page (Markets stays highlighted).</li><li>Screen readers get <code>aria-current="page"</code>: check in the Elements tab.</li><li><code>site-header.tsx</code> has no <code>'use client'</code>.</li></ul></div>
+  <details><summary>Stuck?</summary><p>If the dev overlay says the header is blocking a route, wrap the links in <code>&lt;Suspense&gt;</code> with a fallback of the same links without highlighting. Phase 5 explains why reading the URL can make a component wait for the request.</p></details>
+  <p class="cm">Commit: <code>Highlight the current section in the header</code></p>
+  <label class="tick"><input type="checkbox" id="c3-2"> Step done</label>
+</article>
+
+<article class="step" id="s3-3">
+  <h3><span class="n">3.3</span> Filters that live in the URL</h3>
+  <p>Filter <code>/markets</code> by day and area with <code>?day=6&amp;area=Burnaby</code>. Search parameters belong to the request, so they can't be known at build time. Cache Components asks you to say where the page may wait for them: wrap that part in <code>&lt;Suspense&gt;</code>, and everything outside it stays static.</p>
+  <div class="code"><div class="file">app/(site)/markets/page.tsx</div><pre><code>import Form from 'next/form';
+import { Suspense } from 'react';
+import { DAY_NAMES } from '@/lib/days';
+import { sampleMarkets } from '@/lib/sample-markets';
+
+type SearchParams = Promise&lt;Record&lt;string, string | string[] | undefined&gt;&gt;;
+
+export default function MarketsPage(props: PageProps&lt;'/markets'&gt;) {
+  return (
+    &lt;main className="mx-auto max-w-5xl px-4 py-10"&gt;
+      &lt;h1 className="text-3xl font-bold"&gt;Markets&lt;/h1&gt;
+      &lt;Suspense fallback={&lt;p className="mt-6"&gt;Loading markets…&lt;/p&gt;}&gt;
+        &lt;MarketResults searchParams={props.searchParams} /&gt;
+      &lt;/Suspense&gt;
+    &lt;/main&gt;
+  );
+}
+
+async function MarketResults({ searchParams }: { searchParams: SearchParams }) {
+  const sp = await searchParams;
+  const day = typeof sp.day === 'string' &amp;&amp; /^[0-6]$/.test(sp.day) ? Number(sp.day) : undefined;
+  const area = typeof sp.area === 'string' &amp;&amp; sp.area ? sp.area : undefined;
+
+  const markets = sampleMarkets.filter(
+    (m) =&gt; (day === undefined || m.dayOfWeek === day) &amp;&amp; (!area || m.area === area),
+  );
+
+  return (
+    &lt;&gt;
+      &lt;Form action="/markets" className="mt-6 flex flex-wrap items-end gap-3"&gt;
+        &lt;label className="grid"&gt;
+          Day
+          &lt;select name="day" defaultValue={day ?? ''} className="rounded border p-2"&gt;
+            &lt;option value=""&gt;Any day&lt;/option&gt;
+            {DAY_NAMES.map((name, i) =&gt; (
+              &lt;option key={name} value={i}&gt;{name}&lt;/option&gt;
+            ))}
+          &lt;/select&gt;
+        &lt;/label&gt;
+        {/* Your turn: the area select */}
+        &lt;button className="rounded bg-leaf px-4 py-2 text-white"&gt;Filter&lt;/button&gt;
+      &lt;/Form&gt;
+      {/* the cards from step 2.1, from `markets` */}
+    &lt;/&gt;
+  );
+}</code></pre></div>
+  <ul>
+    <li><b><code>next/form</code></b> is a normal GET form that Next.js turns into a client-side navigation. It still works with JavaScript off.</li>
+    <li><b>The form sits inside the Suspense part</b> because it needs the current values for <code>defaultValue</code>.</li>
+    <li><b>Your turn:</b> the area select, from the distinct areas in the data, and a "No markets match" message.</li>
+  </ul>
+  <div class="from"><b>Coming from RouteDesk</b>There, filters lived in React state and TanStack Query refetched from the API. Here the URL is the state and the server renders the result. Back, forward, refresh and sharing the link all work with no extra code.</div>
+  <div class="dw"><b>Done when</b><ul><li>Filtering changes the URL, and the back button undoes a filter.</li><li>Pasting <code>/markets?day=0</code> into a new tab shows only Sunday markets, with "Sunday" selected.</li><li>With JavaScript disabled (DevTools, Ctrl+Shift+P, "Disable JavaScript"), filtering still works.</li></ul></div>
+  <details><summary>Stuck?</summary><p>Remove the <code>&lt;Suspense&gt;</code> to see what Cache Components does: the dev overlay reports that the route is blocked by data from the request, and offers the fix you just wrote. Read it, then put the boundary back.</p></details>
+  <p class="cm">Commit: <code>Filter markets by day and area through the URL</code></p>
+  <label class="tick"><input type="checkbox" id="c3-3"> Step done</label>
+</article>
+
+<article class="step" id="s3-4">
+  <h3><span class="n">3.4</span> The market map</h3>
+  <p>You know Leaflet. The new part is that Leaflet reaches for <code>window</code> the moment it's imported, so it can't even be loaded during the server render. You load it in the browser only, with <code>next/dynamic</code> and <code>ssr: false</code>.</p>
+  <div class="code sh"><pre><code>npm install leaflet react-leaflet
+npm install -D @types/leaflet</code></pre></div>
+  <div class="code"><div class="file">components/map-view.tsx</div><pre><code>'use client';
+
+import 'leaflet/dist/leaflet.css';
+import Link from 'next/link';
+import { CircleMarker, MapContainer, Popup, TileLayer } from 'react-leaflet';
+
+export type MapMarket = { slug: string; name: string; lat: number; lng: number };
+
+export default function MapView({ markets }: { markets: MapMarket[] }) {
+  return (
+    &lt;MapContainer center={[49.24, -122.98]} zoom={10} scrollWheelZoom={false} className="h-[70vh] w-full"&gt;
+      &lt;TileLayer
+        attribution='&amp;copy; &lt;a href="https://www.openstreetmap.org/copyright"&gt;OpenStreetMap&lt;/a&gt; contributors'
+        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+      /&gt;
+      {markets.map((m) =&gt; (
+        &lt;CircleMarker key={m.slug} center={[m.lat, m.lng]} radius={9}&gt;
+          &lt;Popup&gt;
+            &lt;Link href={`/markets/${m.slug}`}&gt;{m.name}&lt;/Link&gt;
+          &lt;/Popup&gt;
+        &lt;/CircleMarker&gt;
+      ))}
+    &lt;/MapContainer&gt;
+  );
+}</code></pre></div>
+  <div class="code"><div class="file">components/map-view-lazy.tsx</div><pre><code>'use client';
+
+import dynamic from 'next/dynamic';
+
+export const MapViewLazy = dynamic(() =&gt; import('./map-view'), {
+  ssr: false,
+  loading: () =&gt; &lt;div className="h-[70vh] w-full animate-pulse bg-leaf-soft" /&gt;,
+});</code></pre></div>
+  <ol>
+    <li>On <code>/map</code>, render <code>&lt;MapViewLazy markets={...} /&gt;</code>, passing only <code>slug</code>, <code>name</code>, <code>lat</code> and <code>lng</code> for each market.</li>
+    <li><b>Why only four fields:</b> props going from a Server Component to a Client Component are written into the page for the browser. View source and search for one of your market names. Anything you pass is public, and extra fields are extra bytes.</li>
+  </ol>
+  <p><code>ssr: false</code> is only allowed inside a Client Component, which is why the small <code>map-view-lazy.tsx</code> file exists. <code>CircleMarker</code> avoids Leaflet's default pin images, which break with bundlers.</p>
+  <div class="dw"><b>Done when</b><ul><li><code>/map</code> shows eight dots; each popup links to its market.</li><li>The page loads with no "window is not defined" error, and the grey placeholder shows briefly first.</li><li>The OpenStreetMap credit shows in the corner (their tile policy requires it).</li></ul></div>
+  <details><summary>Stuck?</summary><p>Map tiles scattered in strips? The Leaflet CSS didn't load: check the <code>import 'leaflet/dist/leaflet.css'</code> line. A map with no height shows nothing; the <code>h-[70vh]</code> class gives it one.</p></details>
+  <p class="cm">Commit: <code>Add the market map with react-leaflet</code></p>
+  <label class="tick"><input type="checkbox" id="c3-4"> Step done</label>
+</article>
+
+<article class="step" id="s3-5">
+  <h3><span class="n">3.5</span> Server content inside client components</h3>
+  <p>A Client Component can't import a Server Component: everything it imports goes to the browser. But it can <b>render</b> one passed in as <code>children</code>. The server renders the children first, and the client part only decides whether to show them.</p>
+  <div class="code"><div class="file">components/disclosure.tsx</div><pre><code>'use client';
+
+import { useState } from 'react';
+
+export function Disclosure({ title, children }: { title: string; children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    &lt;section className="mt-8 border-t pt-4"&gt;
+      &lt;button type="button" aria-expanded={open} onClick={() =&gt; setOpen(!open)} className="font-semibold"&gt;
+        {open ? '−' : '+'} {title}
+      &lt;/button&gt;
+      {open &amp;&amp; &lt;div className="mt-3"&gt;{children}&lt;/div&gt;}
+    &lt;/section&gt;
+  );
+}</code></pre></div>
+  <p><b>Your turn:</b> on the market page, wrap a server-rendered <code>&lt;ul&gt;</code> of <code>market.vendors</code> in <code>&lt;Disclosure title="Vendors"&gt;</code>.</p>
+  <h4>Break it on purpose</h4>
+  <p>Pass a plain function from the market page to <code>Disclosure</code>, like <code>onOpen={() =&gt; console.log('x')}</code>, and add it to the props type. Read the error: functions can't cross from server to client, because the props have to be written into the page as data. Strings, numbers, plain objects, arrays, dates and JSX can; functions can't, except Server Actions (phase 6). Undo it.</p>
+  <div class="dw"><b>Done when</b><ul><li>Vendors open and close on every market page.</li><li>You can state the two rules: Client Components can't import Server Components, but can render them as <code>children</code>; props across the boundary must be serialisable.</li></ul></div>
+  <p class="cm">Commit: <code>Show vendors in a disclosure</code></p>
+  <label class="tick"><input type="checkbox" id="c3-5"> Step done</label>
+</article>
+
+<p class="ia"><b>In an interview:</b> "Server or Client Component?" Server by default: it can read data and secrets, and ships no JavaScript. Client only where you need state, effects, event handlers or browser APIs, and as far down the tree as possible. Point to <code>NavLink</code>: the header stays on the server, only the link is a client island.</p>
+</div></section>
+
+<!-- ============ PHASE 4 ============ -->
+<section class="phase" id="p4">
+<div class="phead"><div class="pn x">4</div><div>
+  <span class="lvl">Intermediate</span>
+  <h2 class="x">Database</h2>
+  <p class="pmeta"><b>You build:</b> PostgreSQL in Docker, a Drizzle schema with migrations, a seed from your sample data, and cached data functions that pages call directly.</p>
+  <p class="pmeta"><b>Why it matters:</b> this is where Next.js stops looking like React. A component calls a function, the function runs SQL, and there's no API in between.</p>
+  <p class="pc" data-pc></p>
+</div></div>
+<div class="body">
+
+<article class="step" id="s4-1">
+  <h3><span class="n">4.1</span> Run PostgreSQL with Docker Compose</h3>
+  <p>The same set-up as RouteDesk, on port <b>5433</b> so both databases can run at once. The init script makes a second database for tests.</p>
+  <div class="code"><div class="file">compose.yaml</div><pre><code>services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: marketmap
+      POSTGRES_PASSWORD: marketmap
+      POSTGRES_DB: marketmap
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U marketmap"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:</code></pre></div>
+  <div class="code"><div class="file">db/init/01-test-db.sql</div><pre><code>CREATE DATABASE marketmap_test;</code></pre></div>
+  <div class="code sh"><pre><code>docker compose up -d
+docker compose exec db psql -U marketmap -c "\l"</code></pre></div>
+  <div class="dw"><b>Done when</b><ul><li>The list shows both <code>marketmap</code> and <code>marketmap_test</code>.</li><li><code>docker compose ps</code> says the database is healthy.</li></ul></div>
+  <details><summary>Stuck?</summary><p>No <code>marketmap_test</code>? Init scripts only run on an empty volume: <code>docker compose down -v</code> wipes it, then start again. Postgres 17 is pinned because version 18 moved its data folder, which changes the volume line.</p></details>
+  <p class="cm">Commit: <code>Add PostgreSQL with Docker Compose</code></p>
+  <label class="tick"><input type="checkbox" id="c4-1"> Step done</label>
+</article>
+
+<article class="step" id="s4-2">
+  <h3><span class="n">4.2</span> Connect with Drizzle</h3>
+  <p>Drizzle is a TypeScript ORM that stays close to SQL: you describe tables in TypeScript, it writes migration files you can read, and queries look like the SQL they produce. You still think in SQL, as in RouteDesk, but every row comes back typed.</p>
+  <div class="code sh"><pre><code>npm install drizzle-orm pg zod server-only
+npm install -D drizzle-kit @types/pg tsx dotenv</code></pre></div>
+  <div class="code"><div class="file">.env (not committed)</div><pre><code>DATABASE_URL=postgres://marketmap:marketmap@localhost:5433/marketmap</code></pre></div>
+  <div class="code"><div class="file">lib/env.ts</div><pre><code>import { z } from 'zod';
+
+export const env = z
+  .object({
+    DATABASE_URL: z.string().startsWith('postgres'),
+  })
+  .parse(process.env);</code></pre></div>
+  <div class="code"><div class="file">db/index.ts</div><pre><code>import { drizzle } from 'drizzle-orm/node-postgres';
+import { env } from '@/lib/env';
+
+export const db = drizzle(env.DATABASE_URL);</code></pre></div>
+  <div class="code"><div class="file">drizzle.config.ts</div><pre><code>import 'dotenv/config';
+import { defineConfig } from 'drizzle-kit';
+
+export default defineConfig({
+  dialect: 'postgresql',
+  schema: ['./db/schema.ts'],
+  out: './drizzle',
+  dbCredentials: { url: process.env.DATABASE_URL! },
+});</code></pre></div>
+  <div class="code"><div class="file">package.json (add to scripts)</div><pre><code>"db:generate": "drizzle-kit generate",
+"db:migrate": "drizzle-kit migrate",
+"db:studio": "drizzle-kit studio",
+"db:seed": "tsx --env-file=.env db/seed.ts"</code></pre></div>
+  <ol>
+    <li>Next.js reads <code>.env</code> by itself. Drizzle Kit and your seed run outside Next.js, which is why the config imports <code>dotenv/config</code> and the seed script passes <code>--env-file</code>.</li>
+    <li>Commit <code>.env.example</code> with the same key and the local value. Your <code>.gitignore</code> line from step 1.1 lets it through.</li>
+    <li>Create an empty <code>db/schema.ts</code> for now.</li>
+  </ol>
+  <p><b>Where <code>db</code> may be used:</b> Server Components, Server Actions and Route Handlers. Never a Client Component: the <code>pg</code> driver can't run in a browser, and the connection string is a secret. Step 4.5 makes that a build error instead of a hope.</p>
+  <div class="dw"><b>Done when</b><ul><li><code>npm run db:studio</code> opens Drizzle Studio in the browser and connects (no tables yet).</li><li><code>git status</code> doesn't list <code>.env</code>, but does list <code>.env.example</code>.</li></ul></div>
+  <p class="cm">Commit: <code>Connect to PostgreSQL with Drizzle</code></p>
+  <label class="tick"><input type="checkbox" id="c4-2"> Step done</label>
+</article>
+
+<article class="step" id="s4-3">
+  <h3><span class="n">4.3</span> Design the tables</h3>
+  <p>The <code>markets</code> table is given so you can see the style. Explicit column names keep the database in <code>snake_case</code> while TypeScript uses <code>camelCase</code>. Seasons are stored as months, so "May to October" works every year without editing.</p>
+  <div class="code"><div class="file">db/schema.ts</div><pre><code>import { sql } from 'drizzle-orm';
+import { check, doublePrecision, index, integer, pgTable, text, time, timestamp } from 'drizzle-orm/pg-core';
+
+export const markets = pgTable(
+  'markets',
+  {
+    id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
+    slug: text('slug').notNull().unique(),
+    name: text('name').notNull(),
+    area: text('area').notNull(),
+    address: text('address').notNull(),
+    lat: doublePrecision('lat').notNull(),
+    lng: doublePrecision('lng').notNull(),
+    dayOfWeek: integer('day_of_week').notNull(),
+    opensAt: time('opens_at').notNull(),
+    closesAt: time('closes_at').notNull(),
+    seasonFrom: integer('season_from'), // 5 = May; empty = all year
+    seasonTo: integer('season_to'),
+    description: text('description').notNull(),
+    photo: text('photo').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) =&gt; [
+    check('markets_day_check', sql`${t.dayOfWeek} BETWEEN 0 AND 6`),
+    check('markets_hours_check', sql`${t.closesAt} &gt; ${t.opensAt}`),
+  ],
+);
+
+export type Market = typeof markets.$inferSelect;</code></pre></div>
+  <h4>Your turn: vendors</h4>
+  <div class="scroll"><table>
+    <thead><tr><th>Column</th><th>Type</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>int identity</td><td>primary key</td></tr>
+      <tr><td><code>market_id</code></td><td>int</td><td>required, references <code>markets</code>, deleted with its market (<code>onDelete: 'cascade'</code>)</td></tr>
+      <tr><td><code>name</code></td><td>text</td><td>required</td></tr>
+      <tr><td><code>category</code></td><td>text</td><td>required, one of <code>produce</code>, <code>bakery</code>, <code>meat_fish</code>, <code>dairy</code>, <code>prepared_food</code>, <code>crafts</code> (a check)</td></tr>
+      <tr><td><code>description</code></td><td>text</td><td>optional</td></tr>
+      <tr><td><code>created_at</code></td><td>timestamptz</td><td>required, defaults to now</td></tr>
+    </tbody>
+  </table></div>
+  <p>Add an index on <code>market_id</code> with <code>index('vendors_market_idx').on(t.marketId)</code>. PostgreSQL doesn't index foreign keys for you.</p>
+  <div class="code sh"><pre><code>npm run db:generate
+npm run db:migrate</code></pre></div>
+  <p><b>Read the file it generated</b> in <code>drizzle/</code>. It's the SQL you'd have written by hand: <code>CREATE TABLE</code>, the checks, the foreign key with <code>ON DELETE cascade</code>. Generated migrations follow the same rule as hand-written ones: never edit one that has run; change the schema and generate a new one.</p>
+  <p><b>Decide and log:</b> Drizzle instead of plain <code>pg</code>. What do you gain (types, generated migrations) and give up (another layer between you and the SQL)?</p>
+  <div class="dw"><b>Done when</b><ul><li>Drizzle Studio shows both tables with the right columns.</li><li><code>npm run db:migrate</code> a second time does nothing.</li><li>The generated SQL has both checks, the index and the cascade.</li></ul></div>
+  <details><summary>Stuck?</summary><p>"No schema changes" from <code>generate</code>: check the <code>schema</code> path in <code>drizzle.config.ts</code>. "ECONNREFUSED": the database isn't running, or you used port 5432 instead of 5433.</p></details>
+  <p class="cm">Commit: <code>Add markets and vendors tables</code></p>
+  <label class="tick"><input type="checkbox" id="c4-3"> Step done</label>
+</article>
+
+<article class="step" id="s4-4">
+  <h3><span class="n">4.4</span> Seed it from your sample data</h3>
+  <p>The array from step 2.1 becomes the seed. It runs inside one transaction, so a failed seed leaves nothing half-done, and it empties the tables first, so running it twice is safe.</p>
+  <div class="code"><div class="file">db/seed.ts</div><pre><code>import { sql } from 'drizzle-orm';
+import { sampleMarkets } from '../lib/sample-markets';
+import { db } from './index';
+import { markets, vendors } from './schema';
+
+async function main() {
+  await db.transaction(async (tx) =&gt; {
+    await tx.execute(sql`TRUNCATE markets, vendors RESTART IDENTITY CASCADE`);
+
+    const rows = await tx
+      .insert(markets)
+      .values(
+        sampleMarkets.map((m) =&gt; ({
+          slug: m.slug,
+          name: m.name,
+          area: m.area,
+          address: m.address,
+          lat: m.lat,
+          lng: m.lng,
+          dayOfWeek: m.dayOfWeek,
+          opensAt: m.opensAt,
+          closesAt: m.closesAt,
+          seasonFrom: m.seasonal ? 5 : null,
+          seasonTo: m.seasonal ? 10 : null,
+          description: m.description,
+          photo: m.photo,
+        })),
+      )
+      .returning({ id: markets.id, slug: markets.slug });
+
+    // Your turn: insert vendors for every row
+  });
+  console.log('Seeded');
+}
+
+main()
+  .then(() =&gt; process.exit(0))
+  .catch((err) =&gt; {
+    console.error(err);
+    process.exit(1);
+  });</code></pre></div>
+  <p><b>Your turn:</b> for each market, insert its three sample vendors plus two to five more picked from an array of invented vendors with categories, so every market has five to eight. One <code>tx.insert(vendors).values([...])</code> with all of them is faster than one insert per vendor.</p>
+  <div class="dw"><b>Done when</b><ul><li><code>npm run db:seed</code> twice still leaves 8 markets.</li><li>This query in Studio's SQL runner shows five to eight vendors per market:<br><code>SELECT m.name, count(v.id) FROM markets m LEFT JOIN vendors v ON v.market_id = m.id GROUP BY m.name;</code></li></ul></div>
+  <details><summary>Stuck?</summary><p><code>tsx</code> reads your <code>tsconfig.json</code>, so the <code>@/lib/env</code> import inside <code>db/index.ts</code> works in the seed too. If <code>DATABASE_URL</code> is missing, check the <code>--env-file=.env</code> in the script.</p></details>
+  <p class="cm">Commit: <code>Seed markets and vendors</code></p>
+  <label class="tick"><input type="checkbox" id="c4-4"> Step done</label>
+</article>
+
+<article class="step" id="s4-5">
+  <h3><span class="n">4.5</span> Read data in Server Components, with "use cache"</h3>
+  <p>Put every query in a small data layer that pages call. <code>import 'server-only'</code> at the top turns "a Client Component imported this" into a build error.</p>
+  <div class="code"><div class="file">lib/data/markets.ts</div><pre><code>import 'server-only';
+import { and, asc, eq, type SQL } from 'drizzle-orm';
+import { cacheLife, cacheTag } from 'next/cache';
+import { db } from '@/db';
+import { markets } from '@/db/schema';
+
+export type MarketFilters = { day?: number; area?: string };
+
+export async function getMarkets(filters: MarketFilters = {}) {
+  'use cache';
+  cacheLife('hours');
+  cacheTag('markets');
+
+  const where: SQL[] = [];
+  if (filters.day !== undefined) where.push(eq(markets.dayOfWeek, filters.day));
+  if (filters.area) where.push(eq(markets.area, filters.area));
+
+  return db.select().from(markets).where(and(...where)).orderBy(asc(markets.name));
+}
+
+export async function getMarket(slug: string) {
+  'use cache';
+  cacheLife('hours');
+  cacheTag(`market:${slug}`);
+
+  const [market] = await db.select().from(markets).where(eq(markets.slug, slug)).limit(1);
+  return market ?? null;
+}</code></pre></div>
+  <h4>What "use cache" does</h4>
+  <ul>
+    <li>The first call runs the query and stores the result. Later calls with the <b>same arguments</b> get the stored result. <code>getMarkets({ day: 6 })</code> and <code>getMarkets()</code> are stored separately.</li>
+    <li><code>cacheLife('hours')</code> says how long the result may be reused. <code>cacheTag</code> gives it a name, so a Server Action can throw it away the moment the data changes (phase 8).</li>
+    <li>A cached result can be built into the page at build time. That's why the market pages stay prerendered even though they now come from a database.</li>
+  </ul>
+  <p><b>Your turn:</b></p>
+  <ol>
+    <li><code>getVendors(marketId)</code>, sorted by name, tagged <code>vendors:{marketId}</code>, in <code>lib/data/vendors.ts</code>.</li>
+    <li><code>getAreas()</code> with <code>db.selectDistinct</code>, tagged <code>markets</code>, for the area filter.</li>
+    <li>Swap every use of <code>sampleMarkets</code> in <code>app/</code> for these functions, including <code>generateStaticParams</code> and <code>generateMetadata</code>. Keep the sample file: the seed uses it.</li>
+    <li>Times now come back as <code>09:00:00</code>. Write <code>formatTime</code> in <code>lib/format.ts</code> that gives "9:00 a.m.".</li>
+  </ol>
+  <h4>Break it on purpose</h4>
+  <p>Remove <code>'use cache'</code> from <code>getMarket</code> and open a market. The dev overlay says the route reads uncached data outside a Suspense boundary. With Cache Components, every read is one of two things: <b>cached</b>, and so part of the prerendered page, or <b>fresh on every request</b>, and so inside <code>&lt;Suspense&gt;</code> where it may wait. Nothing silently becomes one or the other. Put it back.</p>
+  <div class="from"><b>Coming from RouteDesk</b>Showing one order there took an Express route, a SQL query, JSON, a <code>fetch</code> and a TanStack Query hook. Here it's <code>await getMarket(slug)</code> inside the component. The function call is the API, and its types flow straight through.</div>
+  <div class="dw"><b>Done when</b><ul><li>No file in <code>app/</code> imports <code>sample-markets</code>.</li><li>Every page shows database data, and the area filter lists areas from the database.</li><li><code>npm run build</code> passes with the database running, and the market pages are still prerendered.</li></ul></div>
+  <details><summary>Stuck?</summary><p>The build fails with "generateStaticParams must return at least one param"? The database was empty when the build ran: seed it. With Cache Components an empty list is an error. "ECONNREFUSED" during the build: the build queries the database, so it must be running.</p></details>
+  <p class="cm">Commit: <code>Read markets from PostgreSQL with cached data functions</code></p>
+  <label class="tick"><input type="checkbox" id="c4-5"> Step done</label>
+</article>
+
+<p class="ia"><b>In an interview:</b> "Isn't it unsafe for a component to query the database?" Server Components never reach the browser, so the query and the connection string stay on the server. The real risk is passing whole rows to a Client Component, which writes them into the page. So the data layer is <code>server-only</code>, and Client Components get only the fields they show.</p>
+</div></section>
+
+<!-- ============ PHASE 5 ============ -->
+<section class="phase" id="p5">
+<div class="phead"><div class="pn x">5</div><div>
+  <span class="lvl">Intermediate</span>
+  <h2 class="x">Streaming and errors</h2>
+  <p class="pmeta"><b>You build:</b> skeletons that show while slow parts load, a market page without waterfalls, and error pages that let people try again.</p>
+  <p class="pmeta"><b>Why it matters:</b> a page that waits for its slowest query feels slow everywhere. Streaming lets the fast parts show first, and it's how Next.js keeps pages partly static.</p>
+  <p class="pc" data-pc></p>
+</div></div>
+<div class="body">
+
+<article class="step" id="s5-1">
+  <h3><span class="n">5.1</span> Stream slow parts with Suspense</h3>
+  <p>You've used <code>&lt;Suspense&gt;</code> since step 3.3. Now make it visible. In <code>MarketResults</code>, after reading the search params, add a fake slow query:</p>
+  <div class="code"><div class="file">app/(site)/markets/page.tsx (temporary)</div><pre><code>await new Promise((resolve) =&gt; setTimeout(resolve, 2000));</code></pre></div>
+  <ol>
+    <li><b>Your turn:</b> write <code>components/market-list-skeleton.tsx</code>: three grey cards the same size as real ones (<code>animate-pulse</code>, fixed heights). Use it as the fallback.</li>
+    <li>Reload <code>/markets</code>. The heading and skeleton show at once; the list replaces them two seconds later.</li>
+    <li>In the Network tab, open the document request's Timing. The download lasts about two seconds: it's <b>one</b> response, sent in pieces. View source and scroll to the bottom: the list arrives as hidden HTML plus a small script that swaps it in.</li>
+    <li>Remove the delay.</li>
+  </ol>
+  <p><code>loading.tsx</code> is the same idea for a whole page: put one in a folder and Next.js wraps that page in <code>&lt;Suspense&gt;</code> with it as the fallback. Prefer boundaries around the slow part, as here, so everything else shows at once.</p>
+  <div class="dw"><b>Done when</b><ul><li>With the delay, the page never shows a blank screen, and nothing jumps when the list arrives.</li><li>You can explain how the browser gets the list without a second request.</li></ul></div>
+  <p class="cm">Commit: <code>Add a skeleton for the market list</code></p>
+  <label class="tick"><input type="checkbox" id="c5-1"> Step done</label>
+</article>
+
+<article class="step" id="s5-2">
+  <h3><span class="n">5.2</span> Avoid waterfalls</h3>
+  <p>The market page probably does this:</p>
+  <div class="code"><pre><code>const market = await getMarket(slug);
+if (!market) notFound();
+const vendors = await getVendors(market.id); // waits for the first query</code></pre></div>
+  <p>Each <code>await</code> waits for the one before. When the cache is cold, that's two database round trips one after the other: a <b>waterfall</b>. Two fixes, and you'll use both:</p>
+  <ul>
+    <li><b>Remove the dependency.</b> <code>getVendors</code> only needs the id because it filters by it. Write <code>getVendorsBySlug(slug)</code> with a join on <code>markets</code>, and start both at once: <code>const [market, vendors] = await Promise.all([getMarket(slug), getVendorsBySlug(slug)]);</code></li>
+    <li><b>Let each part load itself.</b> Make <code>&lt;VendorList slug={slug} /&gt;</code> an async Server Component that fetches its own data. The page no longer waits for it, and it can have its own <code>&lt;Suspense&gt;</code> if it's ever slow.</li>
+  </ul>
+  <p><b>Your turn:</b> pick one for the market page, and log the choice. Then look at every page for an <code>await</code> that waits on something it doesn't need.</p>
+  <p class="mute">You'll also see <code>use(promise)</code> in other codebases: a Server Component starts a query without awaiting it, passes the promise to a Client Component, and the client unwraps it inside <code>&lt;Suspense&gt;</code>. Same idea, across the boundary.</p>
+  <div class="dw"><b>Done when</b><ul><li>The market page starts its two queries at the same time, or the vendor list fetches its own data.</li><li>You can draw both timelines, before and after, on paper.</li></ul></div>
+  <p class="cm">Commit: <code>Load market and vendors in parallel</code></p>
+  <label class="tick"><input type="checkbox" id="c5-2"> Step done</label>
+</article>
+
+<article class="step" id="s5-3">
+  <h3><span class="n">5.3</span> Error pages and not-found</h3>
+  <p>An <code>error.tsx</code> file catches anything thrown while rendering its folder and below, and shows a fallback instead of a broken page. It's a Client Component, because it keeps state and has a button.</p>
+  <div class="code"><div class="file">app/(site)/markets/[slug]/error.tsx</div><pre><code>'use client';
+
+import { useEffect } from 'react';
+
+export default function MarketError({ error, retry }: { error: unknown; retry: () =&gt; void }) {
+  useEffect(() =&gt; {
+    console.error(error);
+  }, [error]);
+
+  return (
+    &lt;main className="mx-auto max-w-3xl px-4 py-10"&gt;
+      &lt;h1 className="text-2xl font-bold"&gt;This market did not load&lt;/h1&gt;
+      &lt;p className="mt-2"&gt;The problem is on our side. Please try again in a moment.&lt;/p&gt;
+      &lt;button type="button" onClick={() =&gt; retry()} className="mt-4 rounded bg-leaf px-4 py-2 text-white"&gt;
+        Try again
+      &lt;/button&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+  <ol>
+    <li>Test it: at the top of the market page, add <code>if (slug === 'boom') throw new Error('Test error');</code> and open <code>/markets/boom</code>. In development the overlay covers it; press Esc to see your page.</li>
+    <li>Run <code>npm run build</code> and <code>npm run start</code> and try again. The browser never sees "Test error", only a short <code>digest</code> code; the real message is in the server's terminal, with the same digest. Remove the test line.</li>
+    <li><b>Your turn:</b> <code>app/global-error.tsx</code> for errors in the root layout itself. It replaces the root layout, so it needs its own <code>&lt;html&gt;</code> and <code>&lt;body&gt;</code>.</li>
+    <li><b>Your turn:</b> a <code>not-found.tsx</code> inside <code>app/(site)/</code>, so a missing market shows the header too.</li>
+  </ol>
+  <p><b>Expected and unexpected errors:</b> a bug or a dead database is unexpected: throw, and let the boundary show it. A wrong email or an empty field is expected: return it as a value and show it beside the field. That's phase 6.</p>
+  <div class="dw"><b>Done when</b><ul><li>A thrown error shows your page, and "Try again" renders the segment again.</li><li>In production the message is hidden from the browser and logged on the server.</li><li><code>/markets/nope</code> shows a 404 with the site header.</li></ul></div>
+  <p class="cm">Commit: <code>Add error and not-found pages</code></p>
+  <label class="tick"><input type="checkbox" id="c5-3"> Step done</label>
+</article>
+
+<p class="ia"><b>In an interview:</b> "What is streaming?" The server sends the parts of a page that are ready, with fallbacks for the rest, then sends each missing part into the same response when it's done. Suspense boundaries mark where it may wait. Point to the market list skeleton.</p>
+</div></section>
+
+<!-- ============ PHASE 6 ============ -->
+<section class="phase" id="p6">
+<div class="phead"><div class="pn x">6</div><div>
+  <span class="lvl">Intermediate</span>
+  <h2 class="x">Forms and Server Actions</h2>
+  <p class="pmeta"><b>You build:</b> a "Suggest a market" form that saves to the database, with server-side validation, errors beside each field, a pending state and spam protection.</p>
+  <p class="pmeta"><b>Why it matters:</b> Server Actions replace the POST routes you'd write in Express. They're simple to call, and easy to leave unprotected, which is why interviewers ask about them.</p>
+  <p class="pc" data-pc></p>
+</div></div>
+<div class="body">
+
+<article class="step" id="s6-1">
+  <h3><span class="n">6.1</span> Your first Server Action</h3>
+  <div class="code"><div class="file">db/schema.ts (add)</div><pre><code>export const suggestions = pgTable('suggestions', {
+  id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
+  name: text('name').notNull(),
+  area: text('area').notNull(),
+  website: text('website'),
+  email: text('email'),
+  note: text('note'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});</code></pre></div>
+  <p>Generate and run the migration. Then write the page. A function marked <code>'use server'</code> runs on the server even though a form in the browser calls it.</p>
+  <div class="code"><div class="file">app/(site)/suggest/page.tsx</div><pre><code>import { redirect } from 'next/navigation';
+import { db } from '@/db';
+import { suggestions } from '@/db/schema';
+
+export const metadata = { title: 'Suggest a market' };
+
+export default function SuggestPage() {
+  async function suggest(formData: FormData) {
+    'use server';
+    await db.insert(suggestions).values({
+      name: String(formData.get('name')),
+      area: String(formData.get('area')),
+    });
+    redirect('/suggest/thanks');
+  }
+
+  return (
+    &lt;main className="mx-auto max-w-xl px-4 py-10"&gt;
+      &lt;h1 className="text-3xl font-bold"&gt;Suggest a market&lt;/h1&gt;
+      &lt;form action={suggest} className="mt-6 grid gap-4"&gt;
+        &lt;label className="grid"&gt;Market name &lt;input name="name" className="rounded border p-2" /&gt;&lt;/label&gt;
+        &lt;label className="grid"&gt;Area &lt;input name="area" className="rounded border p-2" /&gt;&lt;/label&gt;
+        &lt;button className="rounded bg-leaf px-4 py-2 text-white"&gt;Send suggestion&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+  <ol>
+    <li><b>Your turn:</b> <code>app/(site)/suggest/thanks/page.tsx</code>, and a "Suggest a market" link in the footer.</li>
+    <li>Send a suggestion and watch the Network tab: a POST to <code>/suggest</code> with a <code>Next-Action</code> header. That's an HTTP endpoint you didn't write by hand.</li>
+    <li>Turn JavaScript off and send another. It still works: it's a normal HTML form post.</li>
+    <li>Now send one with both fields empty. It's saved, with empty strings. Leave out a field and <code>String(null)</code> saves the word "null". Step 6.2 fixes that.</li>
+  </ol>
+  <div class="from"><b>Coming from RouteDesk</b>There: an Express <code>POST</code> route, a <code>fetch</code> in React, a mutation hook. Here: one function, called by a form. Next.js makes the endpoint, sends the form data, and can return the updated page in the same response.</div>
+  <div class="dw"><b>Done when</b><ul><li>Suggestions appear in Drizzle Studio, with JavaScript on and off.</li><li>You've seen the <code>Next-Action</code> request in the Network tab.</li></ul></div>
+  <p class="cm">Commit: <code>Save market suggestions with a Server Action</code></p>
+  <label class="tick"><input type="checkbox" id="c6-1"> Step done</label>
+</article>
+
+<article class="step" id="s6-2">
+  <h3><span class="n">6.2</span> Validate on the server, show errors by the field</h3>
+  <p>Move the action into its own file, check the input with Zod, and <b>return</b> errors instead of throwing them. <code>useActionState</code> in a Client Component holds whatever the action returned last.</p>
+  <div class="code"><div class="file">lib/schemas.ts</div><pre><code>import { z } from 'zod';
+
+// An optional field that may also arrive as an empty string from the form
+const optional = &lt;T extends z.ZodType&lt;string&gt;&gt;(schema: T) =&gt;
+  z.union([z.literal(''), schema]).optional();
+
+export const SuggestionInput = z.object({
+  name: z.string().trim().min(2, 'Enter the market name').max(100),
+  area: z.string().trim().min(2, 'Enter the area').max(60),
+  website: optional(z.url({ protocol: /^https?$/, error: 'Enter a web address starting with https://' })),
+  email: optional(z.email('Enter an email address like name@example.com')),
+  note: z.string().trim().max(500, 'Keep the note under 500 characters').optional(),
+});</code></pre></div>
+  <div class="code"><div class="file">app/(site)/suggest/actions.ts</div><pre><code>'use server';
+
+import { redirect } from 'next/navigation';
+import { z } from 'zod';
+import { db } from '@/db';
+import { suggestions } from '@/db/schema';
+import { SuggestionInput } from '@/lib/schemas';
+
+export type SuggestState = {
+  errors?: Record&lt;string, string[] | undefined&gt;;
+  values?: Record&lt;string, string&gt;;
+};
+
+export async function suggestMarket(_prev: SuggestState, formData: FormData): Promise&lt;SuggestState&gt; {
+  const values = Object.fromEntries(formData) as Record&lt;string, string&gt;;
+  const parsed = SuggestionInput.safeParse(values);
+  if (!parsed.success) {
+    return { errors: z.flattenError(parsed.error).fieldErrors, values };
+  }
+
+  const s = parsed.data;
+  await db.insert(suggestions).values({
+    name: s.name,
+    area: s.area,
+    website: s.website || null,
+    email: s.email || null,
+    note: s.note || null,
+  });
+  redirect('/suggest/thanks');
+}</code></pre></div>
+  <div class="code"><div class="file">app/(site)/suggest/suggest-form.tsx</div><pre><code>'use client';
+
+import { useActionState } from 'react';
+import { suggestMarket, type SuggestState } from './actions';
+
+export function SuggestForm() {
+  const [state, formAction, pending] = useActionState(suggestMarket, {} as SuggestState);
+
+  return (
+    &lt;form action={formAction} noValidate className="mt-6 grid gap-4"&gt;
+      &lt;label className="grid"&gt;
+        Market name
+        &lt;input
+          name="name"
+          defaultValue={state.values?.name}
+          aria-invalid={Boolean(state.errors?.name)}
+          aria-describedby="name-error"
+          className="rounded border p-2"
+        /&gt;
+      &lt;/label&gt;
+      {state.errors?.name &amp;&amp; &lt;p id="name-error" className="text-red-700"&gt;{state.errors.name[0]}&lt;/p&gt;}
+      {/* Your turn: area, website, email and note, the same way */}
+      &lt;button disabled={pending} className="rounded bg-leaf px-4 py-2 text-white disabled:opacity-60"&gt;
+        {pending ? 'Sending…' : 'Send suggestion'}
+      &lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</code></pre></div>
+  <p>The page drops its inline action and renders <code>&lt;SuggestForm /&gt;</code>. Files in <code>app/</code> other than <code>page</code>, <code>layout</code> and the other special names aren't routes, so the form can live beside the page that uses it.</p>
+  <ul>
+    <li><b>Why the action returns <code>values</code>:</b> React resets a form after its action finishes. <code>defaultValue={state.values?.name}</code> puts back what the person typed, so a mistake doesn't wipe the form.</li>
+    <li><b>Why <code>redirect</code> is last:</b> it works by throwing a special error. Never call it inside a <code>try</code> that catches everything, or you'll catch your own redirect.</li>
+  </ul>
+  <div class="dw"><b>Done when</b><ul><li>Empty fields show messages beside the right field, and what you typed stays.</li><li>A valid suggestion is saved with <code>null</code> (not "") for empty optional fields, then shows the thanks page.</li><li>The button says "Sending…" while the action runs.</li></ul></div>
+  <p class="cm">Commit: <code>Validate suggestions with Zod and show field errors</code></p>
+  <label class="tick"><input type="checkbox" id="c6-2"> Step done</label>
+</article>
+
+<article class="step" id="s6-3">
+  <h3><span class="n">6.3</span> Pending states, spam and no-JavaScript</h3>
+  <ol>
+    <li><b>A reusable submit button.</b> <code>useFormStatus()</code> from <code>react-dom</code> tells a component inside a form whether that form is sending. Write <code>components/submit-button.tsx</code> with it, so later forms don't each need <code>pending</code> passed down.</li>
+    <li><b>A honeypot.</b> Add a field called <code>company</code>, hidden off-screen with CSS (not <code>type="hidden"</code>), with <code>tabIndex={-1}</code> and <code>autoComplete="off"</code>. People never fill it; simple bots fill everything. If it has a value, the action redirects to the thanks page without saving.</li>
+    <li><b>No JavaScript.</b> Turn it off and submit an empty form. The errors still appear: the server ran the action, rendered the page with the returned state and sent back HTML. That's <b>progressive enhancement</b>, and it came free with <code>&lt;form action&gt;</code>.</li>
+  </ol>
+  <div class="dw"><b>Done when</b><ul><li>The submit button shows its pending state without a <code>pending</code> prop.</li><li>A filled honeypot shows the thanks page and saves nothing.</li><li>Errors show with JavaScript off.</li></ul></div>
+  <details><summary>Stuck?</summary><p><code>useFormStatus</code> only works in a component rendered <i>inside</i> the <code>&lt;form&gt;</code>, not in the component that renders the form.</p></details>
+  <p class="cm">Commit: <code>Add a submit button, a honeypot and check the no-JS path</code></p>
+  <label class="tick"><input type="checkbox" id="c6-3"> Step done</label>
+</article>
+
+<article class="step" id="s6-4">
+  <h3><span class="n">6.4</span> Every action is a public endpoint</h3>
+  <p>Anything the browser can send, anyone can send. Prove it to yourself before phase 8, where actions change other people's data.</p>
+  <ol>
+    <li>In the Elements tab, add <code>maxlength="2"</code> to the name field, type two letters, submit. The server still refuses: HTML attributes are hints for people, not protection.</li>
+    <li>In the Network tab, right-click the action's POST and "Copy as fetch". Paste it into the console, change the market name in the body to an empty string and run it. The server validates it like any other request.</li>
+    <li>Read the Next.js docs page "Data Security", the part on Server Actions. Write in your notes the rules you'll follow: validate every input, check who's signed in inside every action, check they're allowed to touch <i>this</i> row, and treat ids from the form as claims, not facts.</li>
+  </ol>
+  <p><b>Decide and log:</b> how MarketMap handles spam. You have a honeypot. What would you add if it weren't enough (rate limits by IP, a captcha, sign-in required), and what does each cost the honest visitor?</p>
+  <div class="dw"><b>Done when</b><ul><li>A hand-made request with bad data is refused, with the same errors as the form.</li><li>Your notes list the rules, and the decision log has the spam entry.</li></ul></div>
+  <p class="cm">Commit: <code>Log the spam decision and the action security rules</code></p>
+  <label class="tick"><input type="checkbox" id="c6-4"> Step done</label>
+</article>
+
+<p class="ia"><b>In an interview:</b> "What is a Server Action, and how do you secure one?" A function that runs on the server, which Next.js exposes as a POST endpoint so forms and buttons can call it. Because anyone can call it, each one validates its input with Zod, checks the session and checks ownership itself. Hiding the button isn't security.</p>
+</div></section>
+
+<!-- ============ PHASE 7 ============ -->
+<section class="phase" id="p7">
+<div class="phead"><div class="pn x">7</div><div>
+  <span class="lvl">Intermediate</span>
+  <h2 class="x">Login and roles</h2>
+  <p class="pmeta"><b>You build:</b> sign-up, sign-in and sign-out with Better Auth, the signed-in user in the header, member and organiser roles, demo logins, and a proxy that sends signed-out visitors to sign in.</p>
+  <p class="pmeta"><b>Why it matters:</b> almost every real app has accounts, and the ways auth goes wrong in Next.js (trusting the proxy, cached pages leaking user data) are common interview questions.</p>
+  <p class="pc" data-pc></p>
+</div></div>
+<div class="body">
+
+<article class="step" id="s7-1">
+  <h3><span class="n">7.1</span> Set up Better Auth</h3>
+  <p>Better Auth is a TypeScript auth library that stores users and sessions in your own database, through your Drizzle connection. It handles password hashing and session cookies, so you don't write those by hand.</p>
+  <div class="code sh"><pre><code>npm install better-auth
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"</code></pre></div>
+  <div class="code"><div class="file">.env (add)</div><pre><code>BETTER_AUTH_SECRET=the-long-random-string-you-just-printed
+BETTER_AUTH_URL=http://localhost:3000</code></pre></div>
+  <p>Add both to <code>lib/env.ts</code> (the secret at least 32 characters) and to <code>.env.example</code> with a placeholder secret. Then write the auth instance:</p>
+  <div class="code"><div class="file">lib/auth.ts</div><pre><code>import { betterAuth, type BetterAuthOptions } from 'better-auth';
+import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { nextCookies } from 'better-auth/next-js';
+import { db } from '@/db';
+import * as authSchema from '@/db/auth-schema';
+
+export const authOptions = {
+  database: drizzleAdapter(db, { provider: 'pg', schema: authSchema }),
+  emailAndPassword: { enabled: true },
+  user: {
+    additionalFields: {
+      role: { type: 'string', defaultValue: 'member', input: false },
+    },
+  },
+} satisfies BetterAuthOptions;
+
+export const auth = betterAuth({ ...authOptions, plugins: [nextCookies()] });</code></pre></div>
+  <div class="code"><div class="file">app/api/auth/[...all]/route.ts</div><pre><code>import { toNextJsHandler } from 'better-auth/next-js';
+import { auth } from '@/lib/auth';
+
+export const { GET, POST } = toNextJsHandler(auth);</code></pre></div>
+  <ol>
+    <li><code>db/auth-schema.ts</code> doesn't exist yet. Comment out its import and the <code>schema</code> option, then let Better Auth's CLI write the tables for you:</li>
+  </ol>
+  <div class="code sh"><pre><code>npx auth@latest generate --output db/auth-schema.ts</code></pre></div>
+  <ol start="2">
+    <li>Read the file. It has <code>user</code> (with your <code>role</code> column), <code>session</code>, <code>account</code> and <code>verification</code>. Put the import and <code>schema</code> option back.</li>
+    <li>Add <code>'./db/auth-schema.ts'</code> to the <code>schema</code> list in <code>drizzle.config.ts</code>, then generate and run the migration.</li>
+  </ol>
+  <ul>
+    <li><b><code>[...all]</code></b> is a catch-all segment: this one file answers <code>/api/auth/sign-in/email</code>, <code>/api/auth/get-session</code> and every other auth URL.</li>
+    <li><b><code>input: false</code></b> means nobody can choose their own role when they sign up. Remove it and anyone could send <code>role: 'organiser'</code>.</li>
+    <li><b><code>nextCookies()</code></b> lets sign-in set its cookie when it's called from a Server Action. It must be the last plugin in the list.</li>
+  </ul>
+  <div class="dw"><b>Done when</b><ul><li>The four auth tables exist, and <code>user.role</code> defaults to <code>member</code>.</li><li>http://localhost:3000/api/auth/get-session answers <code>null</code>.</li></ul></div>
+  <details><summary>Stuck?</summary><p>If the CLI asks where to write, answer <code>db/auth-schema.ts</code>. If it can't find your config, add <code>--config lib/auth.ts</code>. The CLI's name has changed before; if <code>npx auth</code> isn't found, check the "Installation" page of the Better Auth docs.</p></details>
+  <p class="cm">Commit: <code>Add Better Auth with Drizzle</code></p>
+  <label class="tick"><input type="checkbox" id="c7-1"> Step done</label>
+</article>
+
+<article class="step" id="s7-2">
+  <h3><span class="n">7.2</span> Sign up and sign in</h3>
+  <p>The auth pages get their own route group, <code>(auth)</code>, with a plain centred layout. You know the form pattern from phase 6; the new parts are calling Better Auth from the action and sending people back where they came from, safely.</p>
+  <div class="code"><div class="file">app/(auth)/actions.ts (sign-up half)</div><pre><code>'use server';
+
+import { APIError } from 'better-auth/api';
+import { headers } from 'next/headers';
+import { redirect } from 'next/navigation';
+import { z } from 'zod';
+import { auth } from '@/lib/auth';
+import { safeNext } from '@/lib/safe-next';
+import { SignInInput, SignUpInput } from '@/lib/schemas';
+
+export type AuthState = {
+  message?: string;
+  errors?: Record&lt;string, string[] | undefined&gt;;
+  values?: { name?: string; email?: string };
+};
+
+export async function signUp(_prev: AuthState, formData: FormData): Promise&lt;AuthState&gt; {
+  const values = { name: String(formData.get('name') ?? ''), email: String(formData.get('email') ?? '') };
+  const parsed = SignUpInput.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) {
+    return { errors: z.flattenError(parsed.error).fieldErrors, values };
+  }
+
+  try {
+    await auth.api.signUpEmail({ body: parsed.data });
+  } catch (err) {
+    if (err instanceof APIError) return { message: err.message, values };
+    throw err;
+  }
+  redirect('/account');
+}
+
+export async function signOut() {
+  await auth.api.signOut({ headers: await headers() });
+  redirect('/');
+}</code></pre></div>
+  <div class="code"><div class="file">lib/safe-next.ts</div><pre><code>export function safeNext(value: unknown, fallback = '/account') {
+  if (typeof value !== 'string') return fallback;
+  if (!value.startsWith('/') || value.startsWith('//') || value.startsWith('/\\')) return fallback;
+  return value;
+}</code></pre></div>
+  <p><b>Your turn:</b></p>
+  <ol>
+    <li><code>SignUpInput</code> (name, email with <code>z.email()</code>, password of 8 to 128 characters) and <code>SignInInput</code> in <code>lib/schemas.ts</code>.</li>
+    <li><code>signIn</code>: validate, call <code>auth.api.signInEmail({ body: { email, password } })</code>, and on an <code>APIError</code> return "Wrong email or password". Never say which one was wrong. Then <code>redirect(safeNext(formData.get('next')))</code>.</li>
+    <li><code>app/(auth)/layout.tsx</code>, <code>sign-up/page.tsx</code> and <code>sign-in/page.tsx</code>, each with a client form using <code>useActionState</code>. Never put the password in <code>values</code>.</li>
+    <li>The sign-in page reads <code>?next=</code> from its search params into a hidden input, inside <code>&lt;Suspense&gt;</code> as in step 3.3.</li>
+    <li>A placeholder <code>app/(site)/account/page.tsx</code> that says "Your account". Step 7.3 fills it in.</li>
+  </ol>
+  <p><b>Why <code>safeNext</code>:</b> without it, a link like <code>/sign-in?next=https://evil.example</code> signs people in on your site, then sends them to a copy of it that asks for their password again. Only paths starting with one <code>/</code> are allowed, and <code>/\</code> is refused because browsers treat it like <code>//</code>.</p>
+  <div class="dw"><b>Done when</b><ul><li>You can sign up, sign out and sign in again.</li><li>A second sign-up with the same email shows Better Auth's error beside the form, not an error page.</li><li><code>/sign-in?next=//evil.example</code> lands you on <code>/account</code>.</li><li>The <code>user</code> table has a row with a <code>role</code> of <code>member</code>, and the <code>account</code> table holds a password hash, never the password.</li></ul></div>
+  <p class="cm">Commit: <code>Add sign-up and sign-in pages</code></p>
+  <label class="tick"><input type="checkbox" id="c7-2"> Step done</label>
+</article>
+
+<article class="step" id="s7-3">
+  <h3><span class="n">7.3</span> Show who's signed in</h3>
+  <div class="code"><div class="file">lib/session.ts</div><pre><code>import 'server-only';
+import { headers } from 'next/headers';
+import { redirect } from 'next/navigation';
+import { cache } from 'react';
+import { auth } from '@/lib/auth';
+
+export const getSession = cache(async () =&gt; {
+  return auth.api.getSession({ headers: await headers() });
+});
+
+export async function requireUser(next = '/account') {
+  const session = await getSession();
+  if (!session) redirect(`/sign-in?next=${encodeURIComponent(next)}`);
+  return session.user;
+}</code></pre></div>
+  <p><b>Two different caches:</b> React's <code>cache()</code> lasts for <b>one request</b>. If the header and the page both call <code>getSession()</code>, the session is read once. <code>"use cache"</code> lasts <b>across requests</b> and users. Never put a session inside <code>"use cache"</code>: one person's page would be shown to the next.</p>
+  <div class="code"><div class="file">components/user-menu.tsx</div><pre><code>import Link from 'next/link';
+import { signOut } from '@/app/(auth)/actions';
+import { getSession } from '@/lib/session';
+
+export async function UserMenu() {
+  const session = await getSession();
+  if (!session) return &lt;Link href="/sign-in"&gt;Sign in&lt;/Link&gt;;
+
+  return (
+    &lt;div className="flex items-center gap-3"&gt;
+      &lt;Link href="/account"&gt;{session.user.name}&lt;/Link&gt;
+      &lt;form action={signOut}&gt;
+        &lt;button className="underline"&gt;Sign out&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+  <ol>
+    <li>Render it at the right of the header inside <code>&lt;Suspense fallback={&lt;span className="w-16" /&gt;}&gt;</code>. It reads the request's cookies, so it must be able to wait, and the rest of every page stays static around it.</li>
+    <li><b>Your turn:</b> fill in the account page. The page itself renders a heading and a <code>&lt;Suspense&gt;</code>; inside it, an async component calls <code>requireUser()</code> and shows the name and email. You'll use this "static shell, private part in Suspense" pattern for every signed-in page.</li>
+  </ol>
+  <div class="dw"><b>Done when</b><ul><li>The header shows your name when signed in and "Sign in" when not.</li><li>Signed out, <code>/account</code> sends you to <code>/sign-in?next=%2Faccount</code>, and signing in brings you back.</li><li><code>npm run build</code> still prerenders the market pages; the header's user part is the only piece that waits for the request.</li></ul></div>
+  <p class="cm">Commit: <code>Show the signed-in user and protect the account page</code></p>
+  <label class="tick"><input type="checkbox" id="c7-3"> Step done</label>
+</article>
+
+<article class="step" id="s7-4">
+  <h3><span class="n">7.4</span> Roles, ownership and demo logins</h3>
+  <ol>
+    <li>Add <code>organiserId: text('organiser_id').references(() =&gt; user.id, { onDelete: 'set null' })</code> to <code>markets</code>, importing <code>user</code> from <code>./auth-schema</code>. Generate and migrate.</li>
+    <li>Extend the seed to make demo users through Better Auth, so their passwords are hashed exactly like real ones. Add <code>DEMO_PASSWORD</code> to <code>.env</code> and <code>.env.example</code>. These logins will be printed on the sign-in page, so it's not a secret: pick something like <code>marketmap-demo</code>.</li>
+  </ol>
+  <div class="code"><div class="file">db/seed.ts (add)</div><pre><code>import { betterAuth } from 'better-auth';
+import { eq } from 'drizzle-orm';
+import { authOptions } from '../lib/auth';
+import { user } from './auth-schema';
+
+const seedAuth = betterAuth(authOptions);
+
+async function createUser(name: string, email: string, role: 'member' | 'organiser') {
+  const { user: created } = await seedAuth.api.signUpEmail({
+    body: { name, email, password: process.env.DEMO_PASSWORD! },
+  });
+  if (role !== 'member') {
+    await db.update(user).set({ role }).where(eq(user.id, created.id));
+  }
+  return created.id;
+}</code></pre></div>
+  <p><b>Your turn:</b> at the start of the seed, empty the users too (<code>TRUNCATE "user" CASCADE</code>; <code>user</code> needs quotes because it's a reserved word in PostgreSQL). Create <code>member@marketmap.test</code> and <code>organiser@marketmap.test</code>, and make the organiser the owner of two markets. The seed uses <code>authOptions</code> without <code>nextCookies()</code> because there's no request to set a cookie on.</p>
+  <div class="code"><div class="file">lib/session.ts (add, and import db, markets, and, eq, notFound)</div><pre><code>export async function requireOrganiserOf(slug: string) {
+  const current = await requireUser(`/organiser/${slug}`);
+  const [market] = await db
+    .select()
+    .from(markets)
+    .where(and(eq(markets.slug, slug), eq(markets.organiserId, current.id)))
+    .limit(1);
+  if (current.role !== 'organiser' || !market) notFound();
+  return { user: current, market };
+}</code></pre></div>
+  <p>This read is deliberately uncached: permission checks should use the current data. <b>Your turn:</b> an <code>/organiser</code> page listing the signed-in organiser's markets (static heading, list in <code>&lt;Suspense&gt;</code>), and an "Organiser" link in the user menu only for organisers.</p>
+  <p><b>Decide and log:</b> a member who opens another organiser's market editor gets a 404, not a 403. Why might you not want to confirm that the page exists?</p>
+  <div class="dw"><b>Done when</b><ul><li>Seeding twice leaves two demo users and the same eight markets.</li><li>Signed in as the organiser, <code>/organiser</code> lists two markets. Signed in as the member, the link isn't there and <code>/organiser</code> lists nothing.</li></ul></div>
+  <details><summary>Stuck?</summary><p>If the seed fails while importing <code>better-auth/next-js</code> or <code>next/headers</code>, move <code>authOptions</code> into its own file, <code>lib/auth-options.ts</code>, that doesn't import them, and import that from both <code>lib/auth.ts</code> and the seed.</p></details>
+  <p class="cm">Commit: <code>Add roles, market owners and demo logins</code></p>
+  <label class="tick"><input type="checkbox" id="c7-4"> Step done</label>
+</article>
+
+<article class="step" id="s7-5">
+  <h3><span class="n">7.5</span> Redirect early with proxy</h3>
+  <p><code>proxy.ts</code> runs before a route renders, for every request its <code>matcher</code> covers. It used to be called <code>middleware.ts</code>. Use it for a fast, rough check: is there a session cookie at all?</p>
+  <div class="code"><div class="file">proxy.ts (at the project root)</div><pre><code>import { getSessionCookie } from 'better-auth/cookies';
+import { NextResponse, type NextRequest } from 'next/server';
+
+export function proxy(request: NextRequest) {
+  if (!getSessionCookie(request)) {
+    const url = new URL('/sign-in', request.url);
+    url.searchParams.set('next', request.nextUrl.pathname);
+    return NextResponse.redirect(url);
+  }
+  return NextResponse.next();
+}
+
+export const config = {
+  matcher: ['/account/:path*', '/organiser/:path*'],
+};</code></pre></div>
+  <p><b>Why the pages still check:</b> proxy only sees that a cookie exists, not that it's valid, and it isn't the last line of defence anywhere. In March 2025 a Next.js bug (CVE-2025-29927) let a single request header skip middleware entirely. Apps that relied on middleware alone were open; apps that checked in the page and the action weren't. Proxy makes the redirect fast; <code>requireUser</code> and <code>requireOrganiserOf</code> make it safe.</p>
+  <div class="dw"><b>Done when</b><ul><li>Signed out, <code>/account</code> and <code>/organiser</code> redirect before any page code runs (no "rendering" log in the terminal).</li><li>Delete the session cookie in DevTools, then add a fake one called <code>better-auth.session_token</code>: proxy lets you through, and the page still sends you to sign in.</li></ul></div>
+  <p class="cm">Commit: <code>Redirect signed-out visitors with proxy</code></p>
+  <label class="tick"><input type="checkbox" id="c7-5"> Step done</label>
+</article>
+
+<p class="ia"><b>In an interview:</b> "Why check auth in the page if proxy already does?" Proxy only sees a cookie, and a bypass in 2025 showed it can't be the only check. Every page and every Server Action reads the session itself through one helper, so the rule lives in one place and can't be skipped.</p>
+</div></section>
+
+<!-- ============ PHASE 8 ============ -->
+<section class="phase" id="p8">
+<div class="phead"><div class="pn x">8</div><div>
+  <span class="lvl">Intermediate</span>
+  <h2 class="x">Members and organisers</h2>
+  <p class="pmeta"><b>You build:</b> a Save button that responds at once, a page of saved markets, reviews, and an organiser screen that edits hours and vendors and updates the public pages instantly.</p>
+  <p class="pmeta"><b>Why it matters:</b> this is where caching, auth and forms meet. "I changed it and the page still shows the old value" is the most common Next.js bug, and here you learn to prevent it on purpose.</p>
+  <p class="pc" data-pc></p>
+</div></div>
+<div class="body">
+
+<article class="step" id="s8-1">
+  <h3><span class="n">8.1</span> Save a market, optimistically</h3>
+  <div class="code"><div class="file">db/schema.ts (add, importing primaryKey and user)</div><pre><code>export const favourites = pgTable(
+  'favourites',
+  {
+    userId: text('user_id').notNull().references(() =&gt; user.id, { onDelete: 'cascade' }),
+    marketId: integer('market_id').notNull().references(() =&gt; markets.id, { onDelete: 'cascade' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) =&gt; [primaryKey({ columns: [t.userId, t.marketId] })],
+);</code></pre></div>
+  <div class="code"><div class="file">app/(site)/markets/[slug]/actions.ts</div><pre><code>'use server';
+
+import { and, eq } from 'drizzle-orm';
+import { refresh } from 'next/cache';
+import { z } from 'zod';
+import { db } from '@/db';
+import { favourites } from '@/db/schema';
+import { getSession } from '@/lib/session';
+
+export type SaveResult = { ok: true } | { ok: false; message: string };
+
+export async function setFavourite(marketId: number, save: boolean): Promise&lt;SaveResult&gt; {
+  const session = await getSession();
+  if (!session) return { ok: false, message: 'Sign in to save markets' };
+
+  const id = z.number().int().positive().safeParse(marketId);
+  if (!id.success) return { ok: false, message: 'That market does not exist' };
+
+  if (save) {
+    await db.insert(favourites).values({ userId: session.user.id, marketId: id.data }).onConflictDoNothing();
+  } else {
+    await db
+      .delete(favourites)
+      .where(and(eq(favourites.userId, session.user.id), eq(favourites.marketId, id.data)));
+  }
+  refresh();
+  return { ok: true };
+}</code></pre></div>
+  <div class="code"><div class="file">components/favourite-button.tsx</div><pre><code>'use client';
+
+import { useOptimistic, useState, useTransition } from 'react';
+import type { SaveResult } from '@/app/(site)/markets/[slug]/actions';
+
+type Props = { saved: boolean; action: (save: boolean) =&gt; Promise&lt;SaveResult&gt; };
+
+export function FavouriteButton({ saved, action }: Props) {
+  const [optimisticSaved, setOptimisticSaved] = useOptimistic(saved);
+  const [message, setMessage] = useState&lt;string | null&gt;(null);
+  const [, startTransition] = useTransition();
+
+  function toggle() {
+    const next = !optimisticSaved;
+    setMessage(null);
+    startTransition(async () =&gt; {
+      setOptimisticSaved(next);
+      const result = await action(next);
+      if (!result.ok) setMessage(result.message);
+    });
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;button type="button" aria-pressed={optimisticSaved} onClick={toggle} className="rounded border px-3 py-1"&gt;
+        {optimisticSaved ? 'Saved' : 'Save'}
+      &lt;/button&gt;
+      {message &amp;&amp; &lt;p role="status" className="mt-1 text-sm text-red-700"&gt;{message}&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+  <p>On the market page, the button depends on who's looking, so it goes in a <code>&lt;Suspense&gt;</code> slot while the rest of the page stays prerendered:</p>
+  <div class="code"><div class="file">app/(site)/markets/[slug]/page.tsx (add)</div><pre><code>async function FavouriteSlot({ marketId, slug }: { marketId: number; slug: string }) {
+  const session = await getSession();
+  if (!session) return &lt;Link href={`/sign-in?next=/markets/${slug}`}&gt;Sign in to save&lt;/Link&gt;;
+
+  const saved = await isSaved(session.user.id, marketId);
+  return &lt;FavouriteButton saved={saved} action={setFavourite.bind(null, marketId)} /&gt;;
+}</code></pre></div>
+  <ul>
+    <li><b><code>useOptimistic</code></b> shows the new value at once, while the action runs. When the action finishes, it goes back to whatever <code>saved</code> now says.</li>
+    <li><b><code>refresh()</code></b> renders the current page again on the server, so <code>saved</code> arrives as the real value from the database.</li>
+    <li><b><code>.bind(null, marketId)</code></b> makes a version of the action with the id filled in. The id travels through the browser, so the action checks it. The user id comes from the session, never from the browser.</li>
+  </ul>
+  <p><b>Your turn:</b> <code>isSaved(userId, marketId)</code> in <code>lib/data/favourites.ts</code>, uncached and <code>server-only</code>.</p>
+  <h4>Break it on purpose, twice</h4>
+  <ol>
+    <li>Remove <code>refresh()</code>. Click Save: it flips to Saved, then back to Save when the action ends, though the row is in the database. Nothing told the page to re-render, so <code>saved</code> is still the old <code>false</code>. Put it back.</li>
+    <li>Make the action return <code>{ ok: false, message: 'Test failure' }</code> straight away. Click: the button flips, then rolls back and shows the message. Undo it.</li>
+  </ol>
+  <div class="dw"><b>Done when</b><ul><li>Save responds instantly and survives a reload.</li><li>Signed out, the page shows "Sign in to save", and signing in from there brings you back.</li><li>A failed action rolls the button back and says why.</li></ul></div>
+  <p class="cm">Commit: <code>Save markets with an optimistic button</code></p>
+  <label class="tick"><input type="checkbox" id="c8-1"> Step done</label>
+</article>
+
+<article class="step" id="s8-2">
+  <h3><span class="n">8.2</span> Your saved markets</h3>
+  <p><b>Your turn:</b> on <code>/account</code>, list the signed-in member's saved markets with links, newest first, and a Remove button on each. Write <code>getSavedMarkets(userId)</code> with a join from <code>favourites</code> to <code>markets</code>, selecting only the fields you show. It's per-person data, so it's not cached across requests.</p>
+  <div class="code"><div class="file">app/(site)/account/page.tsx (the remove button, inside the list)</div><pre><code>&lt;form
+  action={async () =&gt; {
+    'use server';
+    await setFavourite(m.id, false);
+  }}
+&gt;
+  &lt;button className="text-sm underline"&gt;Remove&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+  <p>This inline action <b>closes over</b> <code>m.id</code>. Next.js encrypts values captured this way before they go into the page, unlike <code>.bind</code> arguments, which travel as they are. Both still go through <code>setFavourite</code>, which checks the session either way.</p>
+  <div class="dw"><b>Done when</b><ul><li>Saving on a market page adds it to <code>/account</code>; Remove takes it off.</li><li>With nothing saved, the page says so and links to <code>/markets</code>.</li><li>Signed in as a different user, you see only that user's saved markets.</li></ul></div>
+  <p class="cm">Commit: <code>List saved markets on the account page</code></p>
+  <label class="tick"><input type="checkbox" id="c8-2"> Step done</label>
+</article>
+
+<article class="step" id="s8-3">
+  <h3><span class="n">8.3</span> Reviews, and why refresh() isn't enough</h3>
+  <h4>Your turn: the table</h4>
+  <div class="scroll"><table>
+    <thead><tr><th>Column</th><th>Type</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>int identity</td><td>primary key</td></tr>
+      <tr><td><code>market_id</code></td><td>int</td><td>required, references <code>markets</code>, cascade</td></tr>
+      <tr><td><code>user_id</code></td><td>text</td><td>required, references <code>user</code>, cascade</td></tr>
+      <tr><td><code>rating</code></td><td>int</td><td>required, 1 to 5 (a check)</td></tr>
+      <tr><td><code>body</code></td><td>text</td><td>required</td></tr>
+      <tr><td><code>created_at</code>, <code>updated_at</code></td><td>timestamptz</td><td>required, default now</td></tr>
+    </tbody>
+  </table></div>
+  <p>One review per person per market: <code>unique('reviews_user_market').on(t.userId, t.marketId)</code>. Index <code>market_id</code>.</p>
+  <h4>The public list is cached</h4>
+  <p>Everyone sees the same reviews, so <code>getReviews(marketId)</code> uses <code>'use cache'</code>, tagged <code>reviews:{marketId}</code>. Select the author's <code>name</code> from <code>user</code> through a join, and nothing else from that table: never their email.</p>
+  <div class="code"><div class="file">app/(site)/markets/[slug]/actions.ts (add, importing updateTag from next/cache)</div><pre><code>export async function saveReview(marketId: number, _prev: ReviewState, formData: FormData): Promise&lt;ReviewState&gt; {
+  const session = await getSession();
+  if (!session) return { message: 'Sign in to write a review' };
+
+  const parsed = ReviewInput.safeParse({ ...Object.fromEntries(formData), marketId });
+  if (!parsed.success) return { errors: z.flattenError(parsed.error).fieldErrors };
+
+  const { rating, body } = parsed.data;
+  await db
+    .insert(reviews)
+    .values({ marketId: parsed.data.marketId, userId: session.user.id, rating, body })
+    .onConflictDoUpdate({
+      target: [reviews.userId, reviews.marketId],
+      set: { rating, body, updatedAt: new Date() },
+    });
+
+  updateTag(`reviews:${parsed.data.marketId}`);
+  return { message: 'Thanks, your review is up' };
+}</code></pre></div>
+  <p><b>Your turn:</b> <code>ReviewInput</code> (<code>marketId</code> a positive int, <code>rating</code> with <code>z.coerce.number()</code> from 1 to 5, <code>body</code> 10 to 1000 characters), <code>ReviewState</code>, the review list, and a <code>ReviewForm</code> Client Component in a <code>&lt;Suspense&gt;</code> slot: signed in, it shows the form, filled in with your existing review if there is one; signed out, a sign-in link. Pass the action as <code>saveReview.bind(null, market.id)</code> into <code>useActionState</code>.</p>
+  <h4>Break it on purpose</h4>
+  <p>Swap <code>updateTag(...)</code> for <code>refresh()</code>. Post a review: the page re-renders, but your review isn't in the list. <code>refresh()</code> re-renders the page, and the page asks <code>getReviews</code>, which still has the old result cached. <b><code>updateTag</code> throws that cached result away</b> and refreshes the page, so you read your own write. Put it back.</p>
+  <div class="dw"><b>Done when</b><ul><li>Posting a review shows it in the list straight away; posting again edits it instead of adding a second.</li><li>The average rating and count update with it.</li><li>The cached review data has no email address in it.</li><li><b>Your turn:</b> you can delete your own review, and only your own.</li></ul></div>
+  <p class="cm">Commit: <code>Add reviews with tag-based cache updates</code></p>
+  <label class="tick"><input type="checkbox" id="c8-3"> Step done</label>
+</article>
+
+<article class="step" id="s8-4">
+  <h3><span class="n">8.4</span> Organisers edit their market</h3>
+  <p>Build <code>/organiser/[slug]</code>: a static heading, then in <code>&lt;Suspense&gt;</code> an async component that awaits the params, calls <code>requireOrganiserOf(slug)</code> and renders a client <code>MarketForm</code> with the current values.</p>
+  <div class="code"><div class="file">app/(site)/organiser/[slug]/actions.ts</div><pre><code>'use server';
+
+import { eq } from 'drizzle-orm';
+import { updateTag } from 'next/cache';
+import { redirect } from 'next/navigation';
+import { z } from 'zod';
+import { db } from '@/db';
+import { markets } from '@/db/schema';
+import { MarketInput } from '@/lib/schemas';
+import { requireOrganiserOf } from '@/lib/session';
+
+export async function updateMarket(slug: string, _prev: MarketState, formData: FormData): Promise&lt;MarketState&gt; {
+  const { market } = await requireOrganiserOf(slug); // check again: actions are public
+
+  const values = Object.fromEntries(formData) as Record&lt;string, string&gt;;
+  const parsed = MarketInput.safeParse(values);
+  if (!parsed.success) return { errors: z.flattenError(parsed.error).fieldErrors, values };
+
+  await db.update(markets).set({ ...parsed.data, updatedAt: new Date() }).where(eq(markets.id, market.id));
+
+  updateTag(`market:${slug}`);
+  updateTag('markets');
+  redirect(`/markets/${slug}`);
+}</code></pre></div>
+  <p><b>Your turn:</b> <code>MarketInput</code>: description of 20 to 1000 characters; <code>dayOfWeek</code> from 0 to 6 (coerced); <code>opensAt</code> and <code>closesAt</code> as <code>HH:MM</code> (that's what <code>&lt;input type="time"&gt;</code> sends); <code>seasonFrom</code> and <code>seasonTo</code> as months, both or neither; and a <code>.refine</code> that closing is after opening (comparing <code>"09:00" &lt; "14:00"</code> as strings works). The database sends times as <code>09:00:00</code>, so slice them to five characters for <code>defaultValue</code>.</p>
+  <ol>
+    <li>Open the public market page in a second tab, change the closing time as the organiser, and save. The public page shows the new time on the next load.</li>
+    <li>Why both tags: <code>market:{slug}</code> is the market page; <code>markets</code> is the list, the map and anything else built from <code>getMarkets</code>.</li>
+    <li>Signed in as the member, open <code>/organiser/{a slug}</code>: 404.</li>
+  </ol>
+  <div class="dw"><b>Done when</b><ul><li>An organiser's edit shows on the market page, the list and the map without a rebuild or a wait.</li><li>Bad times and half a season are refused with messages by the fields.</li><li>A member, and the other organiser, get a 404 for markets that aren't theirs, both on the page and when calling the action.</li></ul></div>
+  <p class="cm">Commit: <code>Let organisers edit their market</code></p>
+  <label class="tick"><input type="checkbox" id="c8-4"> Step done</label>
+</article>
+
+<article class="step" id="s8-5">
+  <h3><span class="n">8.5</span> Organisers manage vendors</h3>
+  <p><b>Your turn,</b> the whole step, from patterns you've used:</p>
+  <ol>
+    <li>On <code>/organiser/[slug]</code>, list the market's vendors with a Remove button each, and an "Add vendor" form below (name, category as a select, description).</li>
+    <li><code>addVendor(slug, prev, formData)</code>: check ownership, validate with a <code>VendorInput</code> schema, insert, <code>updateTag(`vendors:${market.id}`)</code>.</li>
+    <li><code>removeVendor(slug, vendorId)</code>: check ownership, then delete <b>where the vendor id and the market id both match</b>. With only the vendor id in the <code>WHERE</code>, an organiser could change the number in the request and delete another market's vendor.</li>
+    <li>A small Client Component, <code>ConfirmButton</code>, that asks "Remove Kingsway Bakehouse?" with <code>confirm()</code> and cancels the submit with <code>event.preventDefault()</code> if the answer is no.</li>
+  </ol>
+  <div class="dw"><b>Done when</b><ul><li>An added vendor shows on the public market page straight away; a removed one disappears.</li><li>Calling <code>removeVendor</code> with another market's vendor id deletes nothing.</li><li>Cancel in the confirm dialog removes nothing.</li></ul></div>
+  <p class="cm">Commit: <code>Let organisers add and remove vendors</code></p>
+  <label class="tick"><input type="checkbox" id="c8-5"> Step done</label>
+</article>
+
+<p class="ia"><b>In an interview:</b> "Walk me through what happens when someone saves a market." The button flips at once with <code>useOptimistic</code>; the Server Action reads the session, validates the id and writes the row; <code>refresh()</code> re-renders the page on the server, so the real value replaces the optimistic one; if the action says no, the button rolls back and shows why.</p>
+</div></section>
+
+<!-- ============ PHASE 9 ============ -->
+<section class="phase" id="p9">
+<div class="phead"><div class="pn x">9</div><div>
+  <span class="lvl">Intermediate</span>
+  <h2 class="x">Caching, in depth</h2>
+  <p class="pmeta"><b>You build:</b> a map of how every route is served, cache lifetimes you chose on purpose, an "Open now" badge that's always correct, and a feel for what the browser keeps.</p>
+  <p class="pmeta"><b>Why it matters:</b> you've used caching in every phase since 4. Now you explain it, which is what separates "I followed a tutorial" from "I can run a Next.js app in production".</p>
+  <p class="pc" data-pc></p>
+</div></div>
+<div class="body">
+
+<article class="step" id="s9-1">
+  <h3><span class="n">9.1</span> Read the build</h3>
+  <ol>
+    <li>Before you build, write a table in <code>docs/rendering.md</code>: every route, and your <b>guess</b> of its symbol and which parts wait for the request.</li>
+    <li>Run <code>npm run build</code> and compare. The symbols to know: <b>○</b> fully static, <b>◐</b> partial prerender (a static shell with holes that stream in at request time), <b>ƒ</b> rendered for each request. Your legend may list more.</li>
+    <li>Run <code>npm run start</code> and view source on a market page. Find the market's name and vendors in the HTML (from the shell), and the fallback where the Save button will go (the hole).</li>
+  </ol>
+  <p>Expect a surprise: pages you thought were fully static are probably ◐. The user menu in the header waits for cookies, and the header is on every page. That's fine. The shell, which is nearly the whole page, is still served instantly; only the menu waits. Before Cache Components, one cookie read anywhere made the <i>whole</i> route dynamic.</p>
+  <div class="dw"><b>Done when</b><ul><li><code>docs/rendering.md</code> has your guess and the real answer for every route, and a line on each one you got wrong.</li><li>You can point to the shell and the holes in a market page's HTML.</li></ul></div>
+  <p class="cm">Commit: <code>Document how each route is rendered</code></p>
+  <label class="tick"><input type="checkbox" id="c9-1"> Step done</label>
+</article>
+
+<article class="step" id="s9-2">
+  <h3><span class="n">9.2</span> Choose lifetimes on purpose</h3>
+  <p>A cache lifetime has three numbers:</p>
+  <ul>
+    <li><b>stale:</b> how long the browser may reuse the result without asking the server.</li>
+    <li><b>revalidate:</b> after this, the next request still gets the stored result, and the server refreshes it in the background.</li>
+    <li><b>expire:</b> after this, the next request waits for fresh data.</li>
+  </ul>
+  <div class="scroll"><table>
+    <thead><tr><th>Profile</th><th>stale</th><th>revalidate</th><th>expire</th></tr></thead>
+    <tbody>
+      <tr><td><code>minutes</code></td><td>5 min</td><td>1 min</td><td>1 hour</td></tr>
+      <tr><td><code>hours</code></td><td>5 min</td><td>1 hour</td><td>1 day</td></tr>
+      <tr><td><code>days</code></td><td>5 min</td><td>1 day</td><td>1 week</td></tr>
+      <tr><td><code>max</code></td><td>5 min</td><td>30 days</td><td>1 year</td></tr>
+    </tbody>
+  </table></div>
+  <p>Time-based refresh exists for data that changes <i>without telling you</i>. MarketMap's data changes through your own actions, which call <code>updateTag</code>, plus one webhook in phase 10. So for each cached function ask: does anything change this data without a tag being updated?</p>
+  <p><b>Your turn:</b> list every <code>'use cache'</code> function with its tags and profile in <code>docs/rendering.md</code>. Move the ones that only change through your own code to <code>cacheLife('max')</code>. Keep a shorter one where you can name a reason. Search for every <code>updateTag</code> and check each write updates every tag that reads that table.</p>
+  <p class="mute">Very short lifetimes (the <code>seconds</code> profile, or expiry under five minutes) aren't built into the shell at all; they become holes. And on serverless hosts, a server's memory doesn't last long, so cached entries may be rebuilt more often than the profile says. The docs page "Caching" covers <code>'use cache: remote'</code> for that.</p>
+  <p><b>Decide and log:</b> your lifetimes, and the reason for each one that isn't <code>max</code>.</p>
+  <div class="dw"><b>Done when</b><ul><li>Every cached function has a lifetime you can justify and every tag it needs.</li><li>Every write updates every tag that covers what it changed.</li></ul></div>
+  <p class="cm">Commit: <code>Set cache lifetimes and audit tags</code></p>
+  <label class="tick"><input type="checkbox" id="c9-2"> Step done</label>
+</article>
+
+<article class="step" id="s9-3">
+  <h3><span class="n">9.3</span> "Open now", correct to the minute</h3>
+  <p>Whether a market is open depends on the time, so it can't be in a shell built yesterday. First the logic, as plain functions you'll test in phase 11:</p>
+  <div class="code"><div class="file">lib/schedule.ts</div><pre><code>import type { Market } from '@/db/schema';
+
+export type Schedule = Pick&lt;Market, 'dayOfWeek' | 'opensAt' | 'closesAt' | 'seasonFrom' | 'seasonTo'&gt;;
+
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+const vancouver = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Vancouver',
+  weekday: 'short',
+  month: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+});
+
+export function vancouverClock(now: Date) {
+  const p = Object.fromEntries(vancouver.formatToParts(now).map((x) =&gt; [x.type, x.value]));
+  return { day: WEEKDAYS.indexOf(p.weekday), month: Number(p.month), time: `${p.hour}:${p.minute}` };
+}
+
+export function isOpenNow(market: Schedule, now: Date) {
+  const clock = vancouverClock(now);
+  // Your turn: in season (seasonFrom to seasonTo, or no season set),
+  // on the right day, and opensAt &lt;= clock.time &lt; closesAt.
+  // The database sends '09:00:00': compare the first five characters.
+}</code></pre></div>
+  <p>Then the badge. <code>connection()</code> says "wait for a real request before going on", which keeps <code>new Date()</code> out of the prerender:</p>
+  <div class="code"><div class="file">components/open-now-badge.tsx</div><pre><code>import { connection } from 'next/server';
+import { isOpenNow, type Schedule } from '@/lib/schedule';
+
+export async function OpenNowBadge({ market }: { market: Schedule }) {
+  await connection();
+  if (!isOpenNow(market, new Date())) return null;
+  return &lt;span className="rounded bg-sun px-2 py-0.5 text-sm font-semibold"&gt;Open now&lt;/span&gt;;
+}</code></pre></div>
+  <ol>
+    <li>Put it beside the heading on market pages and cards, each in <code>&lt;Suspense fallback={null}&gt;</code>.</li>
+    <li>Take <code>await connection()</code> out and reload. The dev overlay complains about the current time being read during prerendering: a shell built at 3 a.m. would say "closed" all day. Put it back.</li>
+    <li><b>Your turn:</b> an "Open today" section on the home page, listing today's markets (right day, in season) with their badges. Same pattern: <code>connection()</code>, then the cached <code>getMarkets()</code>, then filter.</li>
+  </ol>
+  <p><b>Decide and log:</b> this runs on the server in Vancouver time. You could instead work it out in a Client Component from the visitor's clock. What would each get wrong, and for whom?</p>
+  <div class="dw"><b>Done when</b><ul><li>Changing a market's hours to include the current time (as the organiser) shows the badge; changing them back hides it.</li><li>The home page lists today's markets, and the rest of the page still comes from the shell.</li></ul></div>
+  <p class="cm">Commit: <code>Add an Open now badge and today's markets</code></p>
+  <label class="tick"><input type="checkbox" id="c9-3"> Step done</label>
+</article>
+
+<article class="step" id="s9-4">
+  <h3><span class="n">9.4</span> What the browser keeps</h3>
+  <p>Prefetching only runs in a production build, so use <code>npm run build</code> and <code>npm run start</code>.</p>
+  <ol>
+    <li>Open <code>/markets</code> with the Network tab filtered to Fetch/XHR. As market links scroll into view, requests go out for them before you click.</li>
+    <li>Click one. The page appears at once from what was prefetched (the shell); the Save button and "Open now" arrive a moment later (the holes).</li>
+    <li>Press Back. The list comes back instantly, without a request: the router keeps recent pages in memory.</li>
+  </ol>
+  <h4>The four caches, in one table</h4>
+  <div class="scroll"><table>
+    <thead><tr><th>Cache</th><th>Where</th><th>Lasts</th><th>You control it with</th></tr></thead>
+    <tbody>
+      <tr><td><code>cache()</code> from React</td><td>Server</td><td>One request</td><td>Wrapping a function (<code>getSession</code>)</td></tr>
+      <tr><td><code>'use cache'</code></td><td>Server</td><td>Across requests and users</td><td><code>cacheLife</code>, <code>cacheTag</code>, <code>updateTag</code>, <code>revalidateTag</code></td></tr>
+      <tr><td>Router cache</td><td>Browser</td><td>The visit, up to the <code>stale</code> time</td><td><code>Link</code> prefetching, <code>refresh()</code>, <code>updateTag</code></td></tr>
+      <tr><td>Static files</td><td>Browser and CDN</td><td>Long, with hashed file names</td><td>Next.js sets the headers</td></tr>
+    </tbody>
+  </table></div>
+  <div class="dw"><b>Done when</b><ul><li>You've seen prefetch requests and an instant Back in production.</li><li>You can explain the four rows of the table without reading them.</li></ul></div>
+  <label class="tick"><input type="checkbox" id="c9-4"> Step done</label>
+</article>
+
+<p class="ia"><b>In an interview:</b> "updateTag, revalidateTag, revalidatePath, refresh: when do you use which?" <code>updateTag</code> in a Server Action when the person must see their own change at once. <code>revalidateTag(tag, 'max')</code> from a webhook or job, where serving the old value once while refreshing is fine. <code>revalidatePath</code> when you don't know the tags. <code>refresh()</code> when nothing cached changed but the page must re-render, like the Save button.</p>
+</div></section>
+
+<!-- ============ PHASE 10 ============ -->
+<section class="phase" id="p10">
+<div class="phead"><div class="pn x">10</div><div>
+  <span class="lvl">Intermediate</span>
+  <h2 class="x">Beyond pages</h2>
+  <p class="pmeta"><b>You build:</b> a public JSON feed, a calendar file per market, a webhook that refreshes the cache, a sitemap and link previews, and a vendor modal that's also a real page.</p>
+  <p class="pmeta"><b>Why it matters:</b> real apps talk to more than browsers: search engines, chat apps that preview links, calendar apps, other systems. And the modal pattern shows you understand how Next.js routes, not just that it does.</p>
+  <p class="pc" data-pc></p>
+</div></div>
+<div class="body">
+
+<article class="step" id="s10-1">
+  <h3><span class="n">10.1</span> A public JSON feed</h3>
+  <p>A <code>route.ts</code> file answers HTTP requests with a <code>Response</code>, like an Express handler. Use one where something <i>outside</i> the app needs data. Your own pages never call it: a Server Component calling your own API would be an extra trip to reach code it could just import.</p>
+  <div class="code"><div class="file">app/api/markets/route.ts</div><pre><code>import { getPublicMarkets } from '@/lib/data/public';
+
+export async function GET() {
+  return Response.json(await getPublicMarkets());
+}</code></pre></div>
+  <p><b>Your turn:</b></p>
+  <ol>
+    <li><code>getPublicMarkets()</code>: cached with <code>max</code> and the <code>markets</code> tag, selecting only public fields (slug, name, area, address, lat, lng, day, hours, season) plus the page URL. Never <code>organiserId</code>. <code>'use cache'</code> can't go directly in a route handler, which is why it's a separate function.</li>
+    <li><code>app/api/markets/[slug]/route.ts</code>, typed with <code>RouteContext&lt;'/api/markets/[slug]'&gt;</code>, answering 404 with JSON for an unknown slug.</li>
+    <li>An <code>api.http</code> file with both requests, for VS Code's REST Client.</li>
+  </ol>
+  <p><b>Decide and log:</b> should other sites' JavaScript be allowed to read this feed (an <code>Access-Control-Allow-Origin: *</code> header)? It's public and read-only. What would change your answer?</p>
+  <div class="dw"><b>Done when</b><ul><li>Both endpoints answer from <code>api.http</code>, and the unknown slug gets a JSON 404.</li><li>No field in the response is something a visitor couldn't already see on the site.</li></ul></div>
+  <p class="cm">Commit: <code>Add a public JSON feed of markets</code></p>
+  <label class="tick"><input type="checkbox" id="c10-1"> Step done</label>
+</article>
+
+<article class="step" id="s10-2">
+  <h3><span class="n">10.2</span> An "Add to calendar" file</h3>
+  <p>A folder can be named <code>calendar.ics</code>, so the URL looks like a file. Calendar apps read the iCalendar text format.</p>
+  <div class="code"><div class="file">app/(site)/markets/[slug]/calendar.ics/route.ts</div><pre><code>import { getMarket } from '@/lib/data/markets';
+import { nextMarketDates } from '@/lib/schedule';
+
+const esc = (s: string) =&gt; s.replace(/[\\,;]/g, (c) =&gt; `\\${c}`);
+const compact = (s: string) =&gt; s.replace(/[-:]/g, '');
+
+export async function GET(_request: Request, ctx: RouteContext&lt;'/markets/[slug]/calendar.ics'&gt;) {
+  const { slug } = await ctx.params;
+  const market = await getMarket(slug);
+  if (!market) return new Response('Not found', { status: 404 });
+
+  const stamp = compact(new Date().toISOString()).replace(/\.\d{3}/, '');
+  const events = nextMarketDates(market, new Date(), 8).flatMap((date) =&gt; [
+    'BEGIN:VEVENT',
+    `UID:${market.slug}-${date}@marketmap`,
+    `DTSTAMP:${stamp}`,
+    `DTSTART;TZID=America/Vancouver:${compact(date)}T${compact(market.opensAt).slice(0, 6)}`,
+    `DTEND;TZID=America/Vancouver:${compact(date)}T${compact(market.closesAt).slice(0, 6)}`,
+    `SUMMARY:${esc(market.name)}`,
+    `LOCATION:${esc(market.address)}`,
+    'END:VEVENT',
+  ]);
+
+  const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MarketMap//EN', ...events, 'END:VCALENDAR'];
+  return new Response(body.join('\r\n'), {
+    headers: {
+      'Content-Type': 'text/calendar; charset=utf-8',
+      'Content-Disposition': `attachment; filename="${market.slug}.ics"`,
+    },
+  });
+}</code></pre></div>
+  <ol>
+    <li><b>Your turn:</b> <code>nextMarketDates(market, from, count)</code> in <code>lib/schedule.ts</code>: the next <code>count</code> dates, as <code>YYYY-MM-DD</code> in Vancouver time, that fall on the market's day and in its season. Pure, so phase 11 can test it.</li>
+    <li>Link to it from the market page with a plain <code>&lt;a href&gt;</code>, not <code>Link</code>: it's a file, not a page.</li>
+  </ol>
+  <p class="mute">The file names the time zone without describing it in a VTIMEZONE block. Most calendar apps accept that; a strict validator will warn. Also notice there's no Suspense or <code>connection()</code> here: a route handler that reads the time simply runs for each request.</p>
+  <div class="dw"><b>Done when</b><ul><li>The link downloads a file that your calendar app imports with eight correct dates and times.</li><li>A seasonal market in December lists dates from next May.</li></ul></div>
+  <p class="cm">Commit: <code>Add a calendar file for each market</code></p>
+  <label class="tick"><input type="checkbox" id="c10-2"> Step done</label>
+</article>
+
+<article class="step" id="s10-3">
+  <h3><span class="n">10.3</span> Refresh the cache from outside</h3>
+  <p>Imagine a market association's system updates vendor lists, or you fix a typo straight in Drizzle Studio. Nothing called <code>updateTag</code>, so the cached pages keep the old data for up to a year. A webhook lets that outside system say "this changed".</p>
+  <div class="code"><div class="file">app/api/revalidate/route.ts</div><pre><code>import { timingSafeEqual } from 'node:crypto';
+import { revalidateTag } from 'next/cache';
+import { z } from 'zod';
+import { env } from '@/lib/env';
+
+const Body = z.object({
+  tag: z.string().regex(/^(markets|market:[a-z0-9-]+|vendors:\d+|reviews:\d+)$/),
+});
+
+function rightSecret(given: string | null) {
+  if (!given) return false;
+  const a = Buffer.from(given);
+  const b = Buffer.from(env.REVALIDATE_SECRET);
+  return a.length === b.length &amp;&amp; timingSafeEqual(a, b);
+}
+
+export async function POST(request: Request) {
+  if (!rightSecret(request.headers.get('x-revalidate-secret'))) {
+    return Response.json({ error: 'Not allowed' }, { status: 401 });
+  }
+  const parsed = Body.safeParse(await request.json().catch(() =&gt; null));
+  if (!parsed.success) return Response.json({ error: 'Send {"tag": "..."}' }, { status: 400 });
+
+  revalidateTag(parsed.data.tag, 'max');
+  return Response.json({ revalidated: parsed.data.tag });
+}</code></pre></div>
+  <p>Add <code>REVALIDATE_SECRET</code> (32 random characters, made like the auth secret) to <code>.env</code>, <code>.env.example</code> and <code>lib/env.ts</code>. <code>timingSafeEqual</code> takes the same time whether the first letter or the last is wrong, so nobody can guess the secret one character at a time.</p>
+  <div class="code"><div class="file">api.http (add)</div><pre><code>POST http://localhost:3000/api/revalidate
+Content-Type: application/json
+x-revalidate-secret: {{$dotenv REVALIDATE_SECRET}}
+
+{"tag": "market:metrotown-saturday"}</code></pre></div>
+  <h4>Watch stale-while-revalidate</h4>
+  <ol>
+    <li>In a production build, change a market's description in Drizzle Studio. Reload its page: still the old text.</li>
+    <li>Send the webhook. Reload: <b>still old</b>, once. Reload again: new. That first visitor got the stored page instantly while the server rebuilt it in the background.</li>
+    <li>Compare with an organiser's edit, which uses <code>updateTag</code> and shows the change on the very next load. <code>updateTag</code> only works inside Server Actions; route handlers use <code>revalidateTag</code>.</li>
+  </ol>
+  <div class="dw"><b>Done when</b><ul><li>A wrong or missing secret gets 401; an unknown tag gets 400.</li><li>You've seen the one stale reload, and can say why it's there.</li></ul></div>
+  <p class="cm">Commit: <code>Add a revalidation webhook</code></p>
+  <label class="tick"><input type="checkbox" id="c10-3"> Step done</label>
+</article>
+
+<article class="step" id="s10-4">
+  <h3><span class="n">10.4</span> Sitemap, robots and link previews</h3>
+  <p>Like <code>icon.svg</code>, these are file conventions: name the file right and Next.js serves it at the right URL.</p>
+  <div class="code"><div class="file">app/sitemap.ts</div><pre><code>import type { MetadataRoute } from 'next';
+import { getMarkets } from '@/lib/data/markets';
+
+export default async function sitemap(): Promise&lt;MetadataRoute.Sitemap&gt; {
+  const base = process.env.SITE_URL ?? 'http://localhost:3000';
+  const markets = await getMarkets();
+  return [
+    { url: `${base}/` },
+    { url: `${base}/markets` },
+    { url: `${base}/map` },
+    ...markets.map((m) =&gt; ({ url: `${base}/markets/${m.slug}`, lastModified: m.updatedAt })),
+  ];
+}</code></pre></div>
+  <div class="code"><div class="file">app/(site)/markets/[slug]/opengraph-image.tsx</div><pre><code>import { ImageResponse } from 'next/og';
+import { getMarket } from '@/lib/data/markets';
+import { DAY_NAMES } from '@/lib/days';
+
+export const size = { width: 1200, height: 630 };
+export const contentType = 'image/png';
+export const alt = 'A MarketMap market card';
+
+export default async function Image(props: { params: Promise&lt;{ slug: string }&gt; }) {
+  const { slug } = await props.params;
+  const market = await getMarket(slug);
+
+  return new ImageResponse(
+    (
+      &lt;div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: '100%', height: '100%', padding: 64, background: '#2f6b3a', color: 'white' }}&gt;
+        &lt;div style={{ fontSize: 36 }}&gt;MarketMap&lt;/div&gt;
+        &lt;div style={{ fontSize: 84, fontWeight: 700 }}&gt;{market?.name ?? 'Market'}&lt;/div&gt;
+        &lt;div style={{ fontSize: 36 }}&gt;{market ? `${DAY_NAMES[market.dayOfWeek]}s · ${market.area}` : ''}&lt;/div&gt;
+      &lt;/div&gt;
+    ),
+    size,
+  );
+}</code></pre></div>
+  <p><b>Your turn:</b></p>
+  <ol>
+    <li><code>app/robots.ts</code>: allow everything except <code>/account</code>, <code>/organiser</code> and <code>/api/</code>, and point to the sitemap.</li>
+    <li>Add <code>SITE_URL</code> to your env files, and <code>metadataBase: new URL(process.env.SITE_URL ?? 'http://localhost:3000')</code> to the root metadata, so preview image URLs are absolute.</li>
+  </ol>
+  <p>The image is drawn from JSX with inline styles, using a subset of CSS (flexbox, no grid). It's rendered once per market and cached like a page.</p>
+  <div class="dw"><b>Done when</b><ul><li><code>/sitemap.xml</code> lists every market; <code>/robots.txt</code> shows your rules.</li><li><code>/markets/{slug}/opengraph-image</code> shows a card; view source on the market page has an <code>og:image</code> with a full URL.</li></ul></div>
+  <details><summary>Stuck?</summary><p>If the build asks for params for the image route, export the same <code>generateStaticParams</code> from the image file as from the page.</p></details>
+  <p class="cm">Commit: <code>Add a sitemap, robots rules and market preview images</code></p>
+  <label class="tick"><input type="checkbox" id="c10-4"> Step done</label>
+</article>
+
+<article class="step" id="s10-5">
+  <h3><span class="n">10.5</span> A vendor modal that's also a page</h3>
+  <p>Click a vendor on a market page: a modal opens over the market and the URL changes to the vendor's. Refresh or share that URL: a full vendor page. Two routing features make this work. A <b>parallel route</b> (a folder starting with <code>@</code>) gives a layout a second slot to render. An <b>intercepting route</b> (a folder starting with <code>(.)</code>) catches a navigation <i>from inside the app</i> and renders something else in its place.</p>
+  <div class="code"><pre><code>app/(site)/markets/[slug]/
+  layout.tsx                       renders {children} and {modal}
+  page.tsx                         the market
+  vendors/[vendorId]/page.tsx      full page: direct visits and refreshes
+  @modal/
+    default.tsx                    returns null: no modal
+    (.)vendors/[vendorId]/page.tsx the modal: clicks from inside the app</code></pre></div>
+  <div class="code"><div class="file">app/(site)/markets/[slug]/layout.tsx</div><pre><code>export default function MarketLayout({ children, modal }: LayoutProps&lt;'/markets/[slug]'&gt;) {
+  return (
+    &lt;&gt;
+      {children}
+      {modal}
+    &lt;/&gt;
+  );
+}</code></pre></div>
+  <div class="code"><div class="file">components/modal.tsx</div><pre><code>'use client';
+
+import { useRouter } from 'next/navigation';
+import { useEffect, useRef } from 'react';
+
+export function Modal({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+  const ref = useRef&lt;HTMLDialogElement&gt;(null);
+
+  useEffect(() =&gt; {
+    ref.current?.showModal();
+  }, []);
+
+  return (
+    &lt;dialog ref={ref} onClose={() =&gt; router.back()} className="m-auto w-full max-w-lg rounded p-6 backdrop:bg-black/50"&gt;
+      {children}
+      &lt;form method="dialog" className="mt-4"&gt;
+        &lt;button className="underline"&gt;Close&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/dialog&gt;
+  );
+}</code></pre></div>
+  <p><b>Your turn:</b></p>
+  <ol>
+    <li><code>components/vendor-details.tsx</code>: an async Server Component that takes the params promise, awaits it, loads the vendor (cached, tagged with its market's vendor tag) and shows name, category and description. <code>notFound()</code> if the vendor isn't in that market.</li>
+    <li>Both <code>vendors/[vendorId]/page.tsx</code> files render it inside <code>&lt;Suspense&gt;</code>; the <code>@modal</code> one wraps it in <code>&lt;Modal&gt;</code>.</li>
+    <li>Each vendor in the market's list becomes a <code>Link</code> to <code>/markets/{slug}/vendors/{id}</code>.</li>
+  </ol>
+  <p>The native <code>&lt;dialog&gt;</code> gives you focus trapping and Escape to close for free. Closing it calls <code>router.back()</code>, which takes the URL back to the market and the slot back to <code>default.tsx</code>.</p>
+  <div class="dw"><b>Done when</b><ul><li>Clicking a vendor opens the modal over the market, and the URL changes.</li><li>Escape, Close and the browser's Back button all close it.</li><li>Refreshing on a vendor URL shows the full page; so does pasting it into a new tab.</li><li>Keyboard only: Tab stays inside the open modal.</li></ul></div>
+  <details><summary>Stuck?</summary><p>The market page 404s on refresh after adding <code>@modal</code>? The slot needs <code>default.tsx</code>: without it, Next.js doesn't know what to show in the slot on a direct visit. The modal doesn't open, only the full page? Check the <code>(.)</code> folder sits inside <code>@modal</code>, and that slots don't count as a level: <code>(.)vendors</code> means "<code>vendors</code> at this same level".</p></details>
+  <p class="cm">Commit: <code>Show vendors in a modal with intercepting routes</code></p>
+  <label class="tick"><input type="checkbox" id="c10-5"> Step done</label>
+</article>
+
+<p class="ia"><b>In an interview:</b> "When would you still build a REST API next to Next.js?" When something other than your own pages needs the data: a mobile app, a partner, a webhook, a calendar app. Your own UI uses Server Components and Server Actions; Route Handlers are the door for everyone else, and they only show public fields.</p>
+</div></section>
+
+<!-- ============ PHASE 11 ============ -->
+<section class="phase" id="p11">
+<div class="phead"><div class="pn x">11</div><div>
+  <span class="lvl">Intermediate</span>
+  <h2 class="x">Testing</h2>
+  <p class="pmeta"><b>You build:</b> unit tests for the time and safety logic, a component test for the optimistic button, and Playwright tests that drive the real built app as a visitor, a member and an organiser.</p>
+  <p class="pmeta"><b>Why it matters:</b> automated tests were in 7 of the 17 postings you read for RouteDesk. In Next.js there's a twist worth knowing: async Server Components can't be unit tested the usual way, so end-to-end tests carry more weight.</p>
+  <p class="pc" data-pc></p>
+</div></div>
+<div class="body">
+
+<article class="step" id="s11-1">
+  <h3><span class="n">11.1</span> Unit tests for the logic that's easy to get wrong</h3>
+  <div class="code sh"><pre><code>npm install -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom @testing-library/user-event @testing-library/jest-dom</code></pre></div>
+  <div class="code"><div class="file">vitest.config.mts</div><pre><code>import react from '@vitejs/plugin-react';
+import { fileURLToPath } from 'node:url';
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  plugins: [react()],
+  resolve: { alias: { '@': fileURLToPath(new URL('./', import.meta.url)) } },
+  test: {
+    environment: 'jsdom',
+    include: ['tests/unit/**/*.test.{ts,tsx}'],
+    setupFiles: ['./tests/unit/setup.ts'],
+  },
+});</code></pre></div>
+  <div class="code"><div class="file">tests/unit/setup.ts</div><pre><code>import '@testing-library/jest-dom/vitest';</code></pre></div>
+  <p>Add <code>"test": "vitest run"</code> and <code>"test:watch": "vitest"</code> to the scripts.</p>
+  <div class="code"><div class="file">tests/unit/schedule.test.ts</div><pre><code>import { describe, expect, it } from 'vitest';
+import { isOpenNow, type Schedule } from '@/lib/schedule';
+
+const saturday: Schedule = { dayOfWeek: 6, opensAt: '09:00:00', closesAt: '14:00:00', seasonFrom: null, seasonTo: null };
+const wednesdayEvening: Schedule = { ...saturday, dayOfWeek: 3, opensAt: '15:00:00', closesAt: '19:00:00' };
+
+describe('isOpenNow', () =&gt; {
+  it('is open at 10:00 on a winter Saturday', () =&gt; {
+    // 12 Dec 2026 is a Saturday. Vancouver is UTC-8 in winter: 10:00 there is 18:00 UTC.
+    expect(isOpenNow(saturday, new Date('2026-12-12T18:00:00Z'))).toBe(true);
+  });
+
+  it('is open at 10:00 on a summer Saturday', () =&gt; {
+    // 11 Jul 2026 is a Saturday. Vancouver is UTC-7 in summer: 10:00 there is 17:00 UTC.
+    expect(isOpenNow(saturday, new Date('2026-07-11T17:00:00Z'))).toBe(true);
+  });
+
+  it('is closed at closing time', () =&gt; {
+    expect(isOpenNow(saturday, new Date('2026-12-12T22:00:00Z'))).toBe(false);
+  });
+
+  it('uses the Vancouver day, not the UTC day', () =&gt; {
+    // 18:00 on Wednesday 16 Dec in Vancouver is already Thursday in UTC.
+    expect(isOpenNow(wednesdayEvening, new Date('2026-12-17T02:00:00Z'))).toBe(true);
+  });
+
+  it('is closed out of season', () =&gt; {
+    expect(isOpenNow({ ...saturday, seasonFrom: 5, seasonTo: 10 }, new Date('2026-12-12T18:00:00Z'))).toBe(false);
+  });
+});</code></pre></div>
+  <p><b>Your turn:</b> tests for <code>nextMarketDates</code> (right count, right weekday, skips the off-season, uses Vancouver dates) and for <code>safeNext</code> (allows <code>/markets</code>; refuses <code>https://evil.example</code>, <code>//evil.example</code>, <code>/\evil.example</code> and non-strings).</p>
+  <div class="dw"><b>Done when</b><ul><li><code>npm test</code> passes.</li><li>Break <code>isOpenNow</code> to use <code>now.getUTCDay()</code>: the Wednesday test fails. Put it back.</li></ul></div>
+  <details><summary>Stuck?</summary><p>The two Saturday tests depend on Vancouver still changing its clocks in spring and autumn. If British Columbia's rules ever change, the time zone data in Node changes with them, and these tests are the first place you'd notice.</p></details>
+  <p class="cm">Commit: <code>Test the schedule and redirect logic with Vitest</code></p>
+  <label class="tick"><input type="checkbox" id="c11-1"> Step done</label>
+</article>
+
+<article class="step" id="s11-2">
+  <h3><span class="n">11.2</span> Test a Client Component and the schemas</h3>
+  <p>React Testing Library renders Client Components like any React component. Because <code>FavouriteButton</code> takes the action as a prop, the test can hand it a fake one and control when it answers.</p>
+  <div class="code"><div class="file">tests/unit/favourite-button.test.tsx</div><pre><code>import { act, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { expect, it, vi } from 'vitest';
+import type { SaveResult } from '@/app/(site)/markets/[slug]/actions';
+import { FavouriteButton } from '@/components/favourite-button';
+
+it('flips at once, then rolls back when the server says no', async () =&gt; {
+  let finish!: (result: SaveResult) =&gt; void;
+  const action = vi.fn(() =&gt; new Promise&lt;SaveResult&gt;((resolve) =&gt; { finish = resolve; }));
+
+  render(&lt;FavouriteButton saved={false} action={action} /&gt;);
+  await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+  expect(screen.getByRole('button', { name: 'Saved' })).toBeInTheDocument();
+  expect(action).toHaveBeenCalledWith(true);
+
+  await act(async () =&gt; finish({ ok: false, message: 'Could not save' }));
+
+  expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument();
+  expect(screen.getByRole('status')).toHaveTextContent('Could not save');
+});</code></pre></div>
+  <p><b>Your turn:</b> tests for <code>SuggestionInput</code> and <code>MarketInput</code>: one valid case each, and one per rule you'd hate to break (empty website allowed, closing before opening refused, half a season refused).</p>
+  <p><b>What you can't test here:</b> async Server Components and anything that calls <code>cookies()</code> or the database. Unit testing them means faking half of Next.js. Keep the logic in plain functions you can test (as with <code>lib/schedule.ts</code>), and let Playwright test the pages.</p>
+  <div class="dw"><b>Done when</b><ul><li>The button test passes, and fails if you remove <code>useOptimistic</code> and set state only after the action.</li><li>Each schema has its valid case and its rule cases.</li></ul></div>
+  <p class="cm">Commit: <code>Test the favourite button and the form schemas</code></p>
+  <label class="tick"><input type="checkbox" id="c11-2"> Step done</label>
+</article>
+
+<article class="step" id="s11-3">
+  <h3><span class="n">11.3</span> Set up Playwright against the real build</h3>
+  <div class="code sh"><pre><code>npm init playwright@latest
+npm install -D dotenv-cli</code></pre></div>
+  <p>Answer: TypeScript, tests in <code>e2e</code>, no GitHub Actions workflow (you'll write your own in phase 12), install browsers yes. Then add a committed <code>.env.test</code> with the test database and test-only secrets:</p>
+  <div class="code"><div class="file">.env.test</div><pre><code>DATABASE_URL=postgres://marketmap:marketmap@localhost:5433/marketmap_test
+BETTER_AUTH_SECRET=test-only-secret-test-only-secret-1234
+BETTER_AUTH_URL=http://localhost:3000
+REVALIDATE_SECRET=test-only-revalidate-secret-12345678
+SITE_URL=http://localhost:3000
+DEMO_PASSWORD=marketmap-demo</code></pre></div>
+  <div class="code"><div class="file">package.json (add to scripts)</div><pre><code>"test:db": "dotenv -e .env.test -- drizzle-kit migrate &amp;&amp; dotenv -e .env.test -- tsx db/seed.ts",
+"e2e": "playwright test"</code></pre></div>
+  <div class="code"><div class="file">playwright.config.ts (the parts that matter)</div><pre><code>import { defineConfig, devices } from '@playwright/test';
+import dotenv from 'dotenv';
+
+dotenv.config({ path: '.env.test', quiet: true });
+
+export default defineConfig({
+  testDir: './e2e',
+  use: { baseURL: 'http://localhost:3000', trace: 'on-first-retry' },
+  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  webServer: {
+    command: 'npm run test:db &amp;&amp; npm run build &amp;&amp; npm run start',
+    url: 'http://localhost:3000',
+    reuseExistingServer: !process.env.CI,
+    timeout: 240_000,
+  },
+});</code></pre></div>
+  <ul>
+    <li><b>Why the production build:</b> caching, prefetching and streaming behave differently in <code>dev</code>. Test what visitors get.</li>
+    <li><b>Why seed first:</b> the build reads the database (<code>generateStaticParams</code>), and every run starts from the same known data.</li>
+    <li>Values already in the environment win over <code>.env</code>, both for Next.js and for <code>dotenv</code>, so the test database URL isn't replaced by your real one.</li>
+  </ul>
+  <div class="dw"><b>Done when</b><ul><li><code>npm run e2e</code> seeds the test database, builds, starts and runs Playwright's example test (then delete it).</li><li>Your development database is untouched afterwards.</li></ul></div>
+  <details><summary>Stuck?</summary><p>Stop <code>npm run dev</code> before running the tests. Locally, Playwright reuses a server already on port 3000, which would be your dev server and your real database.</p></details>
+  <p class="cm">Commit: <code>Set up Playwright against a production build</code></p>
+  <label class="tick"><input type="checkbox" id="c11-3"> Step done</label>
+</article>
+
+<article class="step" id="s11-4">
+  <h3><span class="n">11.4</span> Test the three journeys</h3>
+  <div class="code"><div class="file">e2e/visitor.spec.ts</div><pre><code>import { expect, test } from '@playwright/test';
+
+test('a visitor filters markets and opens one', async ({ page }) =&gt; {
+  await page.goto('/markets');
+  await page.getByLabel('Day').selectOption('Saturday');
+  await page.getByRole('button', { name: 'Filter' }).click();
+  await expect(page).toHaveURL(/day=6/);
+
+  await page.getByRole('link', { name: 'Metrotown Saturday Market' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Metrotown Saturday Market');
+});</code></pre></div>
+  <p><b>Your turn,</b> one file each:</p>
+  <ol>
+    <li><b>Member:</b> sign in as <code>member@marketmap.test</code> with <code>process.env.DEMO_PASSWORD</code>, save a market, find it on <code>/account</code>, post a review and see it in the list. Put sign-in in a helper function; you'll reuse it.</li>
+    <li><b>Organiser:</b> sign in, change a market's closing time, and check the public page shows the new time on the next load. This test is your proof that <code>updateTag</code> is wired up.</li>
+    <li><b>Guarded pages:</b> signed out, <code>/account</code> lands on sign-in; as the member, someone else's <code>/organiser/{slug}</code> is a 404.</li>
+    <li><b>The modal:</b> clicking a vendor opens a dialog; reloading shows the full vendor page.</li>
+  </ol>
+  <p>Find things the way a person does: by role, label and visible text. If a test is hard to write that way, the page is probably hard to use with a screen reader too.</p>
+  <div class="dw"><b>Done when</b><ul><li><code>npm run e2e</code> passes twice in a row (the seed resets the data between runs).</li><li>Remove the <code>updateTag</code> calls from <code>updateMarket</code>: the organiser test fails. Put them back.</li></ul></div>
+  <p class="cm">Commit: <code>Add Playwright tests for visitors, members and organisers</code></p>
+  <label class="tick"><input type="checkbox" id="c11-4"> Step done</label>
+</article>
+
+<p class="ia"><b>In an interview:</b> "How do you test a Next.js app?" Pure logic and Client Components with Vitest and Testing Library; async Server Components, Server Actions and caching end to end with Playwright against a production build and a seeded database. Point to the organiser test: it fails if the cache isn't updated.</p>
+</div></section>
+
+<!-- ============ PHASE 12 ============ -->
+<section class="phase" id="p12">
+<div class="phead"><div class="pn x">12</div><div>
+  <span class="lvl">Intermediate</span>
+  <h2 class="x">Deploy and CI</h2>
+  <p class="pmeta"><b>You build:</b> a GitHub Actions run of every check on every push, a Neon database, the app live on Vercel, and a production check-up.</p>
+  <p class="pmeta"><b>Why it matters:</b> a live link is what a recruiter opens. Vercel is where most Next.js apps live, and knowing what the build needs (a database, secrets, the right region) is part of knowing Next.js.</p>
+  <p class="pc" data-pc></p>
+</div></div>
+<div class="body">
+
+<article class="step" id="s12-1">
+  <h3><span class="n">12.1</span> Run every check on every push</h3>
+  <p>Add <code>"typecheck": "next typegen &amp;&amp; tsc --noEmit"</code> to the scripts. <code>next typegen</code> writes the <code>PageProps</code> and <code>RouteContext</code> types, which a fresh checkout doesn't have yet.</p>
+  <div class="code"><div class="file">.github/workflows/ci.yml</div><pre><code>name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_USER: marketmap
+          POSTGRES_PASSWORD: marketmap
+          POSTGRES_DB: marketmap_test
+        ports:
+          - 5433:5432
+        options: &gt;-
+          --health-cmd "pg_isready -U marketmap"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report</code></pre></div>
+  <ol>
+    <li>The service database is <code>marketmap_test</code> on port 5433, exactly what <code>.env.test</code> expects, so the same scripts work locally and in CI.</li>
+    <li>On GitHub, protect <code>main</code>: require the CI check to pass before merging. From now on, work on a branch and open a pull request, even alone.</li>
+  </ol>
+  <div class="dw"><b>Done when</b><ul><li>A push shows a green check on GitHub.</li><li>A pull request with a deliberately failing test can't be merged.</li><li>When Playwright fails, the report is downloadable from the run.</li></ul></div>
+  <p class="cm">Commit: <code>Run types, lint, unit and end-to-end tests in GitHub Actions</code></p>
+  <label class="tick"><input type="checkbox" id="c12-1"> Step done</label>
+</article>
+
+<article class="step" id="s12-2">
+  <h3><span class="n">12.2</span> Neon and Vercel</h3>
+  <p>The free plans of both are enough for a portfolio project.</p>
+  <ol>
+    <li><b>Neon:</b> make a project with PostgreSQL 17 in <b>AWS US West 2 (Oregon)</b>, the closest region to Vancouver. Copy two connection strings: the <b>pooled</b> one (its host has <code>-pooler</code>) for the app, and the <b>direct</b> one for migrations.</li>
+    <li>Make <code>.env.neon</code> locally (ignored by <code>.env*</code>) with the direct URL, a <b>new</b> <code>BETTER_AUTH_SECRET</code>, <code>DEMO_PASSWORD</code>, <code>BETTER_AUTH_URL</code> set to your future Vercel address, and every other key <code>lib/env.ts</code> requires. Then, <b>once, before anyone uses the site</b>, migrate and seed. The seed empties every table: never run it against production again.</li>
+  </ol>
+  <div class="code sh"><pre><code>npx dotenv -e .env.neon -- drizzle-kit migrate
+npx dotenv -e .env.neon -- tsx db/seed.ts</code></pre></div>
+  <ol start="3">
+    <li><b>Vercel:</b> sign in with GitHub, add a new project and import <code>marketmap</code>. It recognises Next.js by itself.</li>
+    <li>Before deploying, add the Production environment variables: <code>DATABASE_URL</code> (the <b>pooled</b> URL), <code>BETTER_AUTH_SECRET</code> (the new one), <code>BETTER_AUTH_URL</code>, <code>REVALIDATE_SECRET</code> (new) and <code>SITE_URL</code>. The build itself needs the database, for <code>generateStaticParams</code> and the prerendered pages.</li>
+    <li>In the project's Functions settings, set the region to Portland (<code>pdx1</code>), next to the database. Each query crosses that distance, so the region pair matters more than any code change.</li>
+    <li>Deploy. If the real address differs from your guess, fix <code>BETTER_AUTH_URL</code> and <code>SITE_URL</code> and redeploy.</li>
+  </ol>
+  <p><b>Decide and log:</b> how migrations reach production from now on. Simplest: you run <code>drizzle-kit migrate</code> against Neon before merging a pull request that has one, and only write migrations that the old code can live with (add columns; don't rename them in one go). Write down which you chose and why.</p>
+  <p class="mute">Every pull request also gets a preview deployment. Give the Preview environment its own <code>DATABASE_URL</code> (a Neon branch) so test edits never touch the demo data. Signing in on preview addresses needs Better Auth's <code>trustedOrigins</code> setting; check its docs if you want it.</p>
+  <div class="dw"><b>Done when</b><ul><li>The live site loads, with markets from Neon.</li><li>You can sign in with both demo logins.</li><li>No secret appears in the repo, the build log or the page source.</li></ul></div>
+  <p class="cm">Commit: <code>Log the deploy and migration decisions</code></p>
+  <label class="tick"><input type="checkbox" id="c12-2"> Step done</label>
+</article>
+
+<article class="step" id="s12-3">
+  <h3><span class="n">12.3</span> Check it like a stranger would</h3>
+  <ol>
+    <li><b>Your turn:</b> print the demo logins on the sign-in page: "Try it: <code>member@marketmap.test</code> or <code>organiser@marketmap.test</code>, password <code>marketmap-demo</code>".</li>
+    <li>On the live site, as the organiser, change a closing time; check the public page shows it on the next load. Change it back.</li>
+    <li>Send the revalidation webhook to the live site from <code>api.http</code>, with the production secret kept in a local <code>.env</code> entry, not in the file.</li>
+    <li>Run Lighthouse (mobile) on a market page. Fix anything under 90 for accessibility and SEO, and look at what holds performance back.</li>
+    <li>Paste a market link into a message to yourself in a chat app that shows link previews: your card should appear.</li>
+    <li>Open the site on your phone, on mobile data. Try the map, saving and the vendor modal.</li>
+    <li>In Vercel, open the project's logs while you click around. Find the request for a market page and the one for a Server Action.</li>
+  </ol>
+  <div class="dw"><b>Done when</b><ul><li>Every item above works on the live site, and anything you fixed is committed.</li><li>Lighthouse accessibility and SEO are 90 or above on a market page.</li></ul></div>
+  <p class="cm">Commit: <code>Show demo logins and fix production check findings</code></p>
+  <label class="tick"><input type="checkbox" id="c12-3"> Step done</label>
+</article>
+
+<p class="ia"><b>In an interview:</b> "What does your deploy look like?" Every pull request runs types, lint, unit tests and Playwright against a production build with a real Postgres in GitHub Actions, and gets a Vercel preview. Merging to <code>main</code> deploys. The functions run in Portland, next to the Neon database in Oregon.</p>
+</div></section>
+
+<!-- ============ PHASE 13 ============ -->
+<section class="phase" id="p13">
+<div class="phead"><div class="pn x">13</div><div>
+  <span class="lvl">Wrap-up</span>
+  <h2 class="x">Portfolio finish</h2>
+  <p class="pmeta"><b>You build:</b> the README, a tidy decision log, the portfolio and résumé entries, and practised answers.</p>
+  <p class="pmeta"><b>Why it matters:</b> a reviewer gives a repo about a minute. The README decides whether they open the demo, and your answers decide the interview.</p>
+  <p class="pc" data-pc></p>
+</div></div>
+<div class="body">
+
+<article class="step" id="s13-1">
+  <h3><span class="n">13.1</span> The README</h3>
+  <div class="code"><div class="file">README.md (outline)</div><pre><code># MarketMap
+
+A farmers' market guide for Metro Vancouver: find who's open,
+save favourites, and let organisers keep their market up to date.
+
+Live demo: https://...   (demo logins are on the sign-in page)
+
+![A market page](docs/market-page.png)
+
+## Why I built it
+## What it does
+## Stack
+## How it fits together
+
+```mermaid
+flowchart LR
+  B[Browser] -- HTML, RSC, Server Actions --&gt; N[Next.js on Vercel]
+  N -- SQL via Drizzle --&gt; P[(PostgreSQL on Neon)]
+  X[Calendar apps, feeds, webhooks] -- HTTP --&gt; N
+```
+
+## How each page is rendered   (link docs/rendering.md)
+## Run it locally
+## Tests
+## Decisions
+## How I used AI
+## Photo credits</code></pre></div>
+  <ul>
+    <li>Four screenshots: a market page, the map, the vendor modal, the organiser editor. A short GIF of saving a market is even better.</li>
+    <li>"Why I built it" in two or three sentences: you wanted to learn Next.js properly after a React and Express project, and picked an app that needs both static and personal pages.</li>
+    <li>"How I used AI": I wrote the code; AI explained errors and reviewed my code; the full record is in <code>AI_LOG.md</code>.</li>
+    <li>Say plainly that the markets are invented.</li>
+  </ul>
+  <div class="dw"><b>Done when</b><ul><li>Someone new could run it locally from the README alone. Test that in a fresh clone.</li><li>GitHub renders the Mermaid diagram.</li></ul></div>
+  <p class="cm">Commit: <code>Write the README</code></p>
+  <label class="tick"><input type="checkbox" id="c13-1"> Step done</label>
+</article>
+
+<article class="step" id="s13-2">
+  <h3><span class="n">13.2</span> Tidy the decision log</h3>
+  <p>Give each entry the same four lines (context, decision, why, trade-off) and check these are all there:</p>
+  <ul>
+    <li>Cache Components from the start</li>
+    <li>Drizzle instead of plain <code>pg</code></li>
+    <li>Seasons as months</li>
+    <li>How spam is handled</li>
+    <li>404 instead of 403 for someone else's market</li>
+    <li>Better Auth instead of hand-written sessions</li>
+    <li>Cache lifetimes, and why each isn't <code>max</code></li>
+    <li>"Open now" on the server in Vancouver time</li>
+    <li>Whether the JSON feed allows other sites</li>
+    <li>How migrations reach production</li>
+  </ul>
+  <div class="dw"><b>Done when</b><ul><li>Every entry has a trade-off. An entry without one is a preference, not a decision.</li></ul></div>
+  <p class="cm">Commit: <code>Tidy the decision log</code></p>
+  <label class="tick"><input type="checkbox" id="c13-2"> Step done</label>
+</article>
+
+<article class="step" id="s13-3">
+  <h3><span class="n">13.3</span> Portfolio, résumé and skill levels</h3>
+  <ol>
+    <li>Ask Claude to check the claims below against the repo before anything goes public, as you did for FFXIV Radar and RouteDesk.</li>
+    <li>Portfolio: a MarketMap entry in <code>src/lib/library.ts</code> with screenshots and the live link. Remember the site only updates when <code>dist/</code> is uploaded to Hostinger.</li>
+    <li>Résumé: one project entry, for example: "MarketMap (Next.js 16, TypeScript, PostgreSQL): a farmers' market guide built with Server Components and Server Actions, role-based login, tag-based caching with partial prerendering, and a Leaflet map. Tested with Vitest, React Testing Library and Playwright in GitHub Actions; deployed on Vercel with Neon."</li>
+    <li>LinkedIn: add it as a project, with the text approved first.</li>
+    <li>Add or move up the Next.js row in your <code>skill-levels.md</code>.</li>
+  </ol>
+  <div class="dw"><b>Done when</b><ul><li>The portfolio, résumé and LinkedIn all link to the live demo and the repo, and every claim matches the code.</li></ul></div>
+  <label class="tick"><input type="checkbox" id="c13-3"> Step done</label>
+</article>
+
+<article class="step" id="s13-4">
+  <h3><span class="n">13.4</span> Practise the answers out loud</h3>
+  <p>Answer each in about a minute, out loud, then open the code you mention and check you were right. Keep notes in a private file.</p>
+  <ol>
+    <li>What's the difference between a Server Component and a Client Component, and where does each run?</li>
+    <li>Why is <code>params</code> a Promise?</li>
+    <li>Walk me through what happens when a member saves a market.</li>
+    <li>What's in the static shell of a market page, and what streams in later?</li>
+    <li><code>updateTag</code>, <code>revalidateTag</code>, <code>revalidatePath</code>, <code>refresh</code>: when do you use each?</li>
+    <li>Why does the "Open now" badge call <code>connection()</code>?</li>
+    <li>Server Actions are public endpoints. How do you protect yours?</li>
+    <li>Why check the session in the page when proxy already redirects?</li>
+    <li>How do you avoid request waterfalls?</li>
+    <li>What do your unit tests cover, and what can only Playwright test?</li>
+    <li>When would you add a REST API to a Next.js app?</li>
+    <li>Where did AI help, and how did you check what it told you?</li>
+  </ol>
+  <div class="dw"><b>Done when</b><ul><li>You can answer all twelve without notes, and each answer names a file.</li></ul></div>
+  <label class="tick"><input type="checkbox" id="c13-4"> Step done</label>
+</article>
+
+<p class="ia"><b>Done.</b> MarketMap is live, tested and explained. You can build with Next.js the way current teams do, and say why each piece runs where it runs and stays cached as long as it does.</p>
+</div></section>
+
+<section class="phase stretch" id="stretch" aria-label="Stretch goals">
+<div class="phead"><div class="pn x">+</div><div>
+  <h2 class="x">Stretch goals</h2>
+  <p class="pmeta">Each is a good pull request after the main build. Pick the ones that match the jobs you're applying for.</p>
+</div></div>
+<div class="body">
+  <div class="scroll"><table>
+    <thead><tr><th>Goal</th><th>What you'd learn</th></tr></thead>
+    <tbody>
+      <tr><td>Organisers upload photos</td><td>Uploading to Vercel Blob or S3 with a signed URL, and <code>next/image</code> with <code>remotePatterns</code></td></tr>
+      <tr><td>Search markets and vendors</td><td>PostgreSQL full-text search, with the query in the URL like the filters</td></tr>
+      <tr><td>Markets near me</td><td>The browser's Geolocation API, and sorting by distance in SQL or with PostGIS</td></tr>
+      <tr><td>A weekend email digest</td><td>Vercel Cron Jobs calling a route handler, and an email API</td></tr>
+      <tr><td>Typed links</td><td><code>typedRoutes: true</code>, so a typo in an <code>href</code> fails the build</td></tr>
+      <tr><td>Turn on the React Compiler</td><td>Compare re-renders in React DevTools' Profiler before and after, and log what changed</td></tr>
+      <tr><td>Punjabi or Chinese</td><td>Translated routes with a <code>[lang]</code> segment, for two languages widely spoken in Metro Vancouver</td></tr>
+      <tr><td>Self-host with Docker</td><td><code>output: 'standalone'</code>, a Dockerfile and Railway, to compare with Vercel and with RouteDesk's deploy</td></tr>
+      <tr><td>A Next.js front end for RouteDesk</td><td>RouteDesk's driver view as Server Components reading its Express API, which is the stretch goal RouteDesk itself suggests</td></tr>
+      <tr><td>Accessibility audit</td><td>axe DevTools and a full screen reader pass of saving, reviewing and the vendor modal</td></tr>
+    </tbody>
+  </table></div>
+</div>
+</section>
+
+</div>
+</div></main>
+
+<footer class="foot g"><div class="w">
+  <p>Written 5 December 2026 for Next.js 16.5, Better Auth 1.7 and Drizzle ORM. Libraries change: when a command or option here doesn't match, the library's own docs win, and that's worth an AI log line too. The markets in this guide are invented.</p>
+</div></footer>
+
+<script src="guide.js"></script>
+</body>
+</html>
