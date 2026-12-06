@@ -33,6 +33,7 @@ p{margin:0 0 14px}
 .next{font-size:14px;font-weight:700;text-decoration:none;background:var(--ink);color:var(--bg);padding:9px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(46vw,380px)}
 .next:hover{background:var(--acc);color:var(--onacc)}
 @media (max-width:700px){.nt{display:none}}
+@media (max-width:900px){.mk2{display:none}}
 @media (max-width:480px){.mark{display:none}}
 header.top{border-top:10px solid var(--ink);padding-block:clamp(28px,4vw,52px) 26px}
 .top .w{display:grid;gap:26px}
@@ -74,6 +75,8 @@ h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 14px}
 .barw i{display:block;height:100%;background:var(--acc)}
 .sk .v{font-size:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:3em}
 .arch{display:grid;margin-top:22px}
+.span{grid-column:1/-1}
+.span .arch{margin-top:0}
 @media (min-width:620px){.arch{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr)}}
 .box{border:2px solid var(--ink);padding:12px 14px}
 .box b{display:block;font-family:var(--wide);font-stretch:112%;font-size:17px}
@@ -97,6 +100,17 @@ h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 14px}
 .toc .k{font-family:var(--wide);font-stretch:112%;font-weight:800}
 .toc .c{color:var(--mute);font-variant-numeric:tabular-nums}
 .toc a.full .c{color:var(--acc);font-weight:700}
+/* Each phase opens a list of its steps (guide.js builds it) */
+.toc>ol>li>a{grid-template-columns:2em minmax(0,1fr) auto 1em}
+.toc>ol>li>a::after{content:"\25B8";color:var(--mute);text-align:right}
+.toc>ol>li.open>a::after{content:"\25BE";color:var(--acc)}
+.toc>ol>li.open>a{font-weight:700}
+.toc .sub{border-top:0;border-bottom:1px solid var(--rule);padding:4px 0 8px 2em}
+.toc .sub a{grid-template-columns:18px 2.3em minmax(0,1fr);align-items:start;padding:4px 0;border-bottom:0;font-size:13px;line-height:1.35;position:relative}
+.toc .ck{display:flex;align-items:center;justify-content:center;width:16px;height:16px;margin-top:1px;border:2px solid var(--mute);font-size:11px;font-weight:800;line-height:1;color:transparent}
+.toc .sub li.done .ck{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.toc .sn{color:var(--mute);font-variant-numeric:tabular-nums}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .phase{padding-top:36px;scroll-margin-top:60px}
 .phead{display:grid;gap:4px 28px;border-top:10px solid var(--ink);padding-top:18px}
 @media (min-width:760px){.phead{grid-template-columns:116px minmax(0,1fr)}.body{margin-left:144px}}
@@ -106,9 +120,9 @@ h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 14px}
 .pmeta{font-size:15px;margin:0 0 6px;max-width:68ch}
 .pmeta b{font-weight:700}
 .pc{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;margin:8px 0 0}
-.step{border-top:2px solid var(--ink);padding-block:18px 8px;margin-top:26px;scroll-margin-top:66px;max-width:780px}
-.step h3{font-size:21px;margin:0 0 12px;display:flex;gap:12px;align-items:baseline;line-height:1.25}
-.step h3 .n{font-family:var(--wide);font-stretch:112%;font-weight:800;font-size:15px;padding:2px 7px;border:2px solid var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.step{border-top:4px solid var(--ink);padding-block:20px 8px;margin-top:40px;scroll-margin-top:66px;max-width:780px}
+.step h3{font-family:var(--wide);font-stretch:112%;font-weight:800;letter-spacing:-.01em;font-size:clamp(22px,2.4vw,27px);margin:0 0 16px;display:flex;gap:14px;align-items:baseline;line-height:1.2}
+.step h3 .n{flex:none;font-size:16px;letter-spacing:0;padding:3px 9px;background:var(--ink);color:var(--bg);border:2px solid var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
 .step.done h3 .n{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 .step ol,.step ul{padding-left:1.3em;margin:0 0 14px}
 .step li{margin-bottom:6px}
@@ -167,4 +181,4 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 th{border-bottom:2px solid var(--ink);font-size:14px}
 .foot{padding-block:28px 48px;border-top:10px solid var(--ink);font-size:14px;color:var(--mute)}
-@media (max-width:600px){table{font-size:13px}th,td{padding:6px 8px 6px 0}.step h3{font-size:19px}}
+@media (max-width:600px){table{font-size:13px}th,td{padding:6px 8px 6px 0}.step h3{font-size:20px}}

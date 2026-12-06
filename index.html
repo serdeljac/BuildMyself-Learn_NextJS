@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MarketMap Build Guide</title>
+<title>BuildMyself - Learn Next.JS</title>
 <meta name="description" content="Step-by-step guide to learning Next.js, from first page to intermediate, by building MarketMap, a farmers' market guide for Metro Vancouver.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
 </head>
 <body>
 <div class="bar g"><div class="w">
-  <a class="mark x" href="#top">MarketMap</a>
+  <a class="mark x" href="#top">BuildMyself<span class="mk2"> - Learn Next.JS</span></a>
   <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
   <span class="count" id="barCount">0/59</span>
   <a class="next" data-next href="#s0-1"><span class="nn">Next: 0.1</span><span class="nt"> Prerequisites</span></a>
@@ -20,8 +20,8 @@
 
 <header class="top g" id="top"><div class="w">
   <div>
-    <h1 class="x">MarketMap build guide</h1>
-    <p class="lede">Learn Next.js from your first page to intermediate by building a farmers' market guide for Metro Vancouver, one checked step at a time. You write every line. This page says what to build next, what Next.js is doing underneath, and how to know it works.</p>
+    <h1 class="x">BuildMyself - Learn Next.JS</h1>
+    <p class="lede">Learn Next.js from your first page to intermediate by building MarketMap, a farmers' market guide for Metro Vancouver, one checked step at a time. You write every line. This page says what to build next, what Next.js is doing underneath, and how to know it works.</p>
     <p class="lede">14 phases, 59 steps. Most steps take one to three hours, so at 8 to 10 hours a week the whole build is about three months. Ticks are saved in this browser only.</p>
   </div>
   <div class="score">
@@ -55,10 +55,10 @@
 <section class="band g"><div class="w two">
   <div>
     <h2 class="x">One app instead of two</h2>
-    <p>RouteDesk splits the work in two: React runs in the browser and asks an Express API for JSON. Next.js closes that gap. Components run on the server and read the database themselves, forms call functions that run on the server, and the browser gets finished HTML plus only the JavaScript the interactive parts need.</p>
+    <p>A plain React app splits the work in two: React runs in the browser and asks a separate API, such as an Express server, for JSON. Next.js closes that gap. In MarketMap, the app you'll build, components run on the server and read the database themselves, forms call functions that run on the server, and the browser gets finished HTML plus only the JavaScript the interactive parts need.</p>
     <p>So for your own pages there's no REST layer to design. You'll still write a few HTTP endpoints in phase 10, but only where someone outside the app needs one: a public JSON feed, a calendar file, a webhook.</p>
-    <p>What carries over: React, TypeScript, SQL, Zod, testing and deploys. What's new is two questions you'll answer for every piece of code: <b>where does this run</b>, and <b>how long may this result be cached</b>. Answering those well is most of what "intermediate Next.js" means, and most of what interviewers ask.</p>
-    <p class="mute">You don't need RouteDesk finished first. If React still feels new, step 0.1 says what to brush up. Written for Next.js 16.5, with Cache Components on, which is the default for new apps. React's own docs recommend starting new apps with a framework, and Next.js is the first one they list.</p>
+    <p>What carries over from React and Express: React, TypeScript, SQL, Zod, testing and deploys. What's new is two questions you'll answer for every piece of code: <b>where does this run</b>, and <b>how long may this result be cached</b>. Answering those well is most of what "intermediate Next.js" means, and most of what interviewers ask.</p>
+    <p class="mute">If React still feels new, step 0.1 says what to brush up. Written for Next.js 16.5, with Cache Components on, which is the default for new apps. React's own docs recommend starting new apps with a framework, and Next.js is the first one they list.</p>
   </div>
   <div class="skills" role="table" aria-label="Where the guide spends its steps">
     <div class="sk h" role="row"><span role="columnheader">Topic and the phases that teach it</span><span role="columnheader">Steps that practise it (of 59)</span><span role="columnheader"></span></div>
@@ -81,14 +81,6 @@
     <p>MarketMap answers a Saturday morning question: which farmers' markets are open, who's selling there, and how do I get there? Visitors browse and filter markets and see them on a map. Members save favourites and write reviews. Organisers edit their own market's hours and vendor list, and the public page updates the moment they save.</p>
     <p>That mix is what Next.js is built for: pages that are the same for everyone and can be served instantly, small parts that depend on who's signed in, and forms that change data. Every Next.js job you'd apply for has the same mix, whether it's a shop, a dashboard or a marketing site.</p>
     <p class="mute">The markets are invented, placed in real neighbourhoods. Real names, hours and seasons change, and your demo shouldn't be wrong about a real business.</p>
-    <div class="arch" aria-label="How the parts talk">
-      <div class="box"><b>Browser</b><span>Client Components: map, filters, save button, forms</span></div>
-      <div class="arrow">HTML, RSC payload, Server Actions</div>
-      <div class="box"><b>Next.js server</b><span>Server Components, Server Actions, Route Handlers, proxy</span></div>
-      <div class="arrow">SQL via Drizzle</div>
-      <div class="box"><b>PostgreSQL</b><span>markets, vendors, reviews, favourites, users</span></div>
-    </div>
-    <p class="stack"><b>Also:</b> TypeScript everywhere, Tailwind CSS, Zod, Better Auth, react-leaflet, Vitest, React Testing Library, Playwright, GitHub Actions, Vercel, Neon.</p>
   </div>
   <div class="screens">
     <div class="scr"><div><span class="who">Visitor</span><b>Home</b></div><span>Markets open today, with an "Open now" badge worked out from Vancouver time, plus a few featured markets.</span></div>
@@ -98,6 +90,16 @@
     <div class="scr"><div><span class="who">Member</span><b>Saved and reviews</b></div><span>A Save button that responds at once and rolls back if the server says no, a review form, and a page of your saved markets.</span></div>
     <div class="scr"><div><span class="who">Organiser</span><b>My market</b></div><span>Edit hours, season and description, add and remove vendors. Changes show on the public page straight away.</span></div>
     <div class="scr"><div><span class="who">Everyone</span><b>Sign in</b></div><span>Email and password, with the demo logins printed on the page so a recruiter can try each role.</span></div>
+  </div>
+  <div class="span">
+    <div class="arch" aria-label="How the parts talk">
+      <div class="box"><b>Browser</b><span>Client Components: map, filters, save button, forms</span></div>
+      <div class="arrow">HTML, RSC payload, Server Actions</div>
+      <div class="box"><b>Next.js server</b><span>Server Components, Server Actions, Route Handlers, proxy</span></div>
+      <div class="arrow">SQL via Drizzle</div>
+      <div class="box"><b>PostgreSQL</b><span>markets, vendors, reviews, favourites, users</span></div>
+    </div>
+    <p class="stack"><b>Also:</b> TypeScript everywhere, Tailwind CSS, Zod, Better Auth, react-leaflet, Vitest, React Testing Library, Playwright, GitHub Actions, Vercel, Neon.</p>
   </div>
 </div></section>
 

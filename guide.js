@@ -64,6 +64,62 @@
       const pc = $('[data-pc]', ph);
       if (pc) pc.textContent = d + ' of ' + list.length + ' steps done';
     });
+
+    $$('.toc .sub li').forEach((li) => {
+      const on = done.has(li.dataset.step);
+      li.classList.toggle('done', on);
+      $('.vh', li).textContent = on ? ' (done)' : ' (not done)';
+    });
+  }
+
+  // Contents: clicking a phase opens the list of its steps, each with a tick box
+  const tocItems = $$('.toc > ol > li').map((li) => {
+    const a = $('a', li);
+    const ph = document.getElementById(a.getAttribute('href').slice(1));
+    if (!ph) return null;
+    const sub = document.createElement('ol');
+    sub.className = 'sub';
+    sub.id = 'toc-' + ph.id;
+    $$('.step', ph).forEach((st) => {
+      const num = $('h3 .n', st).textContent;
+      const item = document.createElement('li');
+      item.dataset.step = st.id;
+      const link = document.createElement('a');
+      link.href = '#' + st.id;
+      [['ck', '✓'], ['sn', num], ['st', $('h3', st).textContent.replace(num, '').trim()], ['vh', '']].forEach(([cls, text]) => {
+        const span = document.createElement('span');
+        span.className = cls;
+        span.textContent = text;
+        if (cls === 'ck') span.setAttribute('aria-hidden', 'true');
+        link.appendChild(span);
+      });
+      item.appendChild(link);
+      sub.appendChild(item);
+    });
+    li.appendChild(sub);
+    a.setAttribute('aria-controls', sub.id);
+    return { li, a, sub, ph };
+  }).filter(Boolean);
+
+  const openPhase = (item, open) => {
+    item.sub.hidden = !open;
+    item.a.setAttribute('aria-expanded', open);
+    item.li.classList.toggle('open', open);
+  };
+  tocItems.forEach((item) => {
+    openPhase(item, false);
+    item.a.addEventListener('click', () => {
+      const wasOpen = !item.sub.hidden;
+      tocItems.forEach((x) => openPhase(x, false));
+      if (!wasOpen) openPhase(item, true);
+    });
+  });
+  // Start with the phase you're on open: the one in the address, or the one with your next step
+  {
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    const from = (target && target.closest('.phase')) || (steps.find((st) => !done.has(st.id)) || steps[0]).closest('.phase');
+    const item = tocItems.find((x) => x.ph === from);
+    if (item) openPhase(item, true);
   }
 
   document.addEventListener('change', (e) => {
