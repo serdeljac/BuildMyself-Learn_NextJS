@@ -118,9 +118,36 @@ code{font-family:var(--mono);font-size:.88em;background:var(--soft);padding:1px 
 .file{font-family:var(--mono);font-size:13px;background:var(--ink);color:var(--bg);display:inline-block;padding:3px 10px;max-width:100%;overflow-wrap:anywhere}
 pre{margin:0;overflow-x:auto;background:var(--code);color:var(--codeink);padding:14px 16px;font:13.5px/1.55 var(--mono);tab-size:2}
 pre code{background:none;padding:0;font-size:inherit;overflow-wrap:normal;color:inherit}
-.sh pre{padding-right:84px}
+pre .cmt{color:#8fb59a}
+.sh pre,.cp pre{padding-right:84px}
 .copy{position:absolute;top:7px;right:7px;font:700 13px var(--wide);background:#2b2b2b;color:#f2f2f2;border:1px solid #555;padding:5px 10px;min-height:32px;cursor:pointer}
 .copy:hover{background:#1d7a3a;border-color:#1d7a3a;color:#fff}
+/* Instruction box: everything the reader does sits in one of these; explanations stay outside */
+.do{border:2px solid var(--acc);padding:12px 16px 14px;margin:0 0 16px}
+.do>.dl{display:inline-block;font:800 12px/1.2 var(--wide);font-stretch:112%;letter-spacing:.06em;text-transform:uppercase;background:var(--acc);color:var(--onacc);padding:3px 8px;margin:0 0 10px}
+.do>:last-child,.do li>.code:last-child{margin-bottom:0}
+.do li>.code{margin:8px 0}
+/* Several files at once: one code box, a tab per file (guide.js builds the tabs) */
+.tabs{margin:0 0 16px}
+.tablist{display:flex;flex-wrap:wrap;gap:4px}
+.tablist button{font:13px/1.4 var(--mono);background:var(--soft);color:var(--ink);border:1px solid var(--rule);border-bottom:0;padding:4px 10px;min-height:32px;cursor:pointer;text-align:left;overflow-wrap:anywhere}
+.tablist button:hover{color:var(--acc)}
+.tablist button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tabs.on>.code{margin:0}
+.tabs.on>.code>.file{display:none}
+/* Notes: info (grey), caution (orange), warning (red) */
+.note{border:2px solid var(--c,var(--ink));border-left-width:6px;background:var(--nb,var(--soft));padding:12px 16px;margin:0 0 16px;font-size:15px}
+.note>b:first-child{display:block;margin-bottom:4px;color:var(--c,var(--ink))}
+.note p:last-child{margin-bottom:0}
+.caution{--c:light-dark(#9a4a00,#f5a540);--nb:light-dark(#fff4e5,#2a1d0c)}
+.warn{--c:light-dark(#b42318,#ff7a6e);--nb:light-dark(#fdecea,#2c1412)}
+/* Interview practice at the end of a step */
+.iq{border:1px solid var(--rule);padding:10px 16px 4px;margin:0 0 16px}
+.iq>b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.iq details:last-child{border-bottom:0}
+.iq summary{font-weight:600}
+.cmds td{vertical-align:middle}
+.cmds .code{margin:0}
 .dw{background:var(--soft);padding:14px 16px;margin:0 0 12px}
 .dw b{display:block;margin-bottom:6px}
 .dw ul{margin:0}
