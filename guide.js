@@ -93,7 +93,48 @@
     armed = setTimeout(() => { armed = null; reset.textContent = 'Reset ticks'; }, 4000);
   });
 
-  $$('.code.sh').forEach((wrap) => {
+  // Several files at once: turn each file label into a tab and show one file at a time
+  $$('.tabs').forEach((box, t) => {
+    const panels = $$(':scope > .code', box);
+    const list = document.createElement('div');
+    list.className = 'tablist';
+    list.setAttribute('role', 'tablist');
+    const tabs = panels.map((panel, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.id = 'tab' + t + '-' + i;
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-controls', b.id + 'p');
+      b.textContent = $('.file', panel).textContent;
+      panel.id = b.id + 'p';
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', b.id);
+      list.appendChild(b);
+      return b;
+    });
+    const show = (n, focus) => {
+      tabs.forEach((b, i) => {
+        b.setAttribute('aria-selected', i === n);
+        b.tabIndex = i === n ? 0 : -1;
+        panels[i].hidden = i !== n;
+      });
+      if (focus) tabs[n].focus();
+    };
+    tabs.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    list.addEventListener('keydown', (e) => {
+      const i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (n === undefined) return;
+      e.preventDefault();
+      show((n + tabs.length) % tabs.length, true);
+    });
+    box.insertBefore(list, panels[0]);
+    box.classList.add('on');
+    show(0);
+  });
+
+  $$('.code.sh, .code.cp').forEach((wrap) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'copy';
