@@ -1,3 +1,7 @@
+## 1.4
+
+-NextJs failed to incorporate Suspense early on. Added to step 2+
+
 ## v1.3
 
 -Sidebar navigation is too short. Expand the width and add a left padding to keep the scroll bar overlapping with any content.

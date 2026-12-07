@@ -903,6 +903,7 @@ export default function MarketsPage() {
   <p>Make a folder called <code>[slug]</code>, square brackets included, in <code>/app/markets/</code>, and in it a new file, <code>/app/markets/[slug]/page.tsx</code>:</p>
   <div class="code"><div class="file">marketmap/app/markets/[slug]/page.tsx</div><pre><code><span class="cmt">// notFound() stops the page and shows app/not-found.tsx instead</span>
 import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
 import { DAY_NAMES } from '@/lib/days';
 import { sampleMarkets } from '@/lib/sample-markets';
 
@@ -911,10 +912,20 @@ export function generateStaticParams() {
   return sampleMarkets.map((m) =&gt; ({ slug: m.slug }));
 }
 
+<span class="cmt">// Not async: the page hands params on without waiting for them</span>
+export default function MarketPage(props: PageProps&lt;'/markets/[slug]'&gt;) {
+  return (
+    <span class="cmt">// The skeleton shows until MarketDetails has its market</span>
+    &lt;Suspense fallback={&lt;MarketSkeleton /&gt;}&gt;
+      &lt;MarketDetails params={props.params} /&gt;
+    &lt;/Suspense&gt;
+  );
+}
+
 <span class="cmt">// async, because the URL's params arrive as a Promise</span>
-export default async function MarketPage(props: PageProps&lt;'/markets/[slug]'&gt;) {
+async function MarketDetails({ params }: { params: Promise&lt;{ slug: string }&gt; }) {
   <span class="cmt">// The folder is called [slug], so the value arrives as params.slug</span>
-  const { slug } = await props.params;
+  const { slug } = await params;
   const market = sampleMarkets.find((m) =&gt; m.slug === slug);
   <span class="cmt">// No match: show the 404 page. notFound() never returns,</span>
   <span class="cmt">// so below this line TypeScript knows market is defined</span>
@@ -932,13 +943,25 @@ export default async function MarketPage(props: PageProps&lt;'/markets/[slug]'&g
       &lt;p className="mt-6"&gt;{market.description}&lt;/p&gt;
     &lt;/main&gt;
   );
+}
+
+<span class="cmt">// Pale bars about the size of the area, name and hours, so little moves when they arrive</span>
+function MarketSkeleton() {
+  return (
+    &lt;main className="mx-auto w-full max-w-3xl px-4 py-10"&gt;
+      &lt;div className="h-5 w-32 animate-pulse rounded bg-leaf-soft" /&gt;
+      &lt;div className="mt-1 h-10 w-2/3 animate-pulse rounded bg-leaf-soft" /&gt;
+      &lt;div className="mt-2 h-6 w-1/2 animate-pulse rounded bg-leaf-soft" /&gt;
+    &lt;/main&gt;
+  );
 }</code></pre></div>
   </div>
-  <h4>Three things to understand</h4>
+  <h4>Four things to understand</h4>
   <ul>
     <li><b><code>params</code> is a Promise.</b> Next.js can start rendering before it knows everything about the request, so request values arrive as promises you <code>await</code>. Tutorials that read <code>params.slug</code> directly are from before Next.js 15.</li>
     <li><b><code>PageProps&lt;'/markets/[slug]'&gt;</code></b> is a type Next.js writes for you from your folders, so <code>slug</code> is typed. It appears after <code>npm run dev</code> or <code>npm run build</code> has run once; <code>npx next typegen</code> makes it on its own.</li>
     <li><b><code>generateStaticParams</code></b> lists the slugs to build ahead of time. Without it, Next.js can't know which markets exist until someone asks.</li>
+    <li><b>The slug is read inside <code>&lt;Suspense&gt;</code>.</b> Next.js 16 prefetches one shell for a route and reuses it for every link to that route, here every market link. The slug differs from link to link, so it can't be in that shell. <code>&lt;Suspense&gt;</code> marks the part that waits for it: the shell holds the <code>fallback</code>, and <code>MarketDetails</code> takes its place when it's ready. The markets in <code>generateStaticParams</code> are still built in full, so a first visit gets the whole page at once. The skeleton is for clicks from other pages, while the market loads. Await <code>params</code> outside the boundary and the dev overlay reports "Next.js encountered URL data outside of Suspense". You'll use the same pattern for search parameters in step 3.3.</li>
   </ul>
   <div class="do"><b class="dl">Your turn</b>
   <p>Make <code>/app/not-found.tsx</code>, a friendly 404 with a link back to <code>/markets</code>. <code>notFound()</code> shows it.</p>
@@ -964,10 +987,9 @@ export default function NotFound() {
     <p>Writing <code>doesn't</code> or <code>can't</code> in JSX text makes the linter complain ("<code>'</code> can be escaped"). Write <code>&amp;apos;</code> instead, or reword it, as here.</p>
   </details>
   </div>
-  <p><b>The 404 status depends on where you look.</b> Under <code>npm run dev</code> it's always 404. In a production build, the first visit to an unknown market can come back as 200. That's because <code>/markets/[slug]</code> has a prerendered shell (the ◐ line in the build table). Next.js sends the shell, and the status with it, before your page runs <code>notFound()</code>. A sent status can't be changed, so Next.js adds <code>&lt;meta name="robots" content="noindex"&gt;</code> instead, and search engines skip the page. Later visits to the same URL get a real 404. With Cache Components there's no setting that turns unknown slugs into an instant 404. Old tutorials use <code>dynamicParams = false</code>, which isn't allowed here.</p>
-  <p><b>Every market page shows "1 Insight" in the dev overlay.</b> Click the badge: "Next.js encountered URL data outside of Suspense." The terminal running <code>npm run dev</code> prints the same message with <code>Error:</code> in front, but it's the same advice. Problems you must fix are listed under Issues in the overlay, and there are none. Next.js would like the part that reads <code>slug</code> wrapped in <code>&lt;Suspense&gt;</code> (step 3.3), so one prefetch could serve every market link. Leave it, and don't use the two fixes it offers. Each market is already prerendered, so the page is still fast, and later steps need this page to read its data outside <code>&lt;Suspense&gt;</code>: step 4.5 breaks it on purpose to show you a real error.</p>
-  <div class="dw"><b>Done when</b><ul><li>Every card on <code>/markets</code> opens its market.</li><li>On a market page, the dev overlay shows no Issues, only the one Insight above.</li><li><code>/markets/nope</code> shows your 404 page. With <code>npm run dev</code>, the Network tab shows a 404 status.</li><li><code>npm run build</code> lists <code>/markets/[slug]</code> with your slugs under it, each ○ (prerendered). It shows two by name and "[+6 more paths]". The ◐ line for <code>/markets/[slug]</code> itself is the shell for slugs that aren't in the list.</li></ul></div>
-  <details><summary>Stuck?</summary><p>"Cannot find name 'PageProps'": start <code>npm run dev</code> once, or run <code>npx next typegen</code>, then reload VS Code's TypeScript server (Ctrl+Shift+P, "Restart TS Server"). After you open <code>/markets/nope</code>, the dev overlay in the corner shows "1 Issue": "Could not validate <code>instant</code> because an error prevented the target segment from rendering", and the terminal prints it as an <code>Error:</code>? That's expected. In dev, Next.js checks that each page can appear instantly, and it can't check a page that <code>notFound()</code> stopped on purpose. Your real market pages are still checked, and the message only appears in dev. Don't silence it with <code>export const instant = false</code>: that would stop the check for every market page too.</p></details>
+  <p><b>An unknown market shows the 404 page with a 200 status.</b> Open <code>/markets/nope</code> with the Network tab open: the page is your 404, but the status is 200. Next.js sends the shell, and the status with it, before <code>MarketDetails</code> runs <code>notFound()</code> inside the boundary. A sent status can't be changed, so Next.js adds <code>&lt;meta name="robots" content="noindex"&gt;</code> instead, and search engines skip the page. In a production build, later visits to the same URL get a real 404. With Cache Components there's no setting that turns unknown slugs into an instant 404. Old tutorials use <code>dynamicParams = false</code>, which isn't allowed here.</p>
+  <div class="dw"><b>Done when</b><ul><li>Every card on <code>/markets</code> opens its market.</li><li>On a market page, the dev overlay badge in the corner shows no Issues and no Insights.</li><li><code>/markets/nope</code> shows your 404 page, and view source (Ctrl+U) on it has the <code>noindex</code> tag.</li><li><code>npm run build</code> lists <code>/markets/[slug]</code> with your slugs under it, each ○ (prerendered). It shows two by name and "[+6 more paths]". The ◐ line for <code>/markets/[slug]</code> itself is the shell for slugs that aren't in the list.</li></ul></div>
+  <details><summary>Stuck?</summary><p>"Cannot find name 'PageProps'": start <code>npm run dev</code> once, or run <code>npx next typegen</code>, then reload VS Code's TypeScript server (Ctrl+Shift+P, "Restart TS Server"). The terminal prints <code>Error: Route "/markets/[slug]": Next.js encountered URL data during prerendering or a navigation</code>, pointing at <code>await props.params</code>? Something awaits <code>params</code> outside the boundary. Check that <code>MarketPage</code> isn't <code>async</code> and passes <code>props.params</code> on without awaiting it, and that only <code>MarketDetails</code> awaits it. Don't silence it with <code>export const instant = false</code>, the other fix the message offers: that stops Next.js checking the page at all.</p></details>
   <p class="cm">Commit: <code>Add a page per market</code></p>
   <label class="tick"><input type="checkbox" id="c2-2"> Step done</label>
 </article>
@@ -1187,7 +1209,7 @@ git rm app/favicon.ico</code></pre></div>
   <p>Every component you've written so far is a <b>Server Component</b>: it runs on the server, and its JavaScript never reaches the browser. Prove it, then make your first <b>Client Component</b>.</p>
   <div class="do"><b class="dl">Do this</b>
   <ol>
-    <li>Add <code>console.log('rendering', slug)</code> to the market page. Open a market. The line prints in the terminal, not the browser console.</li>
+    <li>In the market page, add <code>console.log('rendering', slug)</code> to <code>MarketDetails</code>, below the line that reads <code>slug</code>. Open a market. The line prints in the terminal, not the browser console.</li>
     <li>Make a new file, <code>/components/share-button.tsx</code>, with the code below. Import <code>ShareButton</code> in the market page and put <code>&lt;ShareButton /&gt;</code> under the market's heading.</li>
     <li>Add <code>console.log('share button')</code> inside <code>ShareButton</code>, reload, and look in both places. It prints in the terminal <i>and</i> the browser.</li>
   </ol>
@@ -1215,7 +1237,7 @@ export function ShareButton() {
   <div class="do"><b class="dl">Break it on purpose</b>
   <p>Move <code>window.location.href</code> into a variable at the top of the component body, outside <code>share</code>. Reload: "window is not defined". The server render has no <code>window</code>. Browser-only things belong in event handlers or effects, which only run in the browser. Undo it.</p>
   </div>
-  <div class="dw"><b>Done when</b><ul><li>The button copies the page link.</li><li>React DevTools' Components tab shows <code>ShareButton</code>, but not <code>MarketPage</code>: Server Components don't exist in the browser.</li><li>You can say why the log in <code>ShareButton</code> prints twice.</li></ul></div>
+  <div class="dw"><b>Done when</b><ul><li>The button copies the page link.</li><li>React DevTools' Components tab shows <code>ShareButton</code>, but not <code>MarketPage</code> or <code>MarketDetails</code>: Server Components don't exist in the browser.</li><li>You can say why the log in <code>ShareButton</code> prints twice.</li></ul></div>
   <p class="cm">Commit: <code>Add a share button, the first Client Component</code></p>
   <label class="tick"><input type="checkbox" id="c3-1"> Step done</label>
 </article>
@@ -1258,7 +1280,7 @@ function ActiveLink({ href, children }: Props) {
   );
 }</code></pre></div>
   </div>
-  <p><code>&lt;Suspense&gt;</code> shows its <code>fallback</code> until what's inside it is ready; phase 5 covers it properly. Here it's insurance. Pages built ahead of time know their path, so you'll always see the highlighted link. A page made per request, like <code>/organiser/[slug]</code> in phase 8, doesn't know its path at build time, and without the boundary the build would stop with "encountered URL data <code>usePathname()</code> … outside of <code>&lt;Suspense&gt;</code>".</p>
+  <p>As on the market page in step 2.2, <code>&lt;Suspense&gt;</code> shows its <code>fallback</code> until what's inside it is ready; phase 5 covers it properly. Here it's insurance. Pages built ahead of time know their path, so you'll always see the highlighted link. A page made per request, like <code>/organiser/[slug]</code> in phase 8, doesn't know its path at build time, and without the boundary the build would stop with "encountered URL data <code>usePathname()</code> … outside of <code>&lt;Suspense&gt;</code>".</p>
   <div class="do"><b class="dl">Your turn</b>
   <p>Use <code>NavLink</code> for Markets, Map and About in <code>SiteHeader</code>. <code>SiteHeader</code> itself stays a Server Component, with no directive.</p>
   <details class="sol"><summary>Solution</summary>
@@ -1292,7 +1314,7 @@ export function SiteHeader() {
 
 <article class="step" id="s3-3">
   <h3><span class="n">3.3</span> Filters that live in the URL</h3>
-  <p>Filter <code>/markets</code> by day and area with <code>?day=6&amp;area=Burnaby</code>. Search parameters belong to the request, so they can't be known at build time. Cache Components asks you to say where the page may wait for them: wrap that part in <code>&lt;Suspense&gt;</code>, and everything outside it stays static.</p>
+  <p>Filter <code>/markets</code> by day and area with <code>?day=6&amp;area=Burnaby</code>. Search parameters belong to the request, so they can't be known at build time. Cache Components asks you to say where the page may wait for them: wrap that part in <code>&lt;Suspense&gt;</code>, and everything outside it stays static. It's the pattern from the market page in step 2.2: the page passes the promise to a child that awaits it inside the boundary.</p>
   <div class="do"><b class="dl">Do this</b>
   <p>Replace <code>/app/(site)/markets/page.tsx</code> with this. Move the cards you wrote in step 2.1 to where the last comment says:</p>
   <div class="code"><div class="file">marketmap/app/(site)/markets/page.tsx</div><pre><code>import Form from 'next/form';
@@ -2091,6 +2113,7 @@ export default async function MapPage() {
     <div class="code"><div class="file">marketmap/app/(site)/markets/[slug]/page.tsx</div><pre><code>import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
 import { Disclosure } from '@/components/disclosure';
 import { ShareButton } from '@/components/share-button';
 import { getMarket, getMarkets } from '@/lib/data/markets';
@@ -2111,8 +2134,16 @@ export async function generateStaticParams() {
   return markets.map((m) =&gt; ({ slug: m.slug }));
 }
 
-export default async function MarketPage(props: PageProps&lt;'/markets/[slug]'&gt;) {
-  const { slug } = await props.params;
+export default function MarketPage(props: PageProps&lt;'/markets/[slug]'&gt;) {
+  return (
+    &lt;Suspense fallback={&lt;MarketSkeleton /&gt;}&gt;
+      &lt;MarketDetails params={props.params} /&gt;
+    &lt;/Suspense&gt;
+  );
+}
+
+async function MarketDetails({ params }: { params: Promise&lt;{ slug: string }&gt; }) {
+  const { slug } = await params;
   const market = await getMarket(slug);
   if (!market) notFound();
   const vendors = await getVendors(market.id);
@@ -2147,13 +2178,23 @@ export default async function MarketPage(props: PageProps&lt;'/markets/[slug]'&g
       &lt;/Disclosure&gt;
     &lt;/main&gt;
   );
+}
+
+function MarketSkeleton() {
+  return (
+    &lt;main className="mx-auto max-w-3xl px-4 py-10"&gt;
+      &lt;div className="h-5 w-32 animate-pulse rounded bg-leaf-soft" /&gt;
+      &lt;div className="mt-1 h-10 w-2/3 animate-pulse rounded bg-leaf-soft" /&gt;
+      &lt;div className="mt-2 h-6 w-1/2 animate-pulse rounded bg-leaf-soft" /&gt;
+    &lt;/main&gt;
+  );
 }</code></pre></div>
     </div>
     <p><code>getAreas</code> goes in <code>markets.ts</code> beside the other two, so it can reuse their imports. The market page reads the vendors with a second <code>await</code> after the first; step 5.2 is about exactly that.</p>
   </details>
   </div>
   <div class="do"><b class="dl">Break it on purpose</b>
-  <p>Remove <code>'use cache'</code> from <code>getMarket</code> and open a market. The dev overlay says the route reads uncached data outside a Suspense boundary. With Cache Components, every read is one of two things: <b>cached</b>, and so part of the prerendered page, or <b>fresh on every request</b>, and so inside <code>&lt;Suspense&gt;</code> where it may wait. Nothing silently becomes one or the other. Put it back.</p>
+  <p>In <code>getMarkets</code>, comment out the three cache lines (<code>'use cache'</code>, <code>cacheLife</code> and <code>cacheTag</code>; the last two only work inside a cached function), and open <code>/map</code>. The dev overlay says the route "encountered uncached data during prerendering": the map page awaits <code>getMarkets()</code> outside any Suspense boundary. With Cache Components, every read is one of two things: <b>cached</b>, and so part of the prerendered page, or <b>fresh on every request</b>, and so inside <code>&lt;Suspense&gt;</code> where it may wait. Nothing silently becomes one or the other. Uncomment the lines.</p>
   </div>
   <div class="from"><b>Coming from RouteDesk</b>Showing one order there took an Express route, a SQL query, JSON, a <code>fetch</code> and a TanStack Query hook. Here it's <code>await getMarket(slug)</code> inside the component. The function call is the API, and its types flow straight through.</div>
   <div class="dw"><b>Done when</b><ul><li>No file in <code>app/</code> imports <code>sample-markets</code>.</li><li>Every page shows database data, and the area filter lists areas from the database.</li><li><code>npm run build</code> passes with the database running, and the market pages are still prerendered.</li></ul></div>
@@ -2242,19 +2283,16 @@ const vendors = await getVendors(market.id); // waits for the first query</code>
   <div class="do"><b class="dl">Your turn</b>
   <p>Pick one for the market page, and log the choice. Then look at every page for an <code>await</code> that waits on something it doesn't need.</p>
   <details class="sol"><summary>Solution</summary>
-    <p>One way to do it: the second fix. The vendor list becomes its own component that loads its own vendors, so the page doesn't wait for them, and it gets its own <code>&lt;Suspense&gt;</code>. Add <code>VendorList</code> below the page component, change the <code>Disclosure</code>, and delete the <code>const vendors = await getVendors(market.id);</code> line. Then log the choice.</p>
+    <p>One way to do it: the second fix. The vendor list becomes its own component that loads its own vendors, so the page doesn't wait for them, and it gets its own <code>&lt;Suspense&gt;</code>. Add <code>VendorList</code> below <code>MarketDetails</code>, change the <code>Disclosure</code> in it, and delete the <code>const vendors = await getVendors(market.id);</code> line. Then log the choice.</p>
     <div class="tabs">
-    <div class="code"><div class="file">marketmap/app/(site)/markets/[slug]/page.tsx</div><pre><code><span class="cmt">// Add Suspense to the imports at the top</span>
-import { Suspense } from 'react';
-
-<span class="cmt">// …in MarketPage, the Disclosure becomes:</span>
+    <div class="code"><div class="file">marketmap/app/(site)/markets/[slug]/page.tsx</div><pre><code><span class="cmt">// In MarketDetails, the Disclosure becomes:</span>
       &lt;Disclosure title="Vendors"&gt;
         &lt;Suspense fallback={&lt;p&gt;Loading vendors…&lt;/p&gt;}&gt;
           &lt;VendorList marketId={market.id} /&gt;
         &lt;/Suspense&gt;
       &lt;/Disclosure&gt;
 
-<span class="cmt">// …and below MarketPage:</span>
+<span class="cmt">// …and below MarketDetails:</span>
 
 <span class="cmt">// Loads its own data: the page renders without waiting for it</span>
 async function VendorList({ marketId }: { marketId: number }) {
@@ -2316,7 +2354,7 @@ export default function MarketError({ error, retry }: { error: unknown; retry: (
   </div>
   <div class="do"><b class="dl">Do this</b>
   <ol>
-    <li>Test it: at the top of the market page, add <code>if (slug === 'boom') throw new Error('Test error');</code> and open <code>/markets/boom</code>. In development the overlay covers it; press Esc to see your page.</li>
+    <li>Test it: in the market page's <code>MarketDetails</code>, below the line that reads <code>slug</code>, add <code>if (slug === 'boom') throw new Error('Test error');</code> and open <code>/markets/boom</code>. In development the overlay covers it; press Esc to see your page.</li>
     <li>Run <code>npm run build</code> and <code>npm run start</code> and try again. The browser never sees "Test error", only a short <code>digest</code> code; the real message is in the server's terminal, with the same digest. Remove the test line.</li>
     <li><b>Your turn:</b> <code>app/global-error.tsx</code> for errors in the root layout itself. It replaces the root layout, so it needs its own <code>&lt;html&gt;</code> and <code>&lt;body&gt;</code>.
       <details class="sol"><summary>Solution</summary>
@@ -3831,18 +3869,18 @@ export function ReviewForm({ action, existing }: Props) {
     &lt;/form&gt;
   );
 }</code></pre></div>
-    <div class="code"><div class="file">marketmap/app/(site)/markets/[slug]/page.tsx</div><pre><code><span class="cmt">// New imports at the top (Suspense, Link, getSession are there from step 8.1)</span>
+    <div class="code"><div class="file">marketmap/app/(site)/markets/[slug]/page.tsx</div><pre><code><span class="cmt">// New imports at the top (Suspense, Link and getSession are already there)</span>
 import { ReviewForm } from '@/components/review-form';
 import { getMyReview, getReviews } from '@/lib/data/reviews';
 import { deleteReview, saveReview, setFavourite } from './actions';
 
-<span class="cmt">// …in MarketPage, at the end of &lt;main&gt;:</span>
+<span class="cmt">// …in MarketDetails, at the end of &lt;main&gt;:</span>
       &lt;Reviews marketId={market.id} /&gt;
       &lt;Suspense fallback={null}&gt;
         &lt;ReviewSlot marketId={market.id} slug={slug} /&gt;
       &lt;/Suspense&gt;
 
-<span class="cmt">// …and two components below MarketPage:</span>
+<span class="cmt">// …and two components below MarketDetails:</span>
 
 <span class="cmt">// Public and cached, so it's part of the prerendered page</span>
 async function Reviews({ marketId }: { marketId: number }) {
