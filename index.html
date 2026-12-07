@@ -200,7 +200,7 @@
   <div class="note"><b>/ means the marketmap folder</b><p>In this guide, a file path that starts with <code>/</code> starts in your project folder, <code>marketmap</code>. So <code>/app/page.tsx</code> is <code>marketmap/app/page.tsx</code>, and <code>/.gitignore</code> is the <code>.gitignore</code> file at the top of <code>marketmap</code>. The label above each piece of code gives the full path, starting with <code>marketmap/</code>. Paths in explanations without the <code>/</code>, like <code>app/page.tsx</code>, mean the same place. Addresses in the browser are different: <code>/markets</code> there means http://localhost:3000/markets.</p></div>
   <div class="do"><b class="dl">The rules</b>
     <ol>
-      <li><b>You type every line.</b> Don't paste generated code. Commands on this page have a Copy button. Code doesn't, on purpose: typing it is how it sticks.</li>
+      <li><b>You type every line of code.</b> Don't paste generated code. Commands on this page have a Copy button, and so does anything that's only data, like the sample markets or a <code>.env</code> file. Code doesn't, on purpose: typing it is how it sticks.</li>
       <li><b>AI explains and reviews.</b> Ask it why an error happens, what a concept means, or to review a file you wrote. Don't ask it to write the feature.</li>
       <li><b>Log it.</b> Each time AI helps, add a row to <code>AI_LOG.md</code>.</li>
       <li><b>One step, one commit.</b> Each step ends with a commit message. Push at least once a day you work.</li>
@@ -208,7 +208,7 @@
     </ol>
   </div>
   <p><b>Watch out for old tutorials.</b> Next.js has changed a lot, and most answers online describe an older version. If a tutorial uses a <code>pages/</code> folder, <code>getServerSideProps</code>, <code>export const revalidate</code>, <code>export const dynamic</code>, <code>middleware.ts</code>, or reads <code>params.slug</code> without <code>await</code>, it's from before Next.js 16. The ideas may still help; the code won't match. The docs at nextjs.org are the source of truth, and this guide links its ideas to their pages by name.</p>
-  <p><b>How each step works:</b> everything you do is in a box with a green border. "Do this" boxes say exactly what to type or run; "Your turn" boxes have no sample code, because you've seen the pattern already. Text outside the boxes explains what's happening and why. When a step changes several files at once, tabs above the code switch between them. Check every line under "Done when" before you tick the box. "Stuck?" opens hints, not answers, and "Interview questions" opens an answer only after you've tried your own. "Coming from RouteDesk" boxes compare with what you'd do in Express and plain React.</p>
+  <p><b>How each step works:</b> everything you do is in a box with a green border. "Do this" boxes say exactly what to type or run; "Your turn" boxes have no sample code, because you've seen the pattern already: try it yourself first, then open the Solution button at the bottom of the box to compare. It shows one way to do it, not the only one. Text outside the boxes explains what's happening and why. When a step changes several files at once, tabs above the code switch between them. Check every line under "Done when" before you tick the box. "Stuck?" opens hints, not answers, and "Interview questions" opens an answer only after you've tried your own. "Coming from RouteDesk" boxes compare with what you'd do in Express and plain React.</p>
   <p><b>Comments in the code</b> are the green-grey lines (after <code>//</code> or <code>#</code>, or inside <code>/* */</code> and <code>{/* */}</code>). They say what each part is for. Type them if they help you remember, or skip them: the code works the same either way.</p>
   <div class="dw"><b>Done when</b><ul><li>You can say what goes in <code>AI_LOG.md</code> and what goes in <code>DECISIONS.md</code>.</li><li>You can say where <code>/app/page.tsx</code> is.</li></ul></div>
   <label class="tick"><input type="checkbox" id="c0-2"> Step done</label>
@@ -287,9 +287,9 @@ npm run dev</code></pre></div>
   <p>Open <code>marketmap</code> itself in VS Code, as <code>code .</code> does, not the folder above it. VS Code then treats <code>marketmap</code> as the top of your project, the same place this guide means by <code>/</code>, and run every command in this guide from there too.</p>
   <p>Two logs live at the top of the project. <code>AI_LOG.md</code> records each time AI helped and what you did with it; <code>DECISIONS.md</code> records the choices you made and why. Both show an interviewer how you work.</p>
   <div class="do"><b class="dl">Do this</b>
-    <p>Make two new files in <code>/</code>, beside <code>package.json</code>: <code>/AI_LOG.md</code> and <code>/DECISIONS.md</code>. Type in both; the tabs switch between them.</p>
+    <p>Make two new files in <code>/</code>, beside <code>package.json</code>: <code>/AI_LOG.md</code> and <code>/DECISIONS.md</code>. They're only text, so copy both and make them yours; the tabs switch between them.</p>
     <div class="tabs">
-    <div class="code"><div class="file">marketmap/AI_LOG.md</div><pre><code># AI log
+    <div class="code cp"><div class="file">marketmap/AI_LOG.md</div><pre><code># AI log
 
 I write MarketMap's code. I use Claude to explain errors and concepts
 and to review code I've written. It doesn't write features.
@@ -297,7 +297,7 @@ and to review code I've written. It doesn't write features.
 | Date | What I asked | What I changed after |
 |---|---|---|
 | 2026-12-07 | What does the ○ in the build output mean? | Nothing. It means the page was prerendered as static HTML. |</code></pre></div>
-    <div class="code"><div class="file">marketmap/DECISIONS.md</div><pre><code># Decisions
+    <div class="code cp"><div class="file">marketmap/DECISIONS.md</div><pre><code># Decisions
 
 ## 001: Cache Components on from the start
 - Context: new apps get it by default. Older tutorials use
@@ -410,7 +410,7 @@ export default function HomePage() {
   <p>Every route file is called <code>page.tsx</code>, so editor tabs get confusing fast. A settings file for VS Code fixes that. It only changes VS Code, not the app: the first setting makes each tab show its folder, and the second lets VS Code understand the Tailwind CSS you'll write in step 1.4.</p>
   <div class="do"><b class="dl">Do this</b>
     <p>Make a folder called <code>.vscode</code> in <code>/</code>, beside <code>package.json</code>, and in it a new file, <code>/.vscode/settings.json</code>:</p>
-    <div class="code"><div class="file">marketmap/.vscode/settings.json</div><pre><code>{
+    <div class="code cp"><div class="file">marketmap/.vscode/settings.json</div><pre><code>{
   <span class="cmt">// Name each tab after its folder, so app/markets/page.tsx</span>
   <span class="cmt">// shows as "app/markets - page.tsx", not just "page.tsx"</span>
   "workbench.editor.customLabels.patterns": {
@@ -618,6 +618,50 @@ body {
   <p>The second block says <code>inline</code> because its value points at another variable, one that <code>next/font</code> sets on <code>&lt;html&gt;</code> (look for <code>geistSans.variable</code> in its <code>className</code>). The Geist font comes from <code>next/font/google</code> in <code>layout.tsx</code>. Next.js downloads it at build time and serves it from your own domain, so there's no request to Google from the visitor's browser.</p>
   <div class="do"><b class="dl">Your turn</b>
     <p>Style the header and home page with your colours until you like them. Keep it quick: the look can grow with the app.</p>
+    <details class="sol"><summary>Solution</summary>
+      <p>One way to do it: a pale green header with the name in the main green, and a green button on the home page. Yours can look different. What matters is that the classes come from your <code>@theme</code> names. The tabs switch between the two files.</p>
+      <div class="tabs">
+      <div class="code"><div class="file">marketmap/components/site-header.tsx</div><pre><code>import Link from 'next/link';
+
+export function SiteHeader() {
+  return (
+    <span class="cmt">// bg-leaf-soft is the pale green from @theme. border-leaf/20 is the</span>
+    <span class="cmt">// main green at 20% strength: /20 works with any colour class</span>
+    &lt;header className="border-b border-leaf/20 bg-leaf-soft"&gt;
+      &lt;nav className="mx-auto flex max-w-5xl items-center gap-6 px-4 py-3"&gt;
+        <span class="cmt">{/* mr-auto takes the spare space, so the other links sit on the right */}</span>
+        &lt;Link href="/" className="mr-auto text-lg font-bold text-leaf"&gt;
+          MarketMap
+        &lt;/Link&gt;
+        &lt;Link href="/markets" className="hover:text-leaf"&gt;Markets&lt;/Link&gt;
+        &lt;Link href="/map" className="hover:text-leaf"&gt;Map&lt;/Link&gt;
+        &lt;Link href="/about" className="hover:text-leaf"&gt;About&lt;/Link&gt;
+      &lt;/nav&gt;
+    &lt;/header&gt;
+  );
+}</code></pre></div>
+      <div class="code"><div class="file">marketmap/app/page.tsx</div><pre><code>import Link from 'next/link';
+
+export default function HomePage() {
+  return (
+    &lt;main className="mx-auto w-full max-w-5xl px-4 py-12"&gt;
+      &lt;h1 className="text-4xl font-bold text-leaf"&gt;MarketMap&lt;/h1&gt;
+      <span class="cmt">{/* max-w-xl keeps the line short enough to read easily */}</span>
+      &lt;p className="mt-3 max-w-xl text-lg"&gt;
+        Farmers markets in Metro Vancouver: who is open, who is selling, and where.
+      &lt;/p&gt;
+      <span class="cmt">{/* A link that looks like a button. inline-block lets it take padding */}</span>
+      &lt;Link
+        href="/markets"
+        className="mt-8 inline-block rounded bg-leaf px-5 py-3 font-semibold text-white hover:bg-ink"
+      &gt;
+        Browse the markets
+      &lt;/Link&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+      </div>
+    </details>
   </div>
   <h4>Build it like production does</h4>
   <div class="do"><b class="dl">Do this</b>
@@ -655,10 +699,11 @@ npm run start</code></pre></div>
 
 <article class="step" id="s2-1">
   <h3><span class="n">2.1</span> Sample data and the markets list</h3>
-  <p>Start with a typed array. In phase 4 the same file becomes the seed for the database, so the work isn't thrown away.</p>
+  <p>Start with a typed array: eight invented markets in a plain TypeScript file. In phase 4 the same file becomes the <b>seed</b> for the database, so the work isn't thrown away.</p>
+  <div class="note"><b>What's a seed?</b><p>A new database starts empty. A <b>seed</b> is the starting data you put in it, and the small script that puts it there, so the app has something to show on day one and you can rebuild a fresh copy whenever you like. In phase 4 you'll write that script, <code>db/seed.ts</code>, and it reads this file.</p></div>
   <div class="do"><b class="dl">Do this</b>
-  <p>Make a folder called <code>lib</code> in <code>/</code>, and in it a new file, <code>/lib/sample-markets.ts</code>:</p>
-  <div class="code"><div class="file">marketmap/lib/sample-markets.ts</div><pre><code><span class="cmt">// The shape of one market. TypeScript checks every entry against it.</span>
+  <p>Make a folder called <code>lib</code> in <code>/</code>, and in it a new file, <code>/lib/sample-markets.ts</code>. It's only data, so use the Copy button and paste it as the whole file. Read the <code>SampleMarket</code> type at the top: that's the part to understand.</p>
+  <div class="code cp"><div class="file">marketmap/lib/sample-markets.ts</div><pre><code><span class="cmt">// The shape of one market. TypeScript checks every entry against it.</span>
 export type SampleMarket = {
   slug: string; <span class="cmt">// the market's part of the URL: /markets/metrotown-saturday</span>
   name: string;
@@ -671,11 +716,12 @@ export type SampleMarket = {
   closesAt: string;
   seasonal: boolean; <span class="cmt">// true: May to October only</span>
   description: string;
-  photo: string; <span class="cmt">// '/markets/metrotown.jpg'</span>
+  photo: string; <span class="cmt">// a file in public/markets/, added in step 2.4</span>
   vendors: string[];
 };
 
-<span class="cmt">// SampleMarket[] is "a list of SampleMarket", so a typo in any entry is an error</span>
+<span class="cmt">// SampleMarket[] is "a list of SampleMarket", so a typo in any entry is an error.</span>
+<span class="cmt">// The markets are invented; the places and coordinates are real.</span>
 export const sampleMarkets: SampleMarket[] = [
   {
     slug: 'metrotown-saturday',
@@ -689,37 +735,161 @@ export const sampleMarkets: SampleMarket[] = [
     closesAt: '14:00',
     seasonal: false,
     description: 'A year-round Saturday market with produce, bakers and hot food.',
-    photo: '/markets/metrotown.jpg', <span class="cmt">// the file goes in public/markets/ in step 2.4</span>
+    photo: '/markets/metrotown.jpg',
     vendors: ['Fraser Valley Greens', 'Kingsway Bakehouse', 'Two Rivers Honey'],
+  },
+  {
+    slug: 'kitsilano-sunday',
+    name: 'Kitsilano Sunday Market',
+    area: 'Vancouver',
+    address: '2690 Larch Street, Vancouver',
+    lat: 49.2684,
+    lng: -123.1683,
+    dayOfWeek: 0,
+    opensAt: '10:00',
+    closesAt: '14:00',
+    seasonal: true,
+    description: 'A summer Sunday market near the beach, with berries, flowers and fresh bread.',
+    photo: '/markets/kitsilano.jpg',
+    vendors: ['Pacific Spirit Farm', 'Larch Street Loaves', 'Coastal Mushroom Co.'],
+  },
+  {
+    slug: 'richmond-wednesday',
+    name: 'Richmond Wednesday Market',
+    area: 'Richmond',
+    address: '6100 No. 3 Road, Richmond',
+    lat: 49.1666,
+    lng: -123.1336,
+    dayOfWeek: 3,
+    opensAt: '15:00',
+    closesAt: '19:00',
+    seasonal: true,
+    description: 'An after-work market on summer Wednesdays, with farm stands, fish and street food.',
+    photo: '/markets/richmond.jpg',
+    vendors: ['Steveston Catch', 'Lulu Island Farms', 'Dumpling Cart'],
+  },
+  {
+    slug: 'surrey-central-saturday',
+    name: 'Surrey Central Saturday Market',
+    area: 'Surrey',
+    address: '10300 City Parkway, Surrey',
+    lat: 49.1913,
+    lng: -122.849,
+    dayOfWeek: 6,
+    opensAt: '09:00',
+    closesAt: '13:00',
+    seasonal: false,
+    description: 'A year-round Saturday market by the library, strong on winter vegetables and baking.',
+    photo: '/markets/surrey.jpg',
+    vendors: ['Cloverdale Orchards', 'Panorama Pickles', 'Serpentine Eggs'],
+  },
+  {
+    slug: 'coquitlam-sunday',
+    name: 'Coquitlam Sunday Market',
+    area: 'Coquitlam',
+    address: '1200 Pinetree Way, Coquitlam',
+    lat: 49.2838,
+    lng: -122.7932,
+    dayOfWeek: 0,
+    opensAt: '09:00',
+    closesAt: '13:00',
+    seasonal: true,
+    description: 'A summer Sunday market beside the lake, with berries from the hills above it.',
+    photo: '/markets/coquitlam.jpg',
+    vendors: ['Burke Mountain Berries', 'Pinetree Preserves', 'Hyde Creek Honey'],
+  },
+  {
+    slug: 'new-west-saturday',
+    name: 'New West Saturday Market',
+    area: 'New Westminster',
+    address: '800 Quayside Drive, New Westminster',
+    lat: 49.2057,
+    lng: -122.911,
+    dayOfWeek: 6,
+    opensAt: '10:00',
+    closesAt: '14:00',
+    seasonal: false,
+    description: 'A year-round Saturday market by the river, with coffee, fish and sourdough.',
+    photo: '/markets/new-west.jpg',
+    vendors: ['Royal City Roasters', 'Quayside Fish', 'Sapperton Sourdough'],
+  },
+  {
+    slug: 'lonsdale-sunday',
+    name: 'Lonsdale Sunday Market',
+    area: 'North Vancouver',
+    address: '1500 Lonsdale Avenue, North Vancouver',
+    lat: 49.32,
+    lng: -123.0724,
+    dayOfWeek: 0,
+    opensAt: '10:00',
+    closesAt: '14:00',
+    seasonal: true,
+    description: 'A summer Sunday market up the hill from the Quay, with greens, cheese and coffee.',
+    photo: '/markets/lonsdale.jpg',
+    vendors: ['Lynn Valley Greens', 'Grouse Creamery', 'Shipyard Coffee'],
+  },
+  {
+    slug: 'langley-saturday',
+    name: 'Langley Saturday Market',
+    area: 'Langley',
+    address: '20300 Fraser Highway, Langley',
+    lat: 49.1044,
+    lng: -122.66,
+    dayOfWeek: 6,
+    opensAt: '09:00',
+    closesAt: '13:00',
+    seasonal: false,
+    description: 'A year-round Saturday market in the city centre, with eggs, meat and preserves.',
+    photo: '/markets/langley.jpg',
+    vendors: ['Glen Valley Eggs', 'Douglas Park Meats', 'Nicomekl Preserves'],
   },
 ];</code></pre></div>
   </div>
-  <div class="do"><b class="dl">Your turn</b>
-  <p>In <code>/lib/sample-markets.ts</code>, add seven more, one per area below, with invented names and addresses. Mix the days: mostly Saturday and Sunday, plus one Wednesday afternoon market (15:00 to 19:00). Make about half seasonal.</p>
-  <div class="scroll"><table>
-    <thead><tr><th>Area</th><th>Lat</th><th>Lng</th></tr></thead>
-    <tbody>
-      <tr><td>Burnaby, Metrotown</td><td>49.2276</td><td>-123.0076</td></tr>
-      <tr><td>Vancouver, Kitsilano</td><td>49.2684</td><td>-123.1683</td></tr>
-      <tr><td>Richmond Centre</td><td>49.1666</td><td>-123.1336</td></tr>
-      <tr><td>Surrey City Centre</td><td>49.1913</td><td>-122.8490</td></tr>
-      <tr><td>Coquitlam Centre</td><td>49.2838</td><td>-122.7932</td></tr>
-      <tr><td>New Westminster</td><td>49.2057</td><td>-122.9110</td></tr>
-      <tr><td>North Vancouver, Lonsdale</td><td>49.3200</td><td>-123.0724</td></tr>
-      <tr><td>Langley City</td><td>49.1044</td><td>-122.6600</td></tr>
-    </tbody>
-  </table></div>
-  </div>
+  <p>Four markets are on Saturday, three on Sunday, and Richmond's is a Wednesday afternoon, so the day filter in phase 3 has something to do. Half are seasonal, which matters for the calendar in phase 10.</p>
   <div class="do"><b class="dl">Do this</b>
   <p>Make a new file, <code>/lib/days.ts</code>:</p>
-  <div class="code"><div class="file">marketmap/lib/days.ts</div><pre><code><span class="cmt">// Index 0 is Sunday: the same numbering as dayOfWeek and JavaScript's getDay().</span>
+  <div class="code cp"><div class="file">marketmap/lib/days.ts</div><pre><code><span class="cmt">// Index 0 is Sunday: the same numbering as dayOfWeek and JavaScript's getDay().</span>
 <span class="cmt">// "as const" makes it a fixed, read-only list of these exact names.</span>
 export const DAY_NAMES = [
   'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday',
 ] as const;</code></pre></div>
   </div>
   <div class="do"><b class="dl">Your turn</b>
-  <p>Make <code>app/markets/page.tsx</code> list every market as a card: name as a <code>Link</code> to <code>/markets/{slug}</code>, then area, day and hours, like "Burnaby · Saturdays 09:00 to 14:00".</p>
+  <p>In <code>/app/markets/page.tsx</code>, list every market as a card: name as a <code>Link</code> to <code>/markets/{slug}</code>, then area, day and hours, like "Burnaby · Saturdays 09:00 to 14:00".</p>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. The whole file:</p>
+    <div class="code"><div class="file">marketmap/app/markets/page.tsx</div><pre><code>import Link from 'next/link';
+import { DAY_NAMES } from '@/lib/days';
+import { sampleMarkets } from '@/lib/sample-markets';
+
+<span class="cmt">// No "use client" and no useEffect: the data is already here when the page</span>
+<span class="cmt">// runs on the server, so it maps the array straight into JSX</span>
+export default function MarketsPage() {
+  return (
+    &lt;main className="mx-auto w-full max-w-5xl px-4 py-12"&gt;
+      &lt;h1 className="text-4xl font-bold"&gt;Markets&lt;/h1&gt;
+      <span class="cmt">{/* One column on a phone, two from the sm breakpoint (640px) up */}</span>
+      &lt;ul className="mt-8 grid gap-4 sm:grid-cols-2"&gt;
+        {sampleMarkets.map((m) =&gt; (
+          <span class="cmt">// key: React needs a stable, unique id for each item in a list</span>
+          &lt;li key={m.slug} className="rounded border p-4"&gt;
+            &lt;Link
+              href={`/markets/${m.slug}`}
+              className="text-lg font-semibold text-leaf hover:underline"
+            &gt;
+              {m.name}
+            &lt;/Link&gt;
+            &lt;p className="mt-1 text-sm"&gt;
+              <span class="cmt">{/* "Burnaby · Saturdays 09:00 to 14:00" */}</span>
+              {m.area} · {DAY_NAMES[m.dayOfWeek]}s {m.opensAt} to {m.closesAt}
+            &lt;/p&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+  </details>
   </div>
   <div class="dw"><b>Done when</b><ul><li><code>/markets</code> lists eight markets, each with a working-looking link (the target 404s until the next step).</li><li>The page has no <code>"use client"</code> and no <code>useEffect</code>: it's a plain function that returns JSX.</li></ul></div>
   <p class="cm">Commit: <code>List the sample markets</code></p>
@@ -771,7 +941,28 @@ export default async function MarketPage(props: PageProps&lt;'/markets/[slug]'&g
     <li><b><code>generateStaticParams</code></b> lists the slugs to build ahead of time. Without it, Next.js can't know which markets exist until someone asks.</li>
   </ul>
   <div class="do"><b class="dl">Your turn</b>
-  <p>Make <code>app/not-found.tsx</code>, a friendly 404 with a link back to <code>/markets</code>. <code>notFound()</code> shows it.</p>
+  <p>Make <code>/app/not-found.tsx</code>, a friendly 404 with a link back to <code>/markets</code>. <code>notFound()</code> shows it.</p>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. It's a new file in <code>/app/</code>, next to <code>layout.tsx</code>. Any URL with no page shows it too, so the wording doesn't say "market":</p>
+    <div class="code"><div class="file">marketmap/app/not-found.tsx</div><pre><code>import Link from 'next/link';
+
+<span class="cmt">// The file name is the convention: Next.js shows this for any URL with</span>
+<span class="cmt">// no page, and wherever notFound() is called. It takes no props.</span>
+export default function NotFound() {
+  return (
+    &lt;main className="mx-auto w-full max-w-5xl px-4 py-12"&gt;
+      &lt;h1 className="text-4xl font-bold"&gt;Page not found&lt;/h1&gt;
+      &lt;p className="mt-3 text-lg"&gt;
+        There is no page at this address. The link may be old, or have a typo.
+      &lt;/p&gt;
+      &lt;Link href="/markets" className="mt-6 inline-block font-semibold text-leaf underline"&gt;
+        See all markets
+      &lt;/Link&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+    <p>Writing <code>doesn't</code> or <code>can't</code> in JSX text makes the linter complain ("<code>'</code> can be escaped"). Write <code>&amp;apos;</code> instead, or reword it, as here.</p>
+  </details>
   </div>
   <p><b>The 404 status depends on where you look.</b> Under <code>npm run dev</code> it's always 404. In a production build, the first visit to an unknown market can come back as 200. That's because <code>/markets/[slug]</code> has a prerendered shell (the ◐ line in the build table). Next.js sends the shell, and the status with it, before your page runs <code>notFound()</code>. A sent status can't be changed, so Next.js adds <code>&lt;meta name="robots" content="noindex"&gt;</code> instead, and search engines skip the page. Later visits to the same URL get a real 404. With Cache Components there's no setting that turns unknown slugs into an instant 404. Old tutorials use <code>dynamicParams = false</code>, which isn't allowed here.</p>
   <p><b>Every market page shows "1 Insight" in the dev overlay.</b> Click the badge: "Next.js encountered URL data outside of Suspense." The terminal running <code>npm run dev</code> prints the same message with <code>Error:</code> in front, but it's the same advice. Problems you must fix are listed under Issues in the overlay, and there are none. Next.js would like the part that reads <code>slug</code> wrapped in <code>&lt;Suspense&gt;</code> (step 3.3), so one prefetch could serve every market link. Leave it, and don't use the two fixes it offers. Each market is already prerendered, so the page is still fast, and later steps need this page to read its data outside <code>&lt;Suspense&gt;</code>: step 4.5 breaks it on purpose to show you a real error.</p>
@@ -859,6 +1050,51 @@ export default function SiteLayout({ children }: LayoutProps&lt;'/'&gt;) {
   </ul>
   <div class="do"><b class="dl">Your turn</b>
   <p>Add a small thumbnail to each card on <code>/markets</code>, without <code>preload</code>.</p>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it: the photo on the left of each card, the text on the right. The whole file, which step 2.3 moved into <code>(site)</code>:</p>
+    <div class="code"><div class="file">marketmap/app/(site)/markets/page.tsx</div><pre><code>import Image from 'next/image';
+import Link from 'next/link';
+import { DAY_NAMES } from '@/lib/days';
+import { sampleMarkets } from '@/lib/sample-markets';
+
+export default function MarketsPage() {
+  return (
+    &lt;main className="mx-auto w-full max-w-5xl px-4 py-12"&gt;
+      &lt;h1 className="text-4xl font-bold"&gt;Markets&lt;/h1&gt;
+      &lt;ul className="mt-8 grid gap-4 sm:grid-cols-2"&gt;
+        {sampleMarkets.map((m) =&gt; (
+          <span class="cmt">// flex puts the photo and the text side by side</span>
+          &lt;li key={m.slug} className="flex gap-4 rounded border p-4"&gt;
+            &lt;Image
+              src={m.photo}
+              alt={`Stalls at ${m.name}`}
+              <span class="cmt">// It always shows 120 by 80, so no sizes: Next.js offers</span>
+              <span class="cmt">// a 1x and a 2x file, and the screen picks one</span>
+              width={120}
+              height={80}
+              <span class="cmt">// No preload: these load lazily, as they scroll into view.</span>
+              <span class="cmt">// flex-none stops the photo shrinking when the name is long</span>
+              className="h-20 w-30 flex-none rounded object-cover"
+            /&gt;
+            &lt;div&gt;
+              &lt;Link
+                href={`/markets/${m.slug}`}
+                className="text-lg font-semibold text-leaf hover:underline"
+              &gt;
+                {m.name}
+              &lt;/Link&gt;
+              &lt;p className="mt-1 text-sm"&gt;
+                {m.area} · {DAY_NAMES[m.dayOfWeek]}s {m.opensAt} to {m.closesAt}
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+    <p><code>w-30</code> is 120 pixels: Tailwind 4 makes a width for any number, at 4 pixels a step.</p>
+  </details>
   </div>
   <div class="dw"><b>Done when</b><ul><li>In the Network tab, images come from <code>/_next/image?url=...&amp;w=...</code> as WebP (the Type column), much smaller than your originals.</li><li>On a narrow window the market page asks for a smaller width than on a wide one.</li><li>Every image has <code>alt</code> text that describes it.</li></ul></div>
   <p class="cm">Commit: <code>Add market photos with next/image</code></p>
@@ -893,11 +1129,39 @@ export async function generateMetadata(
 }</code></pre></div>
   </div>
   </div>
-  <div class="do"><b class="dl">Do this</b>
-  <ol>
-    <li><b>Your turn:</b> give <code>/markets</code>, <code>/map</code> and <code>/about</code> a static <code>metadata</code> with just a <code>title</code>.</li>
-    <li>Replace <code>app/favicon.ico</code> with an <code>app/icon.svg</code> of your own (a simple leaf or stall). The file name is the convention; Next.js writes the <code>&lt;link&gt;</code> tag.</li>
-  </ol>
+  <div class="do"><b class="dl">Your turn</b>
+  <p>Give <code>/markets</code>, <code>/map</code> and <code>/about</code> a static <code>metadata</code> with just a <code>title</code>.</p>
+  <details class="sol"><summary>Solution</summary>
+    <p>Each page gets the same two additions, with its own title: the import at the top, and <code>metadata</code> above the component. The tabs switch between the three files.</p>
+    <div class="tabs">
+    <div class="code"><div class="file">marketmap/app/(site)/markets/page.tsx</div><pre><code>import type { Metadata } from 'next';
+
+<span class="cmt">// A plain object: the title never changes, so no function is needed.</span>
+<span class="cmt">// The layout's template turns it into "Markets · MarketMap"</span>
+export const metadata: Metadata = { title: 'Markets' };</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/map/page.tsx</div><pre><code>import type { Metadata } from 'next';
+
+export const metadata: Metadata = { title: 'Map' };</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/about/page.tsx</div><pre><code>import type { Metadata } from 'next';
+
+export const metadata: Metadata = { title: 'About' };</code></pre></div>
+    </div>
+    <p>The home page needs nothing: with no title of its own, it gets the layout's <code>default</code>, "MarketMap".</p>
+  </details>
+  </div>
+  <div class="do"><b class="dl">Your turn</b>
+  <p>Replace <code>app/favicon.ico</code> with an <code>app/icon.svg</code> of your own (a simple leaf or stall). The file name is the convention; Next.js writes the <code>&lt;link&gt;</code> tag. Delete the old icon, so the browser doesn't pick it instead:</p>
+  <div class="code sh"><pre><code><span class="cmt"># Deletes the file and stages the deletion for your next commit</span>
+git rm app/favicon.ico</code></pre></div>
+  <details class="sol"><summary>Solution</summary>
+    <p>A leaf in your two greens. It's only data, so copy it if you like, then change the colours or the shape:</p>
+    <div class="code cp"><div class="file">marketmap/app/icon.svg</div><pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"&gt;
+  &lt;rect width="32" height="32" rx="7" fill="#2f6b3a"/&gt;
+  &lt;path d="M8 24C8 13 14 8 25 7c0 11-6 17-17 17Z" fill="#e7f1e8"/&gt;
+  &lt;path d="M8 24 19 13" stroke="#2f6b3a" stroke-width="2" stroke-linecap="round"/&gt;
+&lt;/svg&gt;</code></pre></div>
+    <p>The browser may keep showing the old icon for a while. Reload with Ctrl+Shift+R, or open the page in a private window.</p>
+  </details>
   </div>
   <div class="dw"><b>Done when</b><ul><li>Browser tabs read "Metrotown Saturday Market · MarketMap", "Markets · MarketMap" and so on.</li><li>View source (Ctrl+U) on a market page shows the <code>&lt;title&gt;</code> and description in the HTML itself.</li></ul></div>
   <p class="cm">Commit: <code>Add page titles, descriptions and an icon</code></p>
@@ -965,8 +1229,21 @@ export function ShareButton() {
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Suspense } from 'react';
 
-export function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
+type Props = { href: string; children: React.ReactNode };
+
+export function NavLink(props: Props) {
+  return (
+    <span class="cmt">// Some pages are only made when someone asks for them (phase 8 has one), so their</span>
+    <span class="cmt">// path isn't known at build time. There, the plain link shows until the path arrives</span>
+    &lt;Suspense fallback={&lt;Link href={props.href}&gt;{props.children}&lt;/Link&gt;}&gt;
+      &lt;ActiveLink {...props} /&gt;
+    &lt;/Suspense&gt;
+  );
+}
+
+function ActiveLink({ href, children }: Props) {
   const pathname = usePathname();
   const active = pathname === href || pathname.startsWith(`${href}/`);
 
@@ -981,11 +1258,34 @@ export function NavLink({ href, children }: { href: string; children: React.Reac
   );
 }</code></pre></div>
   </div>
+  <p><code>&lt;Suspense&gt;</code> shows its <code>fallback</code> until what's inside it is ready; phase 5 covers it properly. Here it's insurance. Pages built ahead of time know their path, so you'll always see the highlighted link. A page made per request, like <code>/organiser/[slug]</code> in phase 8, doesn't know its path at build time, and without the boundary the build would stop with "encountered URL data <code>usePathname()</code> … outside of <code>&lt;Suspense&gt;</code>".</p>
   <div class="do"><b class="dl">Your turn</b>
   <p>Use <code>NavLink</code> for Markets, Map and About in <code>SiteHeader</code>. <code>SiteHeader</code> itself stays a Server Component, with no directive.</p>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. Only the three section links change. The home link stays a plain <code>Link</code>, because it isn't a section.</p>
+    <div class="code"><div class="file">marketmap/components/site-header.tsx</div><pre><code>import Link from 'next/link';
+import { NavLink } from '@/components/nav-link';
+
+<span class="cmt">// No 'use client' here: the header stays on the server. Only NavLink,</span>
+<span class="cmt">// the small part that needs usePathname(), is sent to the browser</span>
+export function SiteHeader() {
+  return (
+    &lt;header className="border-b border-leaf/20 bg-leaf-soft"&gt;
+      &lt;nav className="mx-auto flex max-w-5xl items-center gap-6 px-4 py-3"&gt;
+        &lt;Link href="/" className="mr-auto text-lg font-bold text-leaf"&gt;
+          MarketMap
+        &lt;/Link&gt;
+        &lt;NavLink href="/markets"&gt;Markets&lt;/NavLink&gt;
+        &lt;NavLink href="/map"&gt;Map&lt;/NavLink&gt;
+        &lt;NavLink href="/about"&gt;About&lt;/NavLink&gt;
+      &lt;/nav&gt;
+    &lt;/header&gt;
+  );
+}</code></pre></div>
+    <p>Keep your own classes from step 1.4 if they differ. A Server Component can render a Client Component like any other; it's only the other way round that has rules (step 3.5).</p>
+  </details>
   </div>
   <div class="dw"><b>Done when</b><ul><li>The current section is highlighted, including on a market page (Markets stays highlighted).</li><li>Screen readers get <code>aria-current="page"</code>: check in the Elements tab.</li><li><code>site-header.tsx</code> has no <code>'use client'</code>.</li></ul></div>
-  <details><summary>Stuck?</summary><p>If the dev overlay says the header is blocking a route, wrap the links in <code>&lt;Suspense&gt;</code> with a fallback of the same links without highlighting. Phase 5 explains why reading the URL can make a component wait for the request.</p></details>
   <p class="cm">Commit: <code>Highlight the current section in the header</code></p>
   <label class="tick"><input type="checkbox" id="c3-2"> Step done</label>
 </article>
@@ -1048,6 +1348,98 @@ async function MarketResults({ searchParams }: { searchParams: SearchParams }) {
   </ul>
   <div class="do"><b class="dl">Your turn</b>
   <p>The area select, from the distinct areas in the data, and a "No markets match" message.</p>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. The whole file, with the cards from step 2.4:</p>
+    <div class="code"><div class="file">marketmap/app/(site)/markets/page.tsx</div><pre><code>import type { Metadata } from 'next';
+import Form from 'next/form';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Suspense } from 'react';
+import { DAY_NAMES } from '@/lib/days';
+import { sampleMarkets } from '@/lib/sample-markets';
+
+export const metadata: Metadata = { title: 'Markets' };
+
+type SearchParams = Promise&lt;Record&lt;string, string | string[] | undefined&gt;&gt;;
+
+<span class="cmt">// Each area once (a Set drops repeats), sorted A to Z</span>
+const AREAS = [...new Set(sampleMarkets.map((m) =&gt; m.area))].sort();
+
+export default function MarketsPage(props: PageProps&lt;'/markets'&gt;) {
+  return (
+    &lt;main className="mx-auto max-w-5xl px-4 py-10"&gt;
+      &lt;h1 className="text-3xl font-bold"&gt;Markets&lt;/h1&gt;
+      &lt;Suspense fallback={&lt;p className="mt-6"&gt;Loading markets…&lt;/p&gt;}&gt;
+        &lt;MarketResults searchParams={props.searchParams} /&gt;
+      &lt;/Suspense&gt;
+    &lt;/main&gt;
+  );
+}
+
+async function MarketResults({ searchParams }: { searchParams: SearchParams }) {
+  const sp = await searchParams;
+  const day = typeof sp.day === 'string' &amp;&amp; /^[0-6]$/.test(sp.day) ? Number(sp.day) : undefined;
+  const area = typeof sp.area === 'string' &amp;&amp; sp.area ? sp.area : undefined;
+
+  const markets = sampleMarkets.filter(
+    (m) =&gt; (day === undefined || m.dayOfWeek === day) &amp;&amp; (!area || m.area === area),
+  );
+
+  return (
+    &lt;&gt;
+      &lt;Form action="/markets" className="mt-6 flex flex-wrap items-end gap-3"&gt;
+        &lt;label className="grid"&gt;
+          Day
+          &lt;select name="day" defaultValue={day ?? ''} className="rounded border p-2"&gt;
+            &lt;option value=""&gt;Any day&lt;/option&gt;
+            {DAY_NAMES.map((name, i) =&gt; (
+              &lt;option key={name} value={i}&gt;{name}&lt;/option&gt;
+            ))}
+          &lt;/select&gt;
+        &lt;/label&gt;
+        &lt;label className="grid"&gt;
+          Area
+          <span class="cmt">{/* Same pattern as the day: '' means any, and the current value stays selected */}</span>
+          &lt;select name="area" defaultValue={area ?? ''} className="rounded border p-2"&gt;
+            &lt;option value=""&gt;Any area&lt;/option&gt;
+            {AREAS.map((a) =&gt; (
+              &lt;option key={a} value={a}&gt;{a}&lt;/option&gt;
+            ))}
+          &lt;/select&gt;
+        &lt;/label&gt;
+        &lt;button className="rounded bg-leaf px-4 py-2 text-white"&gt;Filter&lt;/button&gt;
+      &lt;/Form&gt;
+
+      {markets.length === 0 ? (
+        &lt;p className="mt-8"&gt;No markets match. Try another day or area.&lt;/p&gt;
+      ) : (
+        &lt;ul className="mt-8 grid gap-4 sm:grid-cols-2"&gt;
+          {markets.map((m) =&gt; (
+            &lt;li key={m.slug} className="flex gap-4 rounded border p-4"&gt;
+              &lt;Image
+                src={m.photo}
+                alt={`Stalls at ${m.name}`}
+                width={120}
+                height={80}
+                className="h-20 w-30 flex-none rounded object-cover"
+              /&gt;
+              &lt;div&gt;
+                &lt;Link href={`/markets/${m.slug}`} className="text-lg font-semibold text-leaf hover:underline"&gt;
+                  {m.name}
+                &lt;/Link&gt;
+                &lt;p className="mt-1 text-sm"&gt;
+                  {m.area} · {DAY_NAMES[m.dayOfWeek]}s {m.opensAt} to {m.closesAt}
+                &lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/li&gt;
+          ))}
+        &lt;/ul&gt;
+      )}
+    &lt;/&gt;
+  );
+}</code></pre></div>
+    <p><code>AREAS</code> is worked out once, when the file loads, not on every request. In phase 4 the areas come from the database instead.</p>
+  </details>
   </div>
   <div class="from"><b>Coming from RouteDesk</b>There, filters lived in React state and TanStack Query refetched from the API. Here the URL is the state and the server renders the result. Back, forward, refresh and sharing the link all work with no extra code.</div>
   <div class="dw"><b>Done when</b><ul><li>Filtering changes the URL, and the back button undoes a filter.</li><li>Pasting <code>/markets?day=0</code> into a new tab shows only Sunday markets, with "Sunday" selected.</li><li>With JavaScript disabled (DevTools, Ctrl+Shift+P, "Disable JavaScript"), filtering still works.</li></ul></div>
@@ -1104,6 +1496,29 @@ export const MapViewLazy = dynamic(() =&gt; import('./map-view'), {
   </div>
   <div class="do"><b class="dl">Do this</b>
   <p>In <code>/app/(site)/map/page.tsx</code>, render <code>&lt;MapViewLazy markets={...} /&gt;</code>, passing only <code>slug</code>, <code>name</code>, <code>lat</code> and <code>lng</code> for each market.</p>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. The whole file:</p>
+    <div class="code"><div class="file">marketmap/app/(site)/map/page.tsx</div><pre><code>import type { Metadata } from 'next';
+import { MapViewLazy } from '@/components/map-view-lazy';
+import { sampleMarkets } from '@/lib/sample-markets';
+
+export const metadata: Metadata = { title: 'Map' };
+
+export default function MapPage() {
+  <span class="cmt">// Only the four fields the map uses. Everything passed to a Client</span>
+  <span class="cmt">// Component is written into the page, so leave the rest out</span>
+  const points = sampleMarkets.map(({ slug, name, lat, lng }) =&gt; ({ slug, name, lat, lng }));
+
+  return (
+    &lt;main className="mx-auto max-w-5xl px-4 py-10"&gt;
+      &lt;h1 className="text-3xl font-bold"&gt;Map&lt;/h1&gt;
+      &lt;div className="mt-6"&gt;
+        &lt;MapViewLazy markets={points} /&gt;
+      &lt;/div&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+  </details>
   </div>
   <p><b>Why only four fields:</b> props going from a Server Component to a Client Component are written into the page for the browser. View source and search for one of your market names. Anything you pass is public, and extra fields are extra bytes.</p>
   <p><code>ssr: false</code> is only allowed inside a Client Component, which is why the small <code>map-view-lazy.tsx</code> file exists. <code>CircleMarker</code> avoids Leaflet's default pin images, which break with bundlers.</p>
@@ -1137,6 +1552,25 @@ export function Disclosure({ title, children }: { title: string; children: React
   </div>
   <div class="do"><b class="dl">Your turn</b>
   <p>On the market page, wrap a server-rendered <code>&lt;ul&gt;</code> of <code>market.vendors</code> in <code>&lt;Disclosure title="Vendors"&gt;</code>.</p>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. Add the import at the top of the market page, and the <code>Disclosure</code> at the end of <code>&lt;main&gt;</code>, after the description:</p>
+    <div class="code"><div class="file">marketmap/app/(site)/markets/[slug]/page.tsx</div><pre><code>import { Disclosure } from '@/components/disclosure';
+
+<span class="cmt">// …</span>
+
+      &lt;p className="mt-6"&gt;{market.description}&lt;/p&gt;
+      <span class="cmt">{/* The list is made here, on the server. Disclosure gets it as finished</span>
+          <span class="cmt">children, and only decides whether to show it */}</span>
+      &lt;Disclosure title="Vendors"&gt;
+        &lt;ul className="list-disc pl-5"&gt;
+          {market.vendors.map((name) =&gt; (
+            &lt;li key={name}&gt;{name}&lt;/li&gt;
+          ))}
+        &lt;/ul&gt;
+      &lt;/Disclosure&gt;
+    &lt;/main&gt;</code></pre></div>
+    <p>Open the Components tab in React DevTools: <code>Disclosure</code> is there, but the <code>ul</code> inside it came from the server as HTML.</p>
+  </details>
   </div>
   <div class="do"><b class="dl">Break it on purpose</b>
   <p>Pass a plain function from the market page to <code>Disclosure</code>, like <code>onOpen={() =&gt; console.log('x')}</code>, and add it to the props type. Read the error: functions can't cross from server to client, because the props have to be written into the page as data. Strings, numbers, plain objects, arrays, dates and JSX can; functions can't, except Server Actions (phase 6). Undo it.</p>
@@ -1209,7 +1643,7 @@ npm install -D drizzle-kit @types/pg tsx dotenv</code></pre></div>
   <div class="do"><b class="dl">Do this</b>
   <p>Make four new files and add four scripts; the tabs switch between them. The new files are <code>/.env</code> (never committed), <code>/lib/env.ts</code>, <code>/db/index.ts</code> and <code>/drizzle.config.ts</code>. In <code>/package.json</code>, add the four lines inside <code>"scripts"</code>.</p>
   <div class="tabs">
-  <div class="code"><div class="file">marketmap/.env</div><pre><code>DATABASE_URL=postgres://marketmap:marketmap@localhost:5433/marketmap</code></pre></div>
+  <div class="code cp"><div class="file">marketmap/.env</div><pre><code>DATABASE_URL=postgres://marketmap:marketmap@localhost:5433/marketmap</code></pre></div>
   <div class="code"><div class="file">marketmap/lib/env.ts</div><pre><code>import { z } from 'zod';
 
 export const env = z
@@ -1301,6 +1735,57 @@ export type Market = typeof markets.$inferSelect;</code></pre></div>
   <p>Then generate a migration from the schema and run it, and read the file it generated in <code>drizzle/</code>:</p>
   <div class="code sh"><pre><code>npm run db:generate
 npm run db:migrate</code></pre></div>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. The categories go in a small file of their own, so the forms in phase 8 can list them without loading any database code into the browser. Then the table goes below <code>markets</code> in <code>/db/schema.ts</code>.</p>
+    <div class="tabs">
+    <div class="code cp"><div class="file">marketmap/lib/vendor-categories.ts</div><pre><code><span class="cmt">// The categories a vendor can have. "as const" keeps the exact strings,</span>
+<span class="cmt">// so TypeScript can check them</span>
+export const VENDOR_CATEGORIES = ['produce', 'bakery', 'meat_fish', 'dairy', 'prepared_food', 'crafts'] as const;
+
+<span class="cmt">// 'produce' | 'bakery' | ... worked out from the list above</span>
+export type VendorCategory = (typeof VENDOR_CATEGORIES)[number];
+
+<span class="cmt">// How each one reads on the page</span>
+export const CATEGORY_LABELS: Record&lt;VendorCategory, string&gt; = {
+  produce: 'Produce',
+  bakery: 'Bakery',
+  meat_fish: 'Meat and fish',
+  dairy: 'Dairy and eggs',
+  prepared_food: 'Prepared food',
+  crafts: 'Crafts',
+};</code></pre></div>
+    <div class="code"><div class="file">marketmap/db/schema.ts</div><pre><code><span class="cmt">// At the top. A relative path, because drizzle-kit and the seed run outside Next.js</span>
+import { VENDOR_CATEGORIES } from '../lib/vendor-categories';
+
+<span class="cmt">// …</span>
+
+export const vendors = pgTable(
+  'vendors',
+  {
+    id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
+    marketId: integer('market_id')
+      .notNull()
+      .references(() =&gt; markets.id, { onDelete: 'cascade' }),
+    name: text('name').notNull(),
+    <span class="cmt">// enum: TypeScript only accepts the six categories. The check below makes</span>
+    <span class="cmt">// the database refuse anything else too, whoever writes the row</span>
+    category: text('category', { enum: VENDOR_CATEGORIES }).notNull(),
+    description: text('description'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) =&gt; [
+    check(
+      'vendors_category_check',
+      sql`${t.category} IN ('produce', 'bakery', 'meat_fish', 'dairy', 'prepared_food', 'crafts')`,
+    ),
+    index('vendors_market_idx').on(t.marketId),
+  ],
+);
+
+export type Vendor = typeof vendors.$inferSelect;</code></pre></div>
+    </div>
+    <p>A column without <code>.notNull()</code> is optional: <code>description</code> can be <code>NULL</code>.</p>
+  </details>
   </div>
   <p>The generated file is the SQL you'd have written by hand: <code>CREATE TABLE</code>, the checks, the foreign key with <code>ON DELETE cascade</code>. Generated migrations follow the same rule as hand-written ones: never edit one that has run; change the schema and generate a new one.</p>
   <div class="do"><b class="dl">Decide and log</b>
@@ -1361,6 +1846,56 @@ main()
   </div>
   <div class="do"><b class="dl">Your turn</b>
   <p>For each market, insert its three sample vendors plus two to five more picked from an array of invented vendors with categories, so every market has five to eight. One <code>tx.insert(vendors).values([...])</code> with all of them is faster than one insert per vendor.</p>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. First, add <code>VendorCategory</code> to the imports at the top of <code>/db/seed.ts</code>, and put the extra vendors and a small helper above <code>main()</code>:</p>
+    <div class="code"><div class="file">marketmap/db/seed.ts</div><pre><code>import type { VendorCategory } from '../lib/vendor-categories';
+
+<span class="cmt">// Invented vendors to fill each market up to five to eight</span>
+const EXTRA_VENDORS: { name: string; category: VendorCategory; description: string }[] = [
+  { name: 'Hilltop Apples', category: 'produce', description: 'Twelve kinds of apple, and cider in the autumn.' },
+  { name: 'Morning Rise Bakery', category: 'bakery', description: 'Sourdough, rye and cinnamon buns, baked overnight.' },
+  { name: 'Coastline Smokehouse', category: 'meat_fish', description: 'Smoked salmon and candied fish.' },
+  { name: 'Little Mountain Cheese', category: 'dairy', description: 'Cheddar and gouda from a small herd.' },
+  { name: 'Tamale Stand', category: 'prepared_food', description: 'Pork, chicken and bean tamales, hot.' },
+  { name: 'Cedar and Thread', category: 'crafts', description: 'Hand-woven baskets and cedar boxes.' },
+  { name: 'Fraser Mushroom Farm', category: 'produce', description: 'Oyster and shiitake mushrooms, picked the day before.' },
+  { name: 'Pemberton Potatoes', category: 'produce', description: 'Six colours of potato, sold by the bag.' },
+  { name: 'Prairie Pies', category: 'bakery', description: 'Fruit pies and savoury hand pies.' },
+  { name: 'Island Oysters', category: 'meat_fish', description: 'Shucked to order.' },
+  { name: 'Valley Goat Dairy', category: 'dairy', description: 'Goat milk, yogurt and soft cheese.' },
+  { name: 'Clay Studio', category: 'crafts', description: 'Mugs and bowls, made in Burnaby.' },
+];
+
+<span class="cmt">// The sample vendors are only names. Guess each one's category from a word</span>
+<span class="cmt">// in its name; anything without a clue counts as produce</span>
+function categoryOf(name: string): VendorCategory {
+  if (/bake|loaves|sourdough/i.test(name)) return 'bakery';
+  if (/fish|catch|meats/i.test(name)) return 'meat_fish';
+  if (/creamery|eggs/i.test(name)) return 'dairy';
+  if (/honey|preserves|pickles|coffee|roasters|dumpling/i.test(name)) return 'prepared_food';
+  return 'produce';
+}</code></pre></div>
+    <p>Then replace the <code>// Your turn</code> comment inside the transaction with:</p>
+    <div class="code"><div class="file">marketmap/db/seed.ts</div><pre><code>    <span class="cmt">// The id the database gave each slug</span>
+    const idBySlug = new Map(rows.map((r) =&gt; [r.slug, r.id]));
+
+    const vendorRows = sampleMarkets.flatMap((m, i) =&gt; {
+      const marketId = idBySlug.get(m.slug)!;
+      <span class="cmt">// The market's own three vendors</span>
+      const own = m.vendors.map((name) =&gt; ({ marketId, name, category: categoryOf(name) }));
+      <span class="cmt">// Plus 2 to 5 extras: (i % 4) + 2 counts 2, 3, 4, 5, 2, 3, ...</span>
+      <span class="cmt">// Starting at a different place in the list gives each market a different mix</span>
+      const extras = Array.from({ length: (i % 4) + 2 }, (_, k) =&gt; ({
+        marketId,
+        ...EXTRA_VENDORS[(i * 3 + k) % EXTRA_VENDORS.length],
+      }));
+      return [...own, ...extras];
+    });
+
+    <span class="cmt">// One insert with every row: one trip to the database instead of fifty</span>
+    await tx.insert(vendors).values(vendorRows);</code></pre></div>
+    <p>The extras are picked in a fixed order, not at random, so every seed gives the same data. The tests in phase 11 rely on that.</p>
+  </details>
   </div>
   <div class="dw"><b>Done when</b><ul><li><code>npm run db:seed</code> twice still leaves 8 markets.</li><li>This query in Studio's SQL runner shows five to eight vendors per market:<br><code>SELECT m.name, count(v.id) FROM markets m LEFT JOIN vendors v ON v.market_id = m.id GROUP BY m.name;</code></li></ul></div>
   <details><summary>Stuck?</summary><p><code>tsx</code> reads your <code>tsconfig.json</code>, so the <code>@/lib/env</code> import inside <code>db/index.ts</code> works in the seed too. If <code>DATABASE_URL</code> is missing, check the <code>--env-file=.env</code> in the script.</p></details>
@@ -1415,6 +1950,207 @@ export async function getMarket(slug: string) {
     <li>Swap every use of <code>sampleMarkets</code> in <code>app/</code> for these functions, including <code>generateStaticParams</code> and <code>generateMetadata</code>. Keep the sample file: the seed uses it.</li>
     <li>Times now come back as <code>09:00:00</code>. Write <code>formatTime</code> in <code>lib/format.ts</code> that gives "9:00 a.m.".</li>
   </ol>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. Two new files, one function added to <code>/lib/data/markets.ts</code>, and the three pages that used <code>sampleMarkets</code>. The tabs switch between them.</p>
+    <div class="tabs">
+    <div class="code"><div class="file">marketmap/lib/data/vendors.ts</div><pre><code>import 'server-only';
+import { asc, eq } from 'drizzle-orm';
+import { cacheLife, cacheTag } from 'next/cache';
+import { db } from '@/db';
+import { vendors } from '@/db/schema';
+
+export async function getVendors(marketId: number) {
+  'use cache';
+  cacheLife('hours');
+  <span class="cmt">// One tag per market, so adding a vendor in phase 8 refreshes only that market</span>
+  cacheTag(`vendors:${marketId}`);
+
+  return db.select().from(vendors).where(eq(vendors.marketId, marketId)).orderBy(asc(vendors.name));
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/lib/data/markets.ts</div><pre><code>export async function getAreas() {
+  'use cache';
+  cacheLife('hours');
+  cacheTag('markets');
+
+  <span class="cmt">// SELECT DISTINCT: each area comes back once</span>
+  const rows = await db.selectDistinct({ area: markets.area }).from(markets).orderBy(asc(markets.area));
+  return rows.map((r) =&gt; r.area);
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/lib/format.ts</div><pre><code><span class="cmt">// '09:00:00' becomes '9:00 a.m.', '15:30:00' becomes '3:30 p.m.'</span>
+export function formatTime(time: string) {
+  const [h, m] = time.split(':');
+  const hour = Number(h);
+  const suffix = hour &lt; 12 ? 'a.m.' : 'p.m.';
+  <span class="cmt">// hour % 12 turns 15 into 3. Midnight and noon give 0, so || 12 shows them as 12</span>
+  return `${hour % 12 || 12}:${m} ${suffix}`;
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/markets/page.tsx</div><pre><code>import type { Metadata } from 'next';
+import Form from 'next/form';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Suspense } from 'react';
+import { getAreas, getMarkets } from '@/lib/data/markets';
+import { DAY_NAMES } from '@/lib/days';
+import { formatTime } from '@/lib/format';
+
+export const metadata: Metadata = { title: 'Markets' };
+
+type SearchParams = Promise&lt;Record&lt;string, string | string[] | undefined&gt;&gt;;
+
+export default function MarketsPage(props: PageProps&lt;'/markets'&gt;) {
+  return (
+    &lt;main className="mx-auto max-w-5xl px-4 py-10"&gt;
+      &lt;h1 className="text-3xl font-bold"&gt;Markets&lt;/h1&gt;
+      &lt;Suspense fallback={&lt;p className="mt-6"&gt;Loading markets…&lt;/p&gt;}&gt;
+        &lt;MarketResults searchParams={props.searchParams} /&gt;
+      &lt;/Suspense&gt;
+    &lt;/main&gt;
+  );
+}
+
+async function MarketResults({ searchParams }: { searchParams: SearchParams }) {
+  const sp = await searchParams;
+  const day = typeof sp.day === 'string' &amp;&amp; /^[0-6]$/.test(sp.day) ? Number(sp.day) : undefined;
+  const area = typeof sp.area === 'string' &amp;&amp; sp.area ? sp.area : undefined;
+
+  <span class="cmt">// Both at once: neither needs the other's answer (step 5.2 says why that matters)</span>
+  const [markets, areas] = await Promise.all([getMarkets({ day, area }), getAreas()]);
+
+  return (
+    &lt;&gt;
+      &lt;Form action="/markets" className="mt-6 flex flex-wrap items-end gap-3"&gt;
+        &lt;label className="grid"&gt;
+          Day
+          &lt;select name="day" defaultValue={day ?? ''} className="rounded border p-2"&gt;
+            &lt;option value=""&gt;Any day&lt;/option&gt;
+            {DAY_NAMES.map((name, i) =&gt; (
+              &lt;option key={name} value={i}&gt;{name}&lt;/option&gt;
+            ))}
+          &lt;/select&gt;
+        &lt;/label&gt;
+        &lt;label className="grid"&gt;
+          Area
+          &lt;select name="area" defaultValue={area ?? ''} className="rounded border p-2"&gt;
+            &lt;option value=""&gt;Any area&lt;/option&gt;
+            {areas.map((a) =&gt; (
+              &lt;option key={a} value={a}&gt;{a}&lt;/option&gt;
+            ))}
+          &lt;/select&gt;
+        &lt;/label&gt;
+        &lt;button className="rounded bg-leaf px-4 py-2 text-white"&gt;Filter&lt;/button&gt;
+      &lt;/Form&gt;
+
+      {markets.length === 0 ? (
+        &lt;p className="mt-8"&gt;No markets match. Try another day or area.&lt;/p&gt;
+      ) : (
+        &lt;ul className="mt-8 grid gap-4 sm:grid-cols-2"&gt;
+          {markets.map((m) =&gt; (
+            &lt;li key={m.id} className="flex gap-4 rounded border p-4"&gt;
+              &lt;Image
+                src={m.photo}
+                alt={`Stalls at ${m.name}`}
+                width={120}
+                height={80}
+                className="h-20 w-30 flex-none rounded object-cover"
+              /&gt;
+              &lt;div&gt;
+                &lt;Link href={`/markets/${m.slug}`} className="text-lg font-semibold text-leaf hover:underline"&gt;
+                  {m.name}
+                &lt;/Link&gt;
+                &lt;p className="mt-1 text-sm"&gt;
+                  {m.area} · {DAY_NAMES[m.dayOfWeek]}s {formatTime(m.opensAt)} to {formatTime(m.closesAt)}
+                &lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/li&gt;
+          ))}
+        &lt;/ul&gt;
+      )}
+    &lt;/&gt;
+  );
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/map/page.tsx</div><pre><code>import type { Metadata } from 'next';
+import { MapViewLazy } from '@/components/map-view-lazy';
+import { getMarkets } from '@/lib/data/markets';
+
+export const metadata: Metadata = { title: 'Map' };
+
+<span class="cmt">// async now, to await the data. getMarkets is cached, so the page is still prerendered</span>
+export default async function MapPage() {
+  const markets = await getMarkets();
+  const points = markets.map(({ slug, name, lat, lng }) =&gt; ({ slug, name, lat, lng }));
+
+  return (
+    &lt;main className="mx-auto max-w-5xl px-4 py-10"&gt;
+      &lt;h1 className="text-3xl font-bold"&gt;Map&lt;/h1&gt;
+      &lt;div className="mt-6"&gt;
+        &lt;MapViewLazy markets={points} /&gt;
+      &lt;/div&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/markets/[slug]/page.tsx</div><pre><code>import type { Metadata } from 'next';
+import Image from 'next/image';
+import { notFound } from 'next/navigation';
+import { Disclosure } from '@/components/disclosure';
+import { ShareButton } from '@/components/share-button';
+import { getMarket, getMarkets } from '@/lib/data/markets';
+import { getVendors } from '@/lib/data/vendors';
+import { DAY_NAMES } from '@/lib/days';
+import { formatTime } from '@/lib/format';
+
+export async function generateMetadata(props: PageProps&lt;'/markets/[slug]'&gt;): Promise&lt;Metadata&gt; {
+  const { slug } = await props.params;
+  const market = await getMarket(slug);
+  if (!market) return {};
+  return { title: market.name, description: market.description };
+}
+
+<span class="cmt">// async now: the list of slugs comes from the database</span>
+export async function generateStaticParams() {
+  const markets = await getMarkets();
+  return markets.map((m) =&gt; ({ slug: m.slug }));
+}
+
+export default async function MarketPage(props: PageProps&lt;'/markets/[slug]'&gt;) {
+  const { slug } = await props.params;
+  const market = await getMarket(slug);
+  if (!market) notFound();
+  const vendors = await getVendors(market.id);
+
+  return (
+    &lt;main className="mx-auto max-w-3xl px-4 py-10"&gt;
+      &lt;p className="text-sm text-leaf"&gt;{market.area}&lt;/p&gt;
+      &lt;h1 className="text-4xl font-bold"&gt;{market.name}&lt;/h1&gt;
+      &lt;div className="mt-3"&gt;
+        &lt;ShareButton /&gt;
+      &lt;/div&gt;
+      &lt;p className="mt-2"&gt;
+        {DAY_NAMES[market.dayOfWeek]}s, {formatTime(market.opensAt)} to {formatTime(market.closesAt)}
+      &lt;/p&gt;
+      &lt;Image
+        src={market.photo}
+        alt={`Stalls at ${market.name}`}
+        width={1200}
+        height={800}
+        sizes="(min-width: 768px) 768px, 100vw"
+        preload
+        className="mt-6 aspect-[3/2] w-full rounded object-cover"
+      /&gt;
+      &lt;p className="mt-6"&gt;{market.description}&lt;/p&gt;
+      &lt;Disclosure title="Vendors"&gt;
+        &lt;ul className="list-disc pl-5"&gt;
+          <span class="cmt">{/* Vendors are rows now, each with its own id for the key */}</span>
+          {vendors.map((v) =&gt; (
+            &lt;li key={v.id}&gt;{v.name}&lt;/li&gt;
+          ))}
+        &lt;/ul&gt;
+      &lt;/Disclosure&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+    </div>
+    <p><code>getAreas</code> goes in <code>markets.ts</code> beside the other two, so it can reuse their imports. The market page reads the vendors with a second <code>await</code> after the first; step 5.2 is about exactly that.</p>
+  </details>
   </div>
   <div class="do"><b class="dl">Break it on purpose</b>
   <p>Remove <code>'use cache'</code> from <code>getMarket</code> and open a market. The dev overlay says the route reads uncached data outside a Suspense boundary. With Cache Components, every read is one of two things: <b>cached</b>, and so part of the prerendered page, or <b>fresh on every request</b>, and so inside <code>&lt;Suspense&gt;</code> where it may wait. Nothing silently becomes one or the other. Put it back.</p>
@@ -1447,7 +2183,40 @@ export async function getMarket(slug: string) {
   <p>In <code>/app/(site)/markets/page.tsx</code>, inside <code>MarketResults</code> and after reading the search params, add a fake slow query. It's only for this step:</p>
   <div class="code"><div class="file">marketmap/app/(site)/markets/page.tsx</div><pre><code>await new Promise((resolve) =&gt; setTimeout(resolve, 2000));</code></pre></div>
   <ol>
-    <li><b>Your turn:</b> write <code>components/market-list-skeleton.tsx</code>: three grey cards the same size as real ones (<code>animate-pulse</code>, fixed heights). Use it as the fallback.</li>
+    <li><b>Your turn:</b> write <code>components/market-list-skeleton.tsx</code>: three grey cards the same size as real ones (<code>animate-pulse</code>, fixed heights). Use it as the fallback.
+      <details class="sol"><summary>Solution</summary>
+        <p>One way to do it. The new file, then the fallback in the markets page:</p>
+        <div class="code"><div class="file">marketmap/components/market-list-skeleton.tsx</div><pre><code><span class="cmt">// Three grey cards the same size as real ones, so nothing jumps when the list arrives</span>
+export function MarketListSkeleton() {
+  return (
+    &lt;&gt;
+      <span class="cmt">{/* Read out by screen readers; sr-only hides it from the screen */}</span>
+      &lt;p role="status" className="sr-only"&gt;Loading markets…&lt;/p&gt;
+      <span class="cmt">{/* aria-hidden: screen readers skip the grey boxes */}</span>
+      &lt;ul aria-hidden className="mt-8 grid gap-4 sm:grid-cols-2"&gt;
+        {[1, 2, 3].map((n) =&gt; (
+          <span class="cmt">// h-28 is a real card's height: the 80px photo plus 16px of padding above and below</span>
+          &lt;li key={n} className="flex h-28 animate-pulse gap-4 rounded border p-4"&gt;
+            &lt;div className="h-20 w-30 flex-none rounded bg-leaf-soft" /&gt;
+            &lt;div className="flex-1 space-y-2"&gt;
+              &lt;div className="h-5 w-2/3 rounded bg-leaf-soft" /&gt;
+              &lt;div className="h-4 w-1/2 rounded bg-leaf-soft" /&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+        <div class="code"><div class="file">marketmap/app/(site)/markets/page.tsx</div><pre><code>import { MarketListSkeleton } from '@/components/market-list-skeleton';
+
+<span class="cmt">// …</span>
+
+      &lt;Suspense fallback={&lt;MarketListSkeleton /&gt;}&gt;
+        &lt;MarketResults searchParams={props.searchParams} /&gt;
+      &lt;/Suspense&gt;</code></pre></div>
+      </details>
+    </li>
     <li>Reload <code>/markets</code>. The heading and skeleton show at once; the list replaces them two seconds later.</li>
     <li>In the Network tab, open the document request's Timing. The download lasts about two seconds: it's <b>one</b> response, sent in pieces. View source and scroll to the bottom: the list arrives as hidden HTML plus a small script that swaps it in.</li>
     <li>Remove the delay.</li>
@@ -1472,6 +2241,47 @@ const vendors = await getVendors(market.id); // waits for the first query</code>
   </ul>
   <div class="do"><b class="dl">Your turn</b>
   <p>Pick one for the market page, and log the choice. Then look at every page for an <code>await</code> that waits on something it doesn't need.</p>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it: the second fix. The vendor list becomes its own component that loads its own vendors, so the page doesn't wait for them, and it gets its own <code>&lt;Suspense&gt;</code>. Add <code>VendorList</code> below the page component, change the <code>Disclosure</code>, and delete the <code>const vendors = await getVendors(market.id);</code> line. Then log the choice.</p>
+    <div class="tabs">
+    <div class="code"><div class="file">marketmap/app/(site)/markets/[slug]/page.tsx</div><pre><code><span class="cmt">// Add Suspense to the imports at the top</span>
+import { Suspense } from 'react';
+
+<span class="cmt">// …in MarketPage, the Disclosure becomes:</span>
+      &lt;Disclosure title="Vendors"&gt;
+        &lt;Suspense fallback={&lt;p&gt;Loading vendors…&lt;/p&gt;}&gt;
+          &lt;VendorList marketId={market.id} /&gt;
+        &lt;/Suspense&gt;
+      &lt;/Disclosure&gt;
+
+<span class="cmt">// …and below MarketPage:</span>
+
+<span class="cmt">// Loads its own data: the page renders without waiting for it</span>
+async function VendorList({ marketId }: { marketId: number }) {
+  const vendors = await getVendors(marketId);
+  if (vendors.length === 0) return &lt;p&gt;No vendors listed yet.&lt;/p&gt;;
+
+  return (
+    &lt;ul className="list-disc pl-5"&gt;
+      {vendors.map((v) =&gt; (
+        &lt;li key={v.id}&gt;{v.name}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre></div>
+    <div class="code cp"><div class="file">marketmap/DECISIONS.md</div><pre><code>## 002: Vendors load in their own component
+- Context: the market page awaited getMarket, then getVendors. With a cold
+  cache that's two database trips, one after the other.
+- Decision: VendorList fetches its own vendors, inside its own Suspense.
+- Why: the page no longer waits for the vendors, and the list can stream
+  in on its own if it's ever slow. It keeps the vendors:{marketId} tag
+  that phase 8 needs.
+- Trade-off: the vendor query still starts after the market query, because
+  it needs the market's id. Promise.all with getVendorsBySlug would start
+  both at once, but would need the id for its tag before it has it.</code></pre></div>
+    </div>
+    <p>The other pages: the markets list already starts <code>getMarkets</code> and <code>getAreas</code> together with <code>Promise.all</code>. If yours awaits one and then the other, change it to that. The map and home pages have one <code>await</code> each, so there's nothing to fix there.</p>
+  </details>
   </div>
   <p class="mute">You'll also see <code>use(promise)</code> in other codebases: a Server Component starts a query without awaiting it, passes the promise to a Client Component, and the client unwraps it inside <code>&lt;Suspense&gt;</code>. Same idea, across the boundary.</p>
   <div class="dw"><b>Done when</b><ul><li>The market page starts its two queries at the same time, or the vendor list fetches its own data.</li><li>You can draw both timelines, before and after, on paper.</li></ul></div>
@@ -1508,8 +2318,45 @@ export default function MarketError({ error, retry }: { error: unknown; retry: (
   <ol>
     <li>Test it: at the top of the market page, add <code>if (slug === 'boom') throw new Error('Test error');</code> and open <code>/markets/boom</code>. In development the overlay covers it; press Esc to see your page.</li>
     <li>Run <code>npm run build</code> and <code>npm run start</code> and try again. The browser never sees "Test error", only a short <code>digest</code> code; the real message is in the server's terminal, with the same digest. Remove the test line.</li>
-    <li><b>Your turn:</b> <code>app/global-error.tsx</code> for errors in the root layout itself. It replaces the root layout, so it needs its own <code>&lt;html&gt;</code> and <code>&lt;body&gt;</code>.</li>
-    <li><b>Your turn:</b> a <code>not-found.tsx</code> inside <code>app/(site)/</code>, so a missing market shows the header too.</li>
+    <li><b>Your turn:</b> <code>app/global-error.tsx</code> for errors in the root layout itself. It replaces the root layout, so it needs its own <code>&lt;html&gt;</code> and <code>&lt;body&gt;</code>.
+      <details class="sol"><summary>Solution</summary>
+        <p>One way to do it:</p>
+        <div class="code"><div class="file">marketmap/app/global-error.tsx</div><pre><code>'use client';
+
+import { useEffect } from 'react';
+<span class="cmt">// The root layout isn't there to load the styles, so this file loads them itself</span>
+import './globals.css';
+
+<span class="cmt">// Only shows when the root layout itself fails, so it brings its own page</span>
+export default function GlobalError({ error, retry }: { error: unknown; retry: () =&gt; void }) {
+  useEffect(() =&gt; {
+    console.error(error);
+  }, [error]);
+
+  return (
+    &lt;html lang="en"&gt;
+      &lt;body className="mx-auto max-w-3xl px-4 py-10"&gt;
+        &lt;h1 className="text-2xl font-bold"&gt;MarketMap is having trouble&lt;/h1&gt;
+        &lt;p className="mt-2"&gt;Something went wrong on our side. Please try again in a moment.&lt;/p&gt;
+        &lt;button type="button" onClick={() =&gt; retry()} className="mt-4 rounded bg-leaf px-4 py-2 text-white"&gt;
+          Try again
+        &lt;/button&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre></div>
+        <p>To see it, add <code>throw new Error('Test');</code> at the top of the root layout's function and run a production build: in development, the error overlay shows instead. Then remove the line.</p>
+      </details>
+    </li>
+    <li><b>Your turn:</b> a <code>not-found.tsx</code> inside <code>app/(site)/</code>, so a missing market shows the header too.
+      <details class="sol"><summary>Solution</summary>
+        <p>One way to do it. You already have the page, in <code>app/not-found.tsx</code>, so this file only shows it again from inside the group:</p>
+        <div class="code"><div class="file">marketmap/app/(site)/not-found.tsx</div><pre><code><span class="cmt">// The same page as app/not-found.tsx. Because this file sits inside (site),</span>
+<span class="cmt">// it renders inside the site layout, with the header and footer</span>
+export { default } from '../not-found';</code></pre></div>
+        <p><code>notFound()</code> uses the closest <code>not-found.tsx</code> above the page that called it, so <code>/markets/nope</code> now gets this one. A URL that matches no page at all, like <code>/nope</code>, still gets the root one. You could also copy the whole component here and change its wording.</p>
+      </details>
+    </li>
   </ol>
   </div>
   <p><b>Expected and unexpected errors:</b> a bug or a dead database is unexpected: throw, and let the boundary show it. A wrong email or an empty field is expected: return it as a value and show it beside the field. That's phase 6.</p>
@@ -1580,7 +2427,49 @@ export default function SuggestPage() {
   </div>
   <div class="do"><b class="dl">Do this</b>
   <ol>
-    <li><b>Your turn:</b> <code>app/(site)/suggest/thanks/page.tsx</code>, and a "Suggest a market" link in the footer.</li>
+    <li><b>Your turn:</b> <code>app/(site)/suggest/thanks/page.tsx</code>, and a "Suggest a market" link in the footer.
+      <details class="sol"><summary>Solution</summary>
+        <p>One way to do it. The tabs switch between the two files.</p>
+        <div class="tabs">
+        <div class="code"><div class="file">marketmap/app/(site)/suggest/thanks/page.tsx</div><pre><code>import type { Metadata } from 'next';
+import Link from 'next/link';
+
+export const metadata: Metadata = { title: 'Thanks for your suggestion' };
+
+export default function ThanksPage() {
+  return (
+    &lt;main className="mx-auto max-w-xl px-4 py-10"&gt;
+      &lt;h1 className="text-3xl font-bold"&gt;Thanks!&lt;/h1&gt;
+      &lt;p className="mt-3"&gt;We read every suggestion, and add the markets we can check.&lt;/p&gt;
+      &lt;Link href="/markets" className="mt-6 inline-block font-semibold text-leaf underline"&gt;
+        Back to the markets
+      &lt;/Link&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+        <div class="code"><div class="file">marketmap/app/(site)/layout.tsx</div><pre><code>import Link from 'next/link';
+import { SiteHeader } from '@/components/site-header';
+
+export default function SiteLayout({ children }: LayoutProps&lt;'/'&gt;) {
+  return (
+    &lt;&gt;
+      &lt;SiteHeader /&gt;
+      &lt;div className="flex-1"&gt;{children}&lt;/div&gt;
+      &lt;footer className="border-t"&gt;
+        <span class="cmt">{/* justify-between puts the text on the left and the link on the right */}</span>
+        &lt;div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-2 px-4 py-6 text-sm"&gt;
+          &lt;p&gt;MarketMap: farmers markets in Metro Vancouver.&lt;/p&gt;
+          &lt;Link href="/suggest" className="underline"&gt;
+            Suggest a market
+          &lt;/Link&gt;
+        &lt;/div&gt;
+      &lt;/footer&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+        </div>
+      </details>
+    </li>
     <li>Send a suggestion and watch the Network tab: a POST to <code>/suggest</code> with a <code>Next-Action</code> header. That's an HTTP endpoint you didn't write by hand.</li>
     <li>Turn JavaScript off and send another. It still works: it's a normal HTML form post.</li>
     <li>Now send one with both fields empty. It's saved, with empty strings. Leave out a field and <code>String(null)</code> saves the word "null". Step 6.2 fixes that.</li>
@@ -1670,6 +2559,107 @@ export function SuggestForm() {
   );
 }</code></pre></div>
   </div>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it: the whole form, then the page without its inline action. The tabs switch between them.</p>
+    <div class="tabs">
+    <div class="code"><div class="file">marketmap/app/(site)/suggest/suggest-form.tsx</div><pre><code>'use client';
+
+import { useActionState } from 'react';
+import { suggestMarket, type SuggestState } from './actions';
+
+export function SuggestForm() {
+  const [state, formAction, pending] = useActionState(suggestMarket, {} as SuggestState);
+
+  return (
+    &lt;form action={formAction} noValidate className="mt-6 grid gap-4"&gt;
+      &lt;label className="grid"&gt;
+        Market name
+        &lt;input
+          name="name"
+          defaultValue={state.values?.name}
+          aria-invalid={Boolean(state.errors?.name)}
+          aria-describedby="name-error"
+          className="rounded border p-2"
+        /&gt;
+      &lt;/label&gt;
+      {state.errors?.name &amp;&amp; &lt;p id="name-error" className="text-red-700"&gt;{state.errors.name[0]}&lt;/p&gt;}
+
+      &lt;label className="grid"&gt;
+        Area
+        &lt;input
+          name="area"
+          defaultValue={state.values?.area}
+          aria-invalid={Boolean(state.errors?.area)}
+          aria-describedby="area-error"
+          className="rounded border p-2"
+        /&gt;
+      &lt;/label&gt;
+      {state.errors?.area &amp;&amp; &lt;p id="area-error" className="text-red-700"&gt;{state.errors.area[0]}&lt;/p&gt;}
+
+      &lt;label className="grid"&gt;
+        Website (optional)
+        <span class="cmt">{/* type="url" gives phones a keyboard with / and .com. noValidate on the</span>
+            <span class="cmt">form stops the browser checking it, so the server's message shows */}</span>
+        &lt;input
+          name="website"
+          type="url"
+          defaultValue={state.values?.website}
+          aria-invalid={Boolean(state.errors?.website)}
+          aria-describedby="website-error"
+          className="rounded border p-2"
+        /&gt;
+      &lt;/label&gt;
+      {state.errors?.website &amp;&amp; &lt;p id="website-error" className="text-red-700"&gt;{state.errors.website[0]}&lt;/p&gt;}
+
+      &lt;label className="grid"&gt;
+        Your email (optional)
+        &lt;input
+          name="email"
+          type="email"
+          defaultValue={state.values?.email}
+          aria-invalid={Boolean(state.errors?.email)}
+          aria-describedby="email-error"
+          className="rounded border p-2"
+        /&gt;
+      &lt;/label&gt;
+      {state.errors?.email &amp;&amp; &lt;p id="email-error" className="text-red-700"&gt;{state.errors.email[0]}&lt;/p&gt;}
+
+      &lt;label className="grid"&gt;
+        Note (optional)
+        &lt;textarea
+          name="note"
+          rows={4}
+          defaultValue={state.values?.note}
+          aria-invalid={Boolean(state.errors?.note)}
+          aria-describedby="note-error"
+          className="rounded border p-2"
+        /&gt;
+      &lt;/label&gt;
+      {state.errors?.note &amp;&amp; &lt;p id="note-error" className="text-red-700"&gt;{state.errors.note[0]}&lt;/p&gt;}
+
+      &lt;button disabled={pending} className="rounded bg-leaf px-4 py-2 text-white disabled:opacity-60"&gt;
+        {pending ? 'Sending…' : 'Send suggestion'}
+      &lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/suggest/page.tsx</div><pre><code>import type { Metadata } from 'next';
+import { SuggestForm } from './suggest-form';
+
+export const metadata: Metadata = { title: 'Suggest a market' };
+
+<span class="cmt">// No action here any more: the form imports it from actions.ts</span>
+export default function SuggestPage() {
+  return (
+    &lt;main className="mx-auto max-w-xl px-4 py-10"&gt;
+      &lt;h1 className="text-3xl font-bold"&gt;Suggest a market&lt;/h1&gt;
+      &lt;SuggestForm /&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+    </div>
+    <p>The page has no <code>'use client'</code>: it's still a Server Component, and only the form inside it is a Client Component.</p>
+  </details>
   </div>
   <p>Files in <code>app/</code> other than <code>page</code>, <code>layout</code> and the other special names aren't routes, so the form can live beside the page that uses it.</p>
   <ul>
@@ -1689,6 +2679,50 @@ export function SuggestForm() {
     <li><b>A honeypot.</b> Add a field called <code>company</code>, hidden off-screen with CSS (not <code>type="hidden"</code>), with <code>tabIndex={-1}</code> and <code>autoComplete="off"</code>. People never fill it; simple bots fill everything. If it has a value, the action redirects to the thanks page without saving.</li>
     <li><b>No JavaScript.</b> Turn it off and submit an empty form. The errors still appear: the server ran the action, rendered the page with the returned state and sent back HTML. That's <b>progressive enhancement</b>, and it came free with <code>&lt;form action&gt;</code>.</li>
   </ol>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. A new file, then two changes to the suggest form and one to its action. The tabs switch between them.</p>
+    <div class="tabs">
+    <div class="code"><div class="file">marketmap/components/submit-button.tsx</div><pre><code>'use client';
+
+import { useFormStatus } from 'react-dom';
+
+type Props = { children: React.ReactNode; pendingText: string };
+
+<span class="cmt">// Asks the form it's inside whether it's sending, so nobody passes pending down</span>
+export function SubmitButton({ children, pendingText }: Props) {
+  const { pending } = useFormStatus();
+
+  return (
+    &lt;button disabled={pending} className="rounded bg-leaf px-4 py-2 text-white disabled:opacity-60"&gt;
+      {pending ? pendingText : children}
+    &lt;/button&gt;
+  );
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/suggest/suggest-form.tsx</div><pre><code>import { SubmitButton } from '@/components/submit-button';
+
+<span class="cmt">// …pending isn't needed here any more:</span>
+  const [state, formAction] = useActionState(suggestMarket, {} as SuggestState);
+
+<span class="cmt">// …anywhere inside the form, the honeypot:</span>
+      <span class="cmt">{/* Off-screen, so people never see it, and out of the Tab order.</span>
+          <span class="cmt">Bots fill in every field they find */}</span>
+      &lt;div className="absolute -left-[9999px]" aria-hidden&gt;
+        &lt;label&gt;
+          Company
+          &lt;input name="company" tabIndex={-1} autoComplete="off" /&gt;
+        &lt;/label&gt;
+      &lt;/div&gt;
+
+<span class="cmt">// …and the old button becomes:</span>
+      &lt;SubmitButton pendingText="Sending…"&gt;Send suggestion&lt;/SubmitButton&gt;</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/suggest/actions.ts</div><pre><code>export async function suggestMarket(_prev: SuggestState, formData: FormData): Promise&lt;SuggestState&gt; {
+  <span class="cmt">// A filled honeypot is almost surely a bot. Look like it worked, save nothing</span>
+  if (formData.get('company')) redirect('/suggest/thanks');
+
+  <span class="cmt">// …the rest stays the same</span></code></pre></div>
+    </div>
+    <p><code>SubmitButton</code> must be rendered inside the <code>&lt;form&gt;</code>. Zod drops the <code>company</code> field when it parses, because <code>SuggestionInput</code> doesn't list it.</p>
+  </details>
   </div>
   <div class="dw"><b>Done when</b><ul><li>The submit button shows its pending state without a <code>pending</code> prop.</li><li>A filled honeypot shows the thanks page and saves nothing.</li><li>Errors show with JavaScript off.</li></ul></div>
   <details><summary>Stuck?</summary><p><code>useFormStatus</code> only works in a component rendered <i>inside</i> the <code>&lt;form&gt;</code>, not in the component that renders the form.</p></details>
@@ -1736,7 +2770,7 @@ export function SuggestForm() {
   <div class="code sh"><pre><code>npm install better-auth
 node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"</code></pre></div>
   <p>Add these two lines to <code>/.env</code>, with the secret you just printed:</p>
-  <div class="code"><div class="file">marketmap/.env</div><pre><code>BETTER_AUTH_SECRET=the-long-random-string-you-just-printed
+  <div class="code cp"><div class="file">marketmap/.env</div><pre><code>BETTER_AUTH_SECRET=the-long-random-string-you-just-printed
 BETTER_AUTH_URL=http://localhost:3000</code></pre></div>
   <p>Add both to <code>/lib/env.ts</code> (the secret at least 32 characters), and to <code>/.env.example</code> with a placeholder secret.</p>
   </div>
@@ -1843,6 +2877,225 @@ export async function signOut() {
     <li>The sign-in page reads <code>?next=</code> from its search params into a hidden input, inside <code>&lt;Suspense&gt;</code> as in step 3.3.</li>
     <li>A placeholder <code>app/(site)/account/page.tsx</code> that says "Your account". Step 7.3 fills it in.</li>
   </ol>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. Eight files; the tabs switch between them. Each page renders its form from a file beside it, as in phase 6.</p>
+    <div class="tabs">
+    <div class="code"><div class="file">marketmap/lib/schemas.ts</div><pre><code>export const SignUpInput = z.object({
+  name: z.string().trim().min(1, 'Enter your name').max(100),
+  email: z.email('Enter an email address like name@example.com'),
+  password: z.string().min(8, 'Use at least 8 characters').max(128, 'Use at most 128 characters'),
+});
+
+export const SignInInput = z.object({
+  email: z.email('Enter your email address'),
+  <span class="cmt">// Only "not empty" here: the length rules are for choosing a password</span>
+  password: z.string().min(1, 'Enter your password'),
+});</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(auth)/actions.ts</div><pre><code>export async function signIn(_prev: AuthState, formData: FormData): Promise&lt;AuthState&gt; {
+  <span class="cmt">// Only the email goes back to the form. Never the password</span>
+  const values = { email: String(formData.get('email') ?? '') };
+  const parsed = SignInInput.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) {
+    return { errors: z.flattenError(parsed.error).fieldErrors, values };
+  }
+
+  try {
+    await auth.api.signInEmail({ body: { email: parsed.data.email, password: parsed.data.password } });
+  } catch (err) {
+    <span class="cmt">// The same message for a wrong email and a wrong password, so this</span>
+    <span class="cmt">// form can't be used to find out who has an account</span>
+    if (err instanceof APIError) return { message: 'Wrong email or password', values };
+    throw err;
+  }
+  <span class="cmt">// Outside the try: redirect works by throwing, and catch would swallow it</span>
+  redirect(safeNext(formData.get('next')));
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(auth)/layout.tsx</div><pre><code>import Link from 'next/link';
+
+<span class="cmt">// No site header: a plain, centred page for signing in and up</span>
+export default function AuthLayout({ children }: LayoutProps&lt;'/'&gt;) {
+  return (
+    <span class="cmt">// flex-1 fills the height &lt;body&gt; gives it; justify-center centres the form in it</span>
+    &lt;main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center px-4 py-10"&gt;
+      &lt;Link href="/" className="mb-8 text-lg font-bold text-leaf"&gt;
+        MarketMap
+      &lt;/Link&gt;
+      {children}
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(auth)/sign-up/page.tsx</div><pre><code>import type { Metadata } from 'next';
+import Link from 'next/link';
+import { SignUpForm } from './sign-up-form';
+
+export const metadata: Metadata = { title: 'Sign up' };
+
+export default function SignUpPage() {
+  return (
+    &lt;&gt;
+      &lt;h1 className="text-3xl font-bold"&gt;Sign up&lt;/h1&gt;
+      &lt;SignUpForm /&gt;
+      &lt;p className="mt-6 text-sm"&gt;
+        Have an account?{' '}
+        &lt;Link href="/sign-in" className="underline"&gt;
+          Sign in
+        &lt;/Link&gt;
+      &lt;/p&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(auth)/sign-up/sign-up-form.tsx</div><pre><code>'use client';
+
+import { useActionState } from 'react';
+import { signUp, type AuthState } from '@/app/(auth)/actions';
+import { SubmitButton } from '@/components/submit-button';
+
+export function SignUpForm() {
+  const [state, formAction] = useActionState(signUp, {} as AuthState);
+
+  return (
+    &lt;form action={formAction} noValidate className="mt-6 grid gap-4"&gt;
+      <span class="cmt">{/* role="alert" reads the message out as soon as it appears */}</span>
+      {state.message &amp;&amp; &lt;p role="alert" className="text-red-700"&gt;{state.message}&lt;/p&gt;}
+
+      &lt;label className="grid"&gt;
+        Name
+        &lt;input
+          name="name"
+          autoComplete="name"
+          defaultValue={state.values?.name}
+          aria-invalid={Boolean(state.errors?.name)}
+          aria-describedby="name-error"
+          className="rounded border p-2"
+        /&gt;
+      &lt;/label&gt;
+      {state.errors?.name &amp;&amp; &lt;p id="name-error" className="text-red-700"&gt;{state.errors.name[0]}&lt;/p&gt;}
+
+      &lt;label className="grid"&gt;
+        Email
+        &lt;input
+          name="email"
+          type="email"
+          autoComplete="email"
+          defaultValue={state.values?.email}
+          aria-invalid={Boolean(state.errors?.email)}
+          aria-describedby="email-error"
+          className="rounded border p-2"
+        /&gt;
+      &lt;/label&gt;
+      {state.errors?.email &amp;&amp; &lt;p id="email-error" className="text-red-700"&gt;{state.errors.email[0]}&lt;/p&gt;}
+
+      &lt;label className="grid"&gt;
+        Password
+        <span class="cmt">{/* No defaultValue: the password is never sent back to the page.</span>
+            <span class="cmt">new-password tells password managers to offer a strong one */}</span>
+        &lt;input
+          name="password"
+          type="password"
+          autoComplete="new-password"
+          aria-invalid={Boolean(state.errors?.password)}
+          aria-describedby="password-error"
+          className="rounded border p-2"
+        /&gt;
+      &lt;/label&gt;
+      {state.errors?.password &amp;&amp; &lt;p id="password-error" className="text-red-700"&gt;{state.errors.password[0]}&lt;/p&gt;}
+
+      &lt;SubmitButton pendingText="Signing up…"&gt;Sign up&lt;/SubmitButton&gt;
+    &lt;/form&gt;
+  );
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(auth)/sign-in/page.tsx</div><pre><code>import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Suspense } from 'react';
+import { SignInForm } from './sign-in-form';
+
+export const metadata: Metadata = { title: 'Sign in' };
+
+type SearchParams = Promise&lt;Record&lt;string, string | string[] | undefined&gt;&gt;;
+
+export default function SignInPage(props: PageProps&lt;'/sign-in'&gt;) {
+  return (
+    &lt;&gt;
+      &lt;h1 className="text-3xl font-bold"&gt;Sign in&lt;/h1&gt;
+      <span class="cmt">{/* ?next= belongs to the request, so the form waits for it here.</span>
+          <span class="cmt">The heading and the link below stay in the static shell */}</span>
+      &lt;Suspense fallback={&lt;div className="h-56" /&gt;}&gt;
+        &lt;SignInFields searchParams={props.searchParams} /&gt;
+      &lt;/Suspense&gt;
+      &lt;p className="mt-6 text-sm"&gt;
+        New here?{' '}
+        &lt;Link href="/sign-up" className="underline"&gt;
+          Sign up
+        &lt;/Link&gt;
+      &lt;/p&gt;
+    &lt;/&gt;
+  );
+}
+
+async function SignInFields({ searchParams }: { searchParams: SearchParams }) {
+  const { next } = await searchParams;
+  return &lt;SignInForm next={typeof next === 'string' ? next : ''} /&gt;;
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(auth)/sign-in/sign-in-form.tsx</div><pre><code>'use client';
+
+import { useActionState } from 'react';
+import { signIn, type AuthState } from '@/app/(auth)/actions';
+import { SubmitButton } from '@/components/submit-button';
+
+export function SignInForm({ next }: { next: string }) {
+  const [state, formAction] = useActionState(signIn, {} as AuthState);
+
+  return (
+    &lt;form action={formAction} noValidate className="mt-6 grid gap-4"&gt;
+      <span class="cmt">{/* Where to go afterwards. Anyone can change it, so the action checks it with safeNext */}</span>
+      &lt;input type="hidden" name="next" value={next} /&gt;
+      {state.message &amp;&amp; &lt;p role="alert" className="text-red-700"&gt;{state.message}&lt;/p&gt;}
+
+      &lt;label className="grid"&gt;
+        Email
+        &lt;input
+          name="email"
+          type="email"
+          autoComplete="email"
+          defaultValue={state.values?.email}
+          aria-invalid={Boolean(state.errors?.email)}
+          aria-describedby="email-error"
+          className="rounded border p-2"
+        /&gt;
+      &lt;/label&gt;
+      {state.errors?.email &amp;&amp; &lt;p id="email-error" className="text-red-700"&gt;{state.errors.email[0]}&lt;/p&gt;}
+
+      &lt;label className="grid"&gt;
+        Password
+        &lt;input
+          name="password"
+          type="password"
+          autoComplete="current-password"
+          aria-invalid={Boolean(state.errors?.password)}
+          aria-describedby="password-error"
+          className="rounded border p-2"
+        /&gt;
+      &lt;/label&gt;
+      {state.errors?.password &amp;&amp; &lt;p id="password-error" className="text-red-700"&gt;{state.errors.password[0]}&lt;/p&gt;}
+
+      &lt;SubmitButton pendingText="Signing in…"&gt;Sign in&lt;/SubmitButton&gt;
+    &lt;/form&gt;
+  );
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/account/page.tsx</div><pre><code>import type { Metadata } from 'next';
+
+export const metadata: Metadata = { title: 'Your account' };
+
+export default function AccountPage() {
+  return (
+    &lt;main className="mx-auto max-w-3xl px-4 py-10"&gt;
+      &lt;h1 className="text-3xl font-bold"&gt;Your account&lt;/h1&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+    </div>
+    <p>The sign-up and sign-in pages have no <code>&lt;main&gt;</code> of their own: the <code>(auth)</code> layout already wraps them in one.</p>
+  </details>
   </div>
   <p><b>Why <code>safeNext</code>:</b> without it, a link like <code>/sign-in?next=https://evil.example</code> signs people in on your site, then sends them to a copy of it that asks for their password again. Only paths starting with one <code>/</code> are allowed, and <code>/\</code> is refused because browsers treat it like <code>//</code>.</p>
   <div class="dw"><b>Done when</b><ul><li>You can sign up, sign out and sign in again.</li><li>A second sign-up with the same email shows Better Auth's error beside the form, not an error page.</li><li><code>/sign-in?next=//evil.example</code> lands you on <code>/account</code>.</li><li>The <code>user</code> table has a row with a <code>role</code> of <code>member</code>, and the <code>account</code> table holds a password hash, never the password.</li></ul></div>
@@ -1894,6 +3147,66 @@ export async function UserMenu() {
     <li>Render it at the right of the header inside <code>&lt;Suspense fallback={&lt;span className="w-16" /&gt;}&gt;</code>. It reads the request's cookies, so it must be able to wait, and the rest of every page stays static around it.</li>
     <li><b>Your turn:</b> fill in the account page. The page itself renders a heading and a <code>&lt;Suspense&gt;</code>; inside it, an async component calls <code>requireUser()</code> and shows the name and email. You'll use this "static shell, private part in Suspense" pattern for every signed-in page.</li>
   </ol>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do both: the header with the user menu, then the account page. The tabs switch between them.</p>
+    <div class="tabs">
+    <div class="code"><div class="file">marketmap/components/site-header.tsx</div><pre><code>import Link from 'next/link';
+import { Suspense } from 'react';
+import { NavLink } from '@/components/nav-link';
+import { UserMenu } from '@/components/user-menu';
+
+export function SiteHeader() {
+  return (
+    &lt;header className="border-b border-leaf/20 bg-leaf-soft"&gt;
+      &lt;nav className="mx-auto flex max-w-5xl items-center gap-6 px-4 py-3"&gt;
+        &lt;Link href="/" className="mr-auto text-lg font-bold text-leaf"&gt;
+          MarketMap
+        &lt;/Link&gt;
+        &lt;NavLink href="/markets"&gt;Markets&lt;/NavLink&gt;
+        &lt;NavLink href="/map"&gt;Map&lt;/NavLink&gt;
+        &lt;NavLink href="/about"&gt;About&lt;/NavLink&gt;
+        <span class="cmt">{/* Reads cookies, so it waits for the request. The fallback keeps its space */}</span>
+        &lt;Suspense fallback={&lt;span className="w-16" /&gt;}&gt;
+          &lt;UserMenu /&gt;
+        &lt;/Suspense&gt;
+      &lt;/nav&gt;
+    &lt;/header&gt;
+  );
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/account/page.tsx</div><pre><code>import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import { requireUser } from '@/lib/session';
+
+export const metadata: Metadata = { title: 'Your account' };
+
+<span class="cmt">// The shell: the same for everyone, so it's prerendered and shows at once</span>
+export default function AccountPage() {
+  return (
+    &lt;main className="mx-auto max-w-3xl px-4 py-10"&gt;
+      &lt;h1 className="text-3xl font-bold"&gt;Your account&lt;/h1&gt;
+      &lt;Suspense fallback={&lt;p className="mt-6"&gt;Loading your details…&lt;/p&gt;}&gt;
+        &lt;AccountDetails /&gt;
+      &lt;/Suspense&gt;
+    &lt;/main&gt;
+  );
+}
+
+<span class="cmt">// The private part: it reads the session, so it waits for the request</span>
+async function AccountDetails() {
+  <span class="cmt">// Signed out: requireUser redirects to /sign-in?next=/account</span>
+  const user = await requireUser();
+
+  return (
+    &lt;dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1"&gt;
+      &lt;dt className="font-semibold"&gt;Name&lt;/dt&gt;
+      &lt;dd&gt;{user.name}&lt;/dd&gt;
+      &lt;dt className="font-semibold"&gt;Email&lt;/dt&gt;
+      &lt;dd&gt;{user.email}&lt;/dd&gt;
+    &lt;/dl&gt;
+  );
+}</code></pre></div>
+    </div>
+  </details>
   </div>
   <div class="dw"><b>Done when</b><ul><li>The header shows your name when signed in and "Sign in" when not.</li><li>Signed out, <code>/account</code> sends you to <code>/sign-in?next=%2Faccount</code>, and signing in brings you back.</li><li><code>npm run build</code> still prerenders the market pages; the header's user part is the only piece that waits for the request.</li></ul></div>
   <p class="cm">Commit: <code>Show the signed-in user and protect the account page</code></p>
@@ -1927,6 +3240,37 @@ async function createUser(name: string, email: string, role: 'member' | 'organis
   </div>
   <div class="do"><b class="dl">Your turn</b>
   <p>At the start of the seed, empty the users too (<code>TRUNCATE "user" CASCADE</code>; <code>user</code> needs quotes because it's a reserved word in PostgreSQL). Create <code>member@marketmap.test</code> and <code>organiser@marketmap.test</code>, and make the organiser the owner of two markets. The seed uses <code>authOptions</code> without <code>nextCookies()</code> because there's no request to set a cookie on.</p>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. Add <code>inArray</code> to the <code>drizzle-orm</code> import, then change the start and the end of <code>main()</code>. The middle, which inserts markets and vendors, stays as it is.</p>
+    <div class="code"><div class="file">marketmap/db/seed.ts</div><pre><code>import { eq, inArray, sql } from 'drizzle-orm';
+
+<span class="cmt">// …</span>
+
+async function main() {
+  <span class="cmt">// Users first. CASCADE also empties every table that points at a user:</span>
+  <span class="cmt">// sessions, accounts, and later favourites and reviews</span>
+  await db.execute(sql`TRUNCATE "user" CASCADE`);
+
+  <span class="cmt">// Before the transaction: Better Auth writes through its own connection,</span>
+  <span class="cmt">// so it can't see or join the transaction's unfinished work</span>
+  await createUser('Demo Member', 'member@marketmap.test', 'member');
+  const organiserId = await createUser('Demo Organiser', 'organiser@marketmap.test', 'organiser');
+
+  await db.transaction(async (tx) =&gt; {
+    await tx.execute(sql`TRUNCATE markets, vendors RESTART IDENTITY CASCADE`);
+
+    <span class="cmt">// …the markets and vendors inserts, as before…</span>
+
+    <span class="cmt">// The organiser owns two markets</span>
+    await tx
+      .update(markets)
+      .set({ organiserId })
+      .where(inArray(markets.slug, ['metrotown-saturday', 'kitsilano-sunday']));
+  });
+  console.log('Seeded');
+}</code></pre></div>
+    <p>Run <code>npm run db:seed</code> twice, then check the <code>user</code> table in Drizzle Studio: still two users, with new ids each time.</p>
+  </details>
   </div>
   <div class="do"><b class="dl">Do this</b>
   <p>Add this function to <code>/lib/session.ts</code>, and import <code>db</code>, <code>markets</code>, <code>and</code>, <code>eq</code> and <code>notFound</code> at the top:</p>
@@ -1944,6 +3288,82 @@ async function createUser(name: string, email: string, role: 'member' | 'organis
   <p>This read is deliberately uncached: permission checks should use the current data.</p>
   <div class="do"><b class="dl">Your turn</b>
   <p>An <code>/organiser</code> page listing the signed-in organiser's markets (static heading, list in <code>&lt;Suspense&gt;</code>), and an "Organiser" link in the user menu only for organisers.</p>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. A small data function, the page, and the menu. The tabs switch between them.</p>
+    <div class="tabs">
+    <div class="code"><div class="file">marketmap/lib/data/organiser.ts</div><pre><code>import 'server-only';
+import { asc, eq } from 'drizzle-orm';
+import { db } from '@/db';
+import { markets } from '@/db/schema';
+
+<span class="cmt">// Different for each person, so no 'use cache'</span>
+export async function getOrganiserMarkets(userId: string) {
+  return db
+    .select({ slug: markets.slug, name: markets.name, area: markets.area })
+    .from(markets)
+    .where(eq(markets.organiserId, userId))
+    .orderBy(asc(markets.name));
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/organiser/page.tsx</div><pre><code>import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Suspense } from 'react';
+import { getOrganiserMarkets } from '@/lib/data/organiser';
+import { requireUser } from '@/lib/session';
+
+export const metadata: Metadata = { title: 'Your markets' };
+
+export default function OrganiserPage() {
+  return (
+    &lt;main className="mx-auto max-w-3xl px-4 py-10"&gt;
+      &lt;h1 className="text-3xl font-bold"&gt;Your markets&lt;/h1&gt;
+      &lt;Suspense fallback={&lt;p className="mt-6"&gt;Loading your markets…&lt;/p&gt;}&gt;
+        &lt;OrganiserMarkets /&gt;
+      &lt;/Suspense&gt;
+    &lt;/main&gt;
+  );
+}
+
+async function OrganiserMarkets() {
+  const user = await requireUser('/organiser');
+  <span class="cmt">// A member owns nothing, so they get the empty message, not an error</span>
+  const markets = user.role === 'organiser' ? await getOrganiserMarkets(user.id) : [];
+  if (markets.length === 0) return &lt;p className="mt-6"&gt;You have no markets to manage.&lt;/p&gt;;
+
+  return (
+    &lt;ul className="mt-6 divide-y border-y"&gt;
+      {markets.map((m) =&gt; (
+        &lt;li key={m.slug} className="py-3"&gt;
+          <span class="cmt">{/* /organiser/[slug] is the editor you build in step 8.4 */}</span>
+          &lt;Link href={`/organiser/${m.slug}`} className="font-semibold text-leaf hover:underline"&gt;
+            {m.name}
+          &lt;/Link&gt;
+          &lt;p className="text-sm"&gt;{m.area}&lt;/p&gt;
+        &lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/components/user-menu.tsx</div><pre><code>import Link from 'next/link';
+import { signOut } from '@/app/(auth)/actions';
+import { getSession } from '@/lib/session';
+
+export async function UserMenu() {
+  const session = await getSession();
+  if (!session) return &lt;Link href="/sign-in"&gt;Sign in&lt;/Link&gt;;
+
+  return (
+    &lt;div className="flex items-center gap-3"&gt;
+      <span class="cmt">{/* Hiding the link is only for tidiness. The page itself still checks */}</span>
+      {session.user.role === 'organiser' &amp;&amp; &lt;Link href="/organiser"&gt;Organiser&lt;/Link&gt;}
+      &lt;Link href="/account"&gt;{session.user.name}&lt;/Link&gt;
+      &lt;form action={signOut}&gt;
+        &lt;button className="underline"&gt;Sign out&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+    </div>
+  </details>
   </div>
   <div class="do"><b class="dl">Decide and log</b>
   <p>A member who opens another organiser's market editor gets a 404, not a 403. Why might you not want to confirm that the page exists?</p>
@@ -2088,6 +3508,25 @@ export function FavouriteButton({ saved, action }: Props) {
   </ul>
   <div class="do"><b class="dl">Your turn</b>
   <p><code>isSaved(userId, marketId)</code> in <code>lib/data/favourites.ts</code>, uncached and <code>server-only</code>.</p>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it:</p>
+    <div class="code"><div class="file">marketmap/lib/data/favourites.ts</div><pre><code>import 'server-only';
+import { and, eq } from 'drizzle-orm';
+import { db } from '@/db';
+import { favourites } from '@/db/schema';
+
+<span class="cmt">// No 'use cache': the answer is different for every person, and it must be</span>
+<span class="cmt">// current, or the button would show a save that was just undone</span>
+export async function isSaved(userId: string, marketId: number) {
+  const [row] = await db
+    .select({ marketId: favourites.marketId })
+    .from(favourites)
+    .where(and(eq(favourites.userId, userId), eq(favourites.marketId, marketId)))
+    .limit(1);
+  return Boolean(row);
+}</code></pre></div>
+    <p>The market page also needs imports for what <code>FavouriteSlot</code> uses: <code>Link</code>, <code>getSession</code>, <code>isSaved</code>, <code>FavouriteButton</code> and <code>setFavourite</code>. Render it with <code>&lt;Suspense fallback={null}&gt;&lt;FavouriteSlot marketId={market.id} slug={slug} /&gt;&lt;/Suspense&gt;</code>, under the heading.</p>
+  </details>
   </div>
   <div class="do"><b class="dl">Break it on purpose, twice</b>
   <ol>
@@ -2113,6 +3552,98 @@ export function FavouriteButton({ saved, action }: Props) {
 &gt;
   &lt;button className="text-sm underline"&gt;Remove&lt;/button&gt;
 &lt;/form&gt;</code></pre></div>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. The tabs switch between the data function and the whole account page.</p>
+    <div class="tabs">
+    <div class="code"><div class="file">marketmap/lib/data/favourites.ts</div><pre><code><span class="cmt">// Add desc to the drizzle-orm import, and markets to the schema import</span>
+import { and, desc, eq } from 'drizzle-orm';
+import { favourites, markets } from '@/db/schema';
+
+<span class="cmt">// …</span>
+
+export async function getSavedMarkets(userId: string) {
+  return (
+    db
+      <span class="cmt">// Only what the list shows</span>
+      .select({ id: markets.id, slug: markets.slug, name: markets.name, area: markets.area })
+      .from(favourites)
+      .innerJoin(markets, eq(favourites.marketId, markets.id))
+      .where(eq(favourites.userId, userId))
+      <span class="cmt">// Newest first</span>
+      .orderBy(desc(favourites.createdAt))
+  );
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/account/page.tsx</div><pre><code>import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Suspense } from 'react';
+import { setFavourite } from '@/app/(site)/markets/[slug]/actions';
+import { getSavedMarkets } from '@/lib/data/favourites';
+import { requireUser } from '@/lib/session';
+
+export const metadata: Metadata = { title: 'Your account' };
+
+export default function AccountPage() {
+  return (
+    &lt;main className="mx-auto max-w-3xl px-4 py-10"&gt;
+      &lt;h1 className="text-3xl font-bold"&gt;Your account&lt;/h1&gt;
+      &lt;Suspense fallback={&lt;p className="mt-6"&gt;Loading your details…&lt;/p&gt;}&gt;
+        &lt;AccountDetails /&gt;
+      &lt;/Suspense&gt;
+    &lt;/main&gt;
+  );
+}
+
+async function AccountDetails() {
+  const user = await requireUser();
+  <span class="cmt">// This one has to wait for requireUser: it needs the user's id</span>
+  const saved = await getSavedMarkets(user.id);
+
+  return (
+    &lt;&gt;
+      &lt;dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1"&gt;
+        &lt;dt className="font-semibold"&gt;Name&lt;/dt&gt;
+        &lt;dd&gt;{user.name}&lt;/dd&gt;
+        &lt;dt className="font-semibold"&gt;Email&lt;/dt&gt;
+        &lt;dd&gt;{user.email}&lt;/dd&gt;
+      &lt;/dl&gt;
+
+      &lt;h2 className="mt-10 text-xl font-bold"&gt;Saved markets&lt;/h2&gt;
+      {saved.length === 0 ? (
+        &lt;p className="mt-3"&gt;
+          Nothing saved yet.{' '}
+          &lt;Link href="/markets" className="underline"&gt;
+            Find a market
+          &lt;/Link&gt;{' '}
+          and press Save.
+        &lt;/p&gt;
+      ) : (
+        &lt;ul className="mt-3 divide-y border-y"&gt;
+          {saved.map((m) =&gt; (
+            &lt;li key={m.id} className="flex items-center justify-between gap-4 py-3"&gt;
+              &lt;div&gt;
+                &lt;Link href={`/markets/${m.slug}`} className="font-semibold text-leaf hover:underline"&gt;
+                  {m.name}
+                &lt;/Link&gt;
+                &lt;p className="text-sm"&gt;{m.area}&lt;/p&gt;
+              &lt;/div&gt;
+              &lt;form
+                action={async () =&gt; {
+                  'use server';
+                  await setFavourite(m.id, false);
+                }}
+              &gt;
+                &lt;button className="text-sm underline"&gt;Remove&lt;/button&gt;
+              &lt;/form&gt;
+            &lt;/li&gt;
+          ))}
+        &lt;/ul&gt;
+      )}
+    &lt;/&gt;
+  );
+}</code></pre></div>
+    </div>
+    <p><code>setFavourite</code> calls <code>refresh()</code>, so the page renders again without the removed market.</p>
+  </details>
   </div>
   <p>This inline action <b>closes over</b> <code>m.id</code>. Next.js encrypts values captured this way before they go into the page, unlike <code>.bind</code> arguments, which travel as they are. Both still go through <code>setFavourite</code>, which checks the session either way.</p>
   <div class="dw"><b>Done when</b><ul><li>Saving on a market page adds it to <code>/account</code>; Remove takes it off.</li><li>With nothing saved, the page says so and links to <code>/markets</code>.</li><li>Signed in as a different user, you see only that user's saved markets.</li></ul></div>
@@ -2136,6 +3667,31 @@ export function FavouriteButton({ saved, action }: Props) {
     </tbody>
   </table></div>
   <p>One review per person per market: <code>unique('reviews_user_market').on(t.userId, t.marketId)</code>. Index <code>market_id</code>.</p>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. Add <code>unique</code> to the <code>drizzle-orm/pg-core</code> import, and this below <code>favourites</code>:</p>
+    <div class="code"><div class="file">marketmap/db/schema.ts</div><pre><code>export const reviews = pgTable(
+  'reviews',
+  {
+    id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
+    marketId: integer('market_id')
+      .notNull()
+      .references(() =&gt; markets.id, { onDelete: 'cascade' }),
+    userId: text('user_id')
+      .notNull()
+      .references(() =&gt; user.id, { onDelete: 'cascade' }),
+    rating: integer('rating').notNull(),
+    body: text('body').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) =&gt; [
+    check('reviews_rating_check', sql`${t.rating} BETWEEN 1 AND 5`),
+    <span class="cmt">// One review per person per market. saveReview's onConflictDoUpdate relies on it</span>
+    unique('reviews_user_market').on(t.userId, t.marketId),
+    index('reviews_market_idx').on(t.marketId),
+  ],
+);</code></pre></div>
+  </details>
   </div>
   <h4>The public list is cached</h4>
   <p>Everyone sees the same reviews, so <code>getReviews(marketId)</code> uses <code>'use cache'</code>, tagged <code>reviews:{marketId}</code>. Select the author's <code>name</code> from <code>user</code> through a join, and nothing else from that table: never their email.</p>
@@ -2163,6 +3719,184 @@ export function FavouriteButton({ saved, action }: Props) {
   </div>
   <div class="do"><b class="dl">Your turn</b>
   <p><code>ReviewInput</code> (<code>marketId</code> a positive int, <code>rating</code> with <code>z.coerce.number()</code> from 1 to 5, <code>body</code> 10 to 1000 characters), <code>ReviewState</code>, the review list, and a <code>ReviewForm</code> Client Component in a <code>&lt;Suspense&gt;</code> slot: signed in, it shows the form, filled in with your existing review if there is one; signed out, a sign-in link. Pass the action as <code>saveReview.bind(null, market.id)</code> into <code>useActionState</code>.</p>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it, with the delete from "Done when" too. The tabs switch between the files: the schema, the action file's additions, the data functions, the form, and the parts of the market page.</p>
+    <div class="tabs">
+    <div class="code"><div class="file">marketmap/lib/schemas.ts</div><pre><code>export const ReviewInput = z.object({
+  marketId: z.number().int().positive(),
+  <span class="cmt">// The select sends a string; coerce turns '4' into 4, and '' into 0</span>
+  rating: z.coerce.number().int().min(1, 'Choose a rating').max(5),
+  body: z.string().trim().min(10, 'Write at least 10 characters').max(1000, 'Keep it under 1000 characters'),
+});</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/markets/[slug]/actions.ts</div><pre><code><span class="cmt">// Add and, reviews, ReviewInput and updateTag to the imports, then:</span>
+
+export type ReviewState = {
+  message?: string;
+  errors?: Record&lt;string, string[] | undefined&gt;;
+};
+
+<span class="cmt">// …saveReview from above…</span>
+
+export async function deleteReview(marketId: number) {
+  const session = await getSession();
+  if (!session) return;
+  const id = z.number().int().positive().safeParse(marketId);
+  if (!id.success) return;
+
+  <span class="cmt">// The user id comes from the session, so you can only ever delete your own</span>
+  await db.delete(reviews).where(and(eq(reviews.marketId, id.data), eq(reviews.userId, session.user.id)));
+  updateTag(`reviews:${id.data}`);
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/lib/data/reviews.ts</div><pre><code>import 'server-only';
+import { and, desc, eq } from 'drizzle-orm';
+import { cacheLife, cacheTag } from 'next/cache';
+import { db } from '@/db';
+import { user } from '@/db/auth-schema';
+import { reviews } from '@/db/schema';
+
+<span class="cmt">// The same for everyone, so cached. From the user table only the name</span>
+export async function getReviews(marketId: number) {
+  'use cache';
+  cacheLife('hours');
+  cacheTag(`reviews:${marketId}`);
+
+  return db
+    .select({ id: reviews.id, rating: reviews.rating, body: reviews.body, author: user.name })
+    .from(reviews)
+    .innerJoin(user, eq(reviews.userId, user.id))
+    .where(eq(reviews.marketId, marketId))
+    .orderBy(desc(reviews.updatedAt));
+}
+
+<span class="cmt">// One person's own review, to fill in the form. Per person: not cached</span>
+export async function getMyReview(userId: string, marketId: number) {
+  const [row] = await db
+    .select({ rating: reviews.rating, body: reviews.body })
+    .from(reviews)
+    .where(and(eq(reviews.userId, userId), eq(reviews.marketId, marketId)))
+    .limit(1);
+  return row ?? null;
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/components/review-form.tsx</div><pre><code>'use client';
+
+import { useActionState } from 'react';
+import type { ReviewState } from '@/app/(site)/markets/[slug]/actions';
+import { SubmitButton } from '@/components/submit-button';
+
+type Props = {
+  <span class="cmt">// saveReview with the market id already bound</span>
+  action: (prev: ReviewState, formData: FormData) =&gt; Promise&lt;ReviewState&gt;;
+  existing: { rating: number; body: string } | null;
+};
+
+export function ReviewForm({ action, existing }: Props) {
+  const [state, formAction] = useActionState(action, {});
+
+  return (
+    &lt;form action={formAction} noValidate className="mt-4 grid gap-3"&gt;
+      &lt;label className="grid"&gt;
+        Rating
+        &lt;select
+          name="rating"
+          defaultValue={existing?.rating ?? ''}
+          aria-invalid={Boolean(state.errors?.rating)}
+          aria-describedby="rating-error"
+          className="w-48 rounded border p-2"
+        &gt;
+          &lt;option value=""&gt;Choose…&lt;/option&gt;
+          {[5, 4, 3, 2, 1].map((n) =&gt; (
+            &lt;option key={n} value={n}&gt;
+              {n} out of 5
+            &lt;/option&gt;
+          ))}
+        &lt;/select&gt;
+      &lt;/label&gt;
+      {state.errors?.rating &amp;&amp; &lt;p id="rating-error" className="text-red-700"&gt;{state.errors.rating[0]}&lt;/p&gt;}
+
+      &lt;label className="grid"&gt;
+        Your review
+        &lt;textarea
+          name="body"
+          rows={4}
+          defaultValue={existing?.body}
+          aria-invalid={Boolean(state.errors?.body)}
+          aria-describedby="body-error"
+          className="rounded border p-2"
+        /&gt;
+      &lt;/label&gt;
+      {state.errors?.body &amp;&amp; &lt;p id="body-error" className="text-red-700"&gt;{state.errors.body[0]}&lt;/p&gt;}
+
+      {state.message &amp;&amp; &lt;p role="status"&gt;{state.message}&lt;/p&gt;}
+      &lt;SubmitButton pendingText="Posting…"&gt;{existing ? 'Update review' : 'Post review'}&lt;/SubmitButton&gt;
+    &lt;/form&gt;
+  );
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/markets/[slug]/page.tsx</div><pre><code><span class="cmt">// New imports at the top (Suspense, Link, getSession are there from step 8.1)</span>
+import { ReviewForm } from '@/components/review-form';
+import { getMyReview, getReviews } from '@/lib/data/reviews';
+import { deleteReview, saveReview, setFavourite } from './actions';
+
+<span class="cmt">// …in MarketPage, at the end of &lt;main&gt;:</span>
+      &lt;Reviews marketId={market.id} /&gt;
+      &lt;Suspense fallback={null}&gt;
+        &lt;ReviewSlot marketId={market.id} slug={slug} /&gt;
+      &lt;/Suspense&gt;
+
+<span class="cmt">// …and two components below MarketPage:</span>
+
+<span class="cmt">// Public and cached, so it's part of the prerendered page</span>
+async function Reviews({ marketId }: { marketId: number }) {
+  const reviews = await getReviews(marketId);
+  const average = reviews.length ? reviews.reduce((sum, r) =&gt; sum + r.rating, 0) / reviews.length : 0;
+
+  return (
+    &lt;section className="mt-10"&gt;
+      &lt;h2 className="text-2xl font-bold"&gt;Reviews&lt;/h2&gt;
+      &lt;p className="mt-1 text-sm"&gt;
+        {reviews.length === 0
+          ? 'No reviews yet.'
+          : `${average.toFixed(1)} out of 5, from ${reviews.length} review${reviews.length === 1 ? '' : 's'}`}
+      &lt;/p&gt;
+      &lt;ul className="mt-4 space-y-4"&gt;
+        {reviews.map((r) =&gt; (
+          &lt;li key={r.id} className="border-t pt-3"&gt;
+            &lt;p className="font-semibold"&gt;
+              {r.author} · {r.rating} out of 5
+            &lt;/p&gt;
+            &lt;p className="mt-1"&gt;{r.body}&lt;/p&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/section&gt;
+  );
+}
+
+<span class="cmt">// Depends on who's looking, so it waits for the request inside Suspense</span>
+async function ReviewSlot({ marketId, slug }: { marketId: number; slug: string }) {
+  const session = await getSession();
+  if (!session) {
+    return (
+      &lt;Link href={`/sign-in?next=/markets/${slug}`} className="mt-4 inline-block underline"&gt;
+        Sign in to write a review
+      &lt;/Link&gt;
+    );
+  }
+
+  const mine = await getMyReview(session.user.id, marketId);
+  return (
+    &lt;&gt;
+      &lt;ReviewForm action={saveReview.bind(null, marketId)} existing={mine} /&gt;
+      {mine &amp;&amp; (
+        &lt;form action={deleteReview.bind(null, marketId)} className="mt-2"&gt;
+          &lt;button className="text-sm underline"&gt;Delete my review&lt;/button&gt;
+        &lt;/form&gt;
+      )}
+    &lt;/&gt;
+  );
+}</code></pre></div>
+    </div>
+    <p>The average and the count are worked out from the cached list, so the same <code>updateTag</code> refreshes them.</p>
+  </details>
   </div>
   <div class="do"><b class="dl">Break it on purpose</b>
   <p>Swap <code>updateTag(...)</code> for <code>refresh()</code>. Post a review: the page re-renders, but your review isn't in the list. <code>refresh()</code> re-renders the page, and the page asks <code>getReviews</code>, which still has the old result cached. <b><code>updateTag</code> throws that cached result away</b> and refreshes the page, so you read your own write. Put it back.</p>
@@ -2201,9 +3935,213 @@ export async function updateMarket(slug: string, _prev: MarketState, formData: F
   updateTag('markets');
   redirect(`/markets/${slug}`);
 }</code></pre></div>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do the page and the form. The tabs switch between them. <code>MarketState</code> and <code>MarketInput</code> come in the next box.</p>
+    <div class="tabs">
+    <div class="code"><div class="file">marketmap/app/(site)/organiser/[slug]/page.tsx</div><pre><code>import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import { requireOrganiserOf } from '@/lib/session';
+import { updateMarket } from './actions';
+import { MarketForm } from './market-form';
+
+export const metadata: Metadata = { title: 'Edit market' };
+
+type Params = Promise&lt;{ slug: string }&gt;;
+
+export default function EditMarketPage(props: PageProps&lt;'/organiser/[slug]'&gt;) {
+  return (
+    &lt;main className="mx-auto max-w-3xl px-4 py-10"&gt;
+      &lt;h1 className="text-3xl font-bold"&gt;Edit market&lt;/h1&gt;
+      &lt;Suspense fallback={&lt;p className="mt-6"&gt;Loading…&lt;/p&gt;}&gt;
+        &lt;EditMarket params={props.params} /&gt;
+      &lt;/Suspense&gt;
+    &lt;/main&gt;
+  );
+}
+
+async function EditMarket({ params }: { params: Params }) {
+  const { slug } = await params;
+  <span class="cmt">// Signed in, an organiser, and the owner of this market; anyone else gets a 404</span>
+  const { market } = await requireOrganiserOf(slug);
+
+  return (
+    &lt;&gt;
+      &lt;p className="mt-2 text-lg"&gt;{market.name}&lt;/p&gt;
+      &lt;MarketForm
+        action={updateMarket.bind(null, slug)}
+        <span class="cmt">// Only the fields the form shows: these props are written into the page</span>
+        market={{
+          description: market.description,
+          dayOfWeek: market.dayOfWeek,
+          <span class="cmt">// The database sends '09:00:00'; &lt;input type="time"&gt; wants '09:00'</span>
+          opensAt: market.opensAt.slice(0, 5),
+          closesAt: market.closesAt.slice(0, 5),
+          seasonFrom: market.seasonFrom,
+          seasonTo: market.seasonTo,
+        }}
+      /&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/organiser/[slug]/market-form.tsx</div><pre><code>'use client';
+
+import { useActionState } from 'react';
+import { SubmitButton } from '@/components/submit-button';
+import { DAY_NAMES } from '@/lib/days';
+import type { MarketState } from './actions';
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+type Props = {
+  action: (prev: MarketState, formData: FormData) =&gt; Promise&lt;MarketState&gt;;
+  market: {
+    description: string;
+    dayOfWeek: number;
+    opensAt: string;
+    closesAt: string;
+    seasonFrom: number | null;
+    seasonTo: number | null;
+  };
+};
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  return message ? &lt;p id={id} className="text-red-700"&gt;{message}&lt;/p&gt; : null;
+}
+
+export function MarketForm({ action, market }: Props) {
+  const [state, formAction] = useActionState(action, {});
+  <span class="cmt">// After a refused save, show what was typed; before that, the saved values</span>
+  const v = state.values ?? {};
+  const error = (name: string) =&gt; state.errors?.[name]?.[0];
+
+  return (
+    &lt;form action={formAction} noValidate className="mt-6 grid gap-4"&gt;
+      &lt;label className="grid"&gt;
+        Description
+        &lt;textarea
+          name="description"
+          rows={4}
+          defaultValue={v.description ?? market.description}
+          aria-invalid={Boolean(error('description'))}
+          aria-describedby="description-error"
+          className="rounded border p-2"
+        /&gt;
+      &lt;/label&gt;
+      &lt;FieldError id="description-error" message={error('description')} /&gt;
+
+      &lt;label className="grid"&gt;
+        Day
+        &lt;select name="dayOfWeek" defaultValue={v.dayOfWeek ?? market.dayOfWeek} className="w-48 rounded border p-2"&gt;
+          {DAY_NAMES.map((name, i) =&gt; (
+            &lt;option key={name} value={i}&gt;{name}&lt;/option&gt;
+          ))}
+        &lt;/select&gt;
+      &lt;/label&gt;
+
+      &lt;div className="flex flex-wrap gap-4"&gt;
+        &lt;label className="grid"&gt;
+          Opens
+          &lt;input
+            type="time"
+            name="opensAt"
+            defaultValue={v.opensAt ?? market.opensAt}
+            aria-invalid={Boolean(error('opensAt'))}
+            aria-describedby="opensAt-error"
+            className="rounded border p-2"
+          /&gt;
+        &lt;/label&gt;
+        &lt;label className="grid"&gt;
+          Closes
+          &lt;input
+            type="time"
+            name="closesAt"
+            defaultValue={v.closesAt ?? market.closesAt}
+            aria-invalid={Boolean(error('closesAt'))}
+            aria-describedby="closesAt-error"
+            className="rounded border p-2"
+          /&gt;
+        &lt;/label&gt;
+      &lt;/div&gt;
+      &lt;FieldError id="opensAt-error" message={error('opensAt')} /&gt;
+      &lt;FieldError id="closesAt-error" message={error('closesAt')} /&gt;
+
+      <span class="cmt">{/* fieldset and legend group the two months under one label */}</span>
+      &lt;fieldset&gt;
+        &lt;legend&gt;Season&lt;/legend&gt;
+        &lt;div className="mt-1 flex flex-wrap gap-4"&gt;
+          &lt;label className="grid"&gt;
+            From
+            &lt;select name="seasonFrom" defaultValue={v.seasonFrom ?? market.seasonFrom ?? ''} className="rounded border p-2"&gt;
+              &lt;option value=""&gt;All year&lt;/option&gt;
+              {MONTHS.map((m, i) =&gt; (
+                &lt;option key={m} value={i + 1}&gt;{m}&lt;/option&gt;
+              ))}
+            &lt;/select&gt;
+          &lt;/label&gt;
+          &lt;label className="grid"&gt;
+            To
+            &lt;select
+              name="seasonTo"
+              defaultValue={v.seasonTo ?? market.seasonTo ?? ''}
+              aria-invalid={Boolean(error('seasonTo'))}
+              aria-describedby="seasonTo-error"
+              className="rounded border p-2"
+            &gt;
+              &lt;option value=""&gt;All year&lt;/option&gt;
+              {MONTHS.map((m, i) =&gt; (
+                &lt;option key={m} value={i + 1}&gt;{m}&lt;/option&gt;
+              ))}
+            &lt;/select&gt;
+          &lt;/label&gt;
+        &lt;/div&gt;
+      &lt;/fieldset&gt;
+      &lt;FieldError id="seasonTo-error" message={error('seasonTo')} /&gt;
+
+      &lt;SubmitButton pendingText="Saving…"&gt;Save changes&lt;/SubmitButton&gt;
+    &lt;/form&gt;
+  );
+}</code></pre></div>
+    </div>
+  </details>
   </div>
   <div class="do"><b class="dl">Your turn</b>
   <p><code>MarketInput</code>: description of 20 to 1000 characters; <code>dayOfWeek</code> from 0 to 6 (coerced); <code>opensAt</code> and <code>closesAt</code> as <code>HH:MM</code> (that's what <code>&lt;input type="time"&gt;</code> sends); <code>seasonFrom</code> and <code>seasonTo</code> as months, both or neither; and a <code>.refine</code> that closing is after opening (comparing <code>"09:00" &lt; "14:00"</code> as strings works). The database sends times as <code>09:00:00</code>, so slice them to five characters for <code>defaultValue</code>.</p>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. The schema, and the state type the action uses. The tabs switch between them.</p>
+    <div class="tabs">
+    <div class="code"><div class="file">marketmap/lib/schemas.ts</div><pre><code><span class="cmt">// 'HH:MM', which is what &lt;input type="time"&gt; sends</span>
+const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Enter a time like 09:00');
+
+<span class="cmt">// A month from a select: '' means no season (null), '5' means May</span>
+const month = z.union([z.literal('').transform(() =&gt; null), z.coerce.number().int().min(1).max(12)]);
+
+export const MarketInput = z
+  .object({
+    description: z.string().trim().min(20, 'Write at least 20 characters').max(1000, 'Keep it under 1000 characters'),
+    dayOfWeek: z.coerce.number().int().min(0).max(6),
+    opensAt: time,
+    closesAt: time,
+    seasonFrom: month,
+    seasonTo: month,
+  })
+  <span class="cmt">// Times of the same length sort as strings the way they do on a clock.</span>
+  <span class="cmt">// path puts the message beside that field</span>
+  .refine((m) =&gt; m.closesAt &gt; m.opensAt, {
+    path: ['closesAt'],
+    error: 'Closing time must be after opening time',
+  })
+  .refine((m) =&gt; (m.seasonFrom === null) === (m.seasonTo === null), {
+    path: ['seasonTo'],
+    error: 'Choose both months, or neither for all year',
+  });</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/organiser/[slug]/actions.ts</div><pre><code><span class="cmt">// Above updateMarket</span>
+export type MarketState = {
+  errors?: Record&lt;string, string[] | undefined&gt;;
+  values?: Record&lt;string, string&gt;;
+};</code></pre></div>
+    </div>
+    <p>The output of <code>MarketInput</code> has numbers and <code>null</code>s where the form sent strings, which is exactly what <code>db.update(markets).set(...)</code> needs. That's why the action can spread <code>parsed.data</code> straight in.</p>
+  </details>
   </div>
   <div class="do"><b class="dl">Do this</b>
   <ol>
@@ -2227,6 +4165,155 @@ export async function updateMarket(slug: string, _prev: MarketState, formData: F
     <li><code>removeVendor(slug, vendorId)</code>: check ownership, then delete <b>where the vendor id and the market id both match</b>. With only the vendor id in the <code>WHERE</code>, an organiser could change the number in the request and delete another market's vendor.</li>
     <li>A small Client Component, <code>ConfirmButton</code>, that asks "Remove Kingsway Bakehouse?" with <code>confirm()</code> and cancels the submit with <code>event.preventDefault()</code> if the answer is no.</li>
   </ol>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. The tabs switch between the files.</p>
+    <div class="tabs">
+    <div class="code"><div class="file">marketmap/lib/schemas.ts</div><pre><code><span class="cmt">// At the top</span>
+import { VENDOR_CATEGORIES } from '@/lib/vendor-categories';
+
+<span class="cmt">// …</span>
+
+export const VendorInput = z.object({
+  name: z.string().trim().min(2, 'Enter the vendor name').max(100),
+  <span class="cmt">// Only one of the six. Anything else from a hand-made request is refused</span>
+  category: z.enum(VENDOR_CATEGORIES, 'Choose a category'),
+  description: z.string().trim().max(300, 'Keep it under 300 characters').optional(),
+});</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/organiser/[slug]/actions.ts</div><pre><code><span class="cmt">// Add and, vendors and VendorInput to the imports, then:</span>
+
+export type VendorState = {
+  message?: string;
+  errors?: Record&lt;string, string[] | undefined&gt;;
+  values?: Record&lt;string, string&gt;;
+};
+
+export async function addVendor(slug: string, _prev: VendorState, formData: FormData): Promise&lt;VendorState&gt; {
+  const { market } = await requireOrganiserOf(slug);
+
+  const values = Object.fromEntries(formData) as Record&lt;string, string&gt;;
+  const parsed = VendorInput.safeParse(values);
+  if (!parsed.success) return { errors: z.flattenError(parsed.error).fieldErrors, values };
+
+  await db.insert(vendors).values({
+    marketId: market.id,
+    name: parsed.data.name,
+    category: parsed.data.category,
+    description: parsed.data.description || null,
+  });
+  updateTag(`vendors:${market.id}`);
+  return { message: `Added ${parsed.data.name}` };
+}
+
+export async function removeVendor(slug: string, vendorId: number) {
+  const { market } = await requireOrganiserOf(slug);
+  const id = z.number().int().positive().safeParse(vendorId);
+  if (!id.success) return;
+
+  <span class="cmt">// Both ids in the WHERE: another market's vendor id matches nothing here</span>
+  await db.delete(vendors).where(and(eq(vendors.id, id.data), eq(vendors.marketId, market.id)));
+  updateTag(`vendors:${market.id}`);
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/components/confirm-button.tsx</div><pre><code>'use client';
+
+type Props = { question: string; children: React.ReactNode };
+
+<span class="cmt">// A submit button that asks first. preventDefault stops the form sending</span>
+export function ConfirmButton({ question, children }: Props) {
+  return (
+    &lt;button
+      onClick={(event) =&gt; {
+        if (!confirm(question)) event.preventDefault();
+      }}
+      className="text-sm underline"
+    &gt;
+      {children}
+    &lt;/button&gt;
+  );
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/organiser/[slug]/vendor-form.tsx</div><pre><code>'use client';
+
+import { useActionState } from 'react';
+import { SubmitButton } from '@/components/submit-button';
+import { CATEGORY_LABELS, VENDOR_CATEGORIES } from '@/lib/vendor-categories';
+import type { VendorState } from './actions';
+
+type Props = { action: (prev: VendorState, formData: FormData) =&gt; Promise&lt;VendorState&gt; };
+
+export function VendorForm({ action }: Props) {
+  const [state, formAction] = useActionState(action, {});
+  const v = state.values ?? {};
+
+  return (
+    &lt;form action={formAction} noValidate className="mt-6 grid gap-4"&gt;
+      &lt;h3 className="text-lg font-bold"&gt;Add vendor&lt;/h3&gt;
+      &lt;label className="grid"&gt;
+        Name
+        &lt;input
+          name="name"
+          defaultValue={v.name}
+          aria-invalid={Boolean(state.errors?.name)}
+          aria-describedby="vendor-name-error"
+          className="rounded border p-2"
+        /&gt;
+      &lt;/label&gt;
+      {state.errors?.name &amp;&amp; &lt;p id="vendor-name-error" className="text-red-700"&gt;{state.errors.name[0]}&lt;/p&gt;}
+
+      &lt;label className="grid"&gt;
+        Category
+        &lt;select
+          name="category"
+          defaultValue={v.category ?? ''}
+          aria-invalid={Boolean(state.errors?.category)}
+          aria-describedby="vendor-category-error"
+          className="w-56 rounded border p-2"
+        &gt;
+          &lt;option value=""&gt;Choose…&lt;/option&gt;
+          {VENDOR_CATEGORIES.map((c) =&gt; (
+            &lt;option key={c} value={c}&gt;{CATEGORY_LABELS[c]}&lt;/option&gt;
+          ))}
+        &lt;/select&gt;
+      &lt;/label&gt;
+      {state.errors?.category &amp;&amp; &lt;p id="vendor-category-error" className="text-red-700"&gt;{state.errors.category[0]}&lt;/p&gt;}
+
+      &lt;label className="grid"&gt;
+        Description (optional)
+        &lt;textarea name="description" rows={2} defaultValue={v.description} className="rounded border p-2" /&gt;
+      &lt;/label&gt;
+
+      {state.message &amp;&amp; &lt;p role="status"&gt;{state.message}&lt;/p&gt;}
+      &lt;SubmitButton pendingText="Adding…"&gt;Add vendor&lt;/SubmitButton&gt;
+    &lt;/form&gt;
+  );
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/organiser/[slug]/page.tsx</div><pre><code><span class="cmt">// New imports at the top</span>
+import { ConfirmButton } from '@/components/confirm-button';
+import { getVendors } from '@/lib/data/vendors';
+import { CATEGORY_LABELS } from '@/lib/vendor-categories';
+import { addVendor, removeVendor, updateMarket } from './actions';
+import { VendorForm } from './vendor-form';
+
+<span class="cmt">// …in EditMarket, after requireOrganiserOf:</span>
+  const vendors = await getVendors(market.id);
+
+<span class="cmt">// …and after &lt;MarketForm /&gt;, still inside the fragment:</span>
+      &lt;h2 className="mt-12 text-2xl font-bold"&gt;Vendors&lt;/h2&gt;
+      &lt;ul className="mt-3 divide-y border-y"&gt;
+        {vendors.map((v) =&gt; (
+          &lt;li key={v.id} className="flex items-center justify-between gap-4 py-2"&gt;
+            &lt;span&gt;
+              {v.name} &lt;span className="text-sm"&gt;({CATEGORY_LABELS[v.category]})&lt;/span&gt;
+            &lt;/span&gt;
+            <span class="cmt">{/* Both arguments bound here; the form adds nothing the action reads */}</span>
+            &lt;form action={removeVendor.bind(null, slug, v.id)}&gt;
+              &lt;ConfirmButton question={`Remove ${v.name}?`}&gt;Remove&lt;/ConfirmButton&gt;
+            &lt;/form&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+      &lt;VendorForm action={addVendor.bind(null, slug)} /&gt;</code></pre></div>
+    </div>
+    <p><code>getVendors</code> is cached, which is fine here: <code>addVendor</code> and <code>removeVendor</code> update its tag, so the list is current after every change. A successful add returns no <code>values</code>, so the form empties itself, ready for the next vendor.</p>
+  </details>
   </div>
   <div class="dw"><b>Done when</b><ul><li>An added vendor shows on the public market page straight away; a removed one disappears.</li><li>Calling <code>removeVendor</code> with another market's vendor id deletes nothing.</li><li>Cancel in the confirm dialog removes nothing.</li></ul></div>
   <p class="cm">Commit: <code>Let organisers add and remove vendors</code></p>
@@ -2282,6 +4369,30 @@ export async function updateMarket(slug: string, _prev: MarketState, formData: F
   <p>Time-based refresh exists for data that changes <i>without telling you</i>. MarketMap's data changes through your own actions, which call <code>updateTag</code>, plus one webhook in phase 10. So for each cached function ask: does anything change this data without a tag being updated?</p>
   <div class="do"><b class="dl">Your turn</b>
   <p>List every <code>'use cache'</code> function with its tags and profile in <code>docs/rendering.md</code>. Move the ones that only change through your own code to <code>cacheLife('max')</code>. Keep a shorter one where you can name a reason. Search for every <code>updateTag</code> and check each write updates every tag that reads that table.</p>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. Your table may differ, depending on what you've built. This one keeps reviews at <code>hours</code>, with the reason in the last column:</p>
+    <div class="code cp"><div class="file">marketmap/docs/rendering.md</div><pre><code>## Cached functions
+
+| Function | Tags | Profile | Why this profile |
+|---|---|---|---|
+| getMarkets | markets | max | Only updateMarket changes markets, and it updates the tag |
+| getMarket | market:{slug} | max | Same |
+| getAreas | markets | max | Same |
+| getVendors | vendors:{marketId} | max | Only addVendor and removeVendor change vendors |
+| getReviews | reviews:{marketId} | hours | Deleting a user deletes their reviews (cascade), and a renamed user changes the author name. Neither updates a tag |
+
+## Writes, and the tags they update
+
+| Write | Table | Tags it updates |
+|---|---|---|
+| updateMarket | markets | market:{slug}, markets |
+| addVendor, removeVendor | vendors | vendors:{marketId} |
+| saveReview, deleteReview | reviews | reviews:{marketId} |
+| setFavourite | favourites | none: nothing cached reads favourites, so refresh() is enough |</code></pre></div>
+    <p>Then, in each function that moves, change one line:</p>
+    <div class="code"><div class="file">marketmap/lib/data/markets.ts</div><pre><code>  cacheLife('max'); <span class="cmt">// was 'hours'</span></code></pre></div>
+    <p>To find every write, search the project (Ctrl+Shift+F) for <code>updateTag</code>, then for <code>db.insert</code>, <code>db.update</code> and <code>db.delete</code>. Any write that isn't followed by an <code>updateTag</code> needs a reason, like <code>setFavourite</code> above.</p>
+  </details>
   </div>
   <p class="mute">Very short lifetimes (the <code>seconds</code> profile, or expiry under five minutes) aren't built into the shell at all; they become holes. And on serverless hosts, a server's memory doesn't last long, so cached entries may be rebuilt more often than the profile says. The docs page "Caching" covers <code>'use cache: remote'</code> for that.</p>
   <div class="do"><b class="dl">Decide and log</b>
@@ -2323,6 +4434,27 @@ export function isOpenNow(market: Schedule, now: Date) {
   // on the right day, and opensAt &lt;= clock.time &lt; closesAt.
   // The database sends '09:00:00': compare the first five characters.
 }</code></pre></div>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. <code>inSeason</code> gets its own function, because the home page and the calendar file need it too. Put it above <code>isOpenNow</code>:</p>
+    <div class="code"><div class="file">marketmap/lib/schedule.ts</div><pre><code><span class="cmt">// No season means all year. A season can also wrap past New Year</span>
+<span class="cmt">// (November to February): then from is bigger than to</span>
+export function inSeason(market: Pick&lt;Schedule, 'seasonFrom' | 'seasonTo'&gt;, month: number) {
+  const { seasonFrom: from, seasonTo: to } = market;
+  if (from === null || to === null) return true;
+  return from &lt;= to ? month &gt;= from &amp;&amp; month &lt;= to : month &gt;= from || month &lt;= to;
+}
+
+export function isOpenNow(market: Schedule, now: Date) {
+  const clock = vancouverClock(now);
+  return (
+    inSeason(market, clock.month) &amp;&amp;
+    market.dayOfWeek === clock.day &amp;&amp;
+    <span class="cmt">// '09:00' &lt;= '10:30' &lt; '14:00': times of the same length compare correctly as strings</span>
+    market.opensAt.slice(0, 5) &lt;= clock.time &amp;&amp;
+    clock.time &lt; market.closesAt.slice(0, 5)
+  );
+}</code></pre></div>
+  </details>
   </div>
   <p>Then the badge. <code>connection()</code> says "wait for a real request before going on", which keeps <code>new Date()</code> out of the prerender.</p>
   <div class="do"><b class="dl">Do this</b>
@@ -2338,7 +4470,64 @@ export async function OpenNowBadge({ market }: { market: Schedule }) {
   <ol>
     <li>Put it beside the heading on market pages and cards, each in <code>&lt;Suspense fallback={null}&gt;</code>.</li>
     <li>Take <code>await connection()</code> out and reload. The dev overlay complains about the current time being read during prerendering: a shell built at 3 a.m. would say "closed" all day. Put it back.</li>
-    <li><b>Your turn:</b> an "Open today" section on the home page, listing today's markets (right day, in season) with their badges. Same pattern: <code>connection()</code>, then the cached <code>getMarkets()</code>, then filter.</li>
+    <li><b>Your turn:</b> an "Open today" section on the home page, listing today's markets (right day, in season) with their badges. Same pattern: <code>connection()</code>, then the cached <code>getMarkets()</code>, then filter.
+      <details class="sol"><summary>Solution</summary>
+        <p>One way to do it. Add the imports, the section at the end of the home page's <code>&lt;main&gt;</code>, and <code>OpenToday</code> below the page:</p>
+        <div class="code"><div class="file">marketmap/app/(site)/page.tsx</div><pre><code>import { connection } from 'next/server';
+import { Suspense } from 'react';
+import { OpenNowBadge } from '@/components/open-now-badge';
+import { getMarkets } from '@/lib/data/markets';
+import { formatTime } from '@/lib/format';
+import { inSeason, vancouverClock } from '@/lib/schedule';
+
+<span class="cmt">// …at the end of &lt;main&gt;:</span>
+      &lt;section className="mt-12"&gt;
+        &lt;h2 className="text-2xl font-bold"&gt;Open today&lt;/h2&gt;
+        &lt;Suspense fallback={&lt;p className="mt-3"&gt;Checking the markets…&lt;/p&gt;}&gt;
+          &lt;OpenToday /&gt;
+        &lt;/Suspense&gt;
+      &lt;/section&gt;
+
+<span class="cmt">// …below the page:</span>
+
+async function OpenToday() {
+  <span class="cmt">// "Today" depends on when the request arrives, so wait for one</span>
+  await connection();
+  const { day, month } = vancouverClock(new Date());
+  <span class="cmt">// Cached for everyone; only the filtering happens per request</span>
+  const today = (await getMarkets()).filter((m) =&gt; m.dayOfWeek === day &amp;&amp; inSeason(m, month));
+
+  if (today.length === 0) {
+    return (
+      &lt;p className="mt-3"&gt;
+        No markets today.{' '}
+        &lt;Link href="/markets" className="underline"&gt;
+          See the whole week
+        &lt;/Link&gt;
+      &lt;/p&gt;
+    );
+  }
+
+  return (
+    &lt;ul className="mt-3 space-y-2"&gt;
+      {today.map((m) =&gt; (
+        &lt;li key={m.id} className="flex flex-wrap items-center gap-3"&gt;
+          &lt;Link href={`/markets/${m.slug}`} className="font-semibold text-leaf hover:underline"&gt;
+            {m.name}
+          &lt;/Link&gt;
+          &lt;span className="text-sm"&gt;
+            {formatTime(m.opensAt)} to {formatTime(m.closesAt)}
+          &lt;/span&gt;
+          &lt;Suspense fallback={null}&gt;
+            &lt;OpenNowBadge market={m} /&gt;
+          &lt;/Suspense&gt;
+        &lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre></div>
+      </details>
+    </li>
   </ol>
   </div>
   <div class="do"><b class="dl">Decide and log</b>
@@ -2404,6 +4593,74 @@ export async function GET() {
     <li><code>app/api/markets/[slug]/route.ts</code>, typed with <code>RouteContext&lt;'/api/markets/[slug]'&gt;</code>, answering 404 with JSON for an unknown slug.</li>
     <li>An <code>api.http</code> file with both requests, for VS Code's REST Client.</li>
   </ol>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. The data functions, the route for one market, and the requests. The tabs switch between them.</p>
+    <div class="tabs">
+    <div class="code"><div class="file">marketmap/lib/data/public.ts</div><pre><code>import 'server-only';
+import { asc, eq } from 'drizzle-orm';
+import { cacheLife, cacheTag } from 'next/cache';
+import { db } from '@/db';
+import { markets } from '@/db/schema';
+
+<span class="cmt">// Only what a visitor can already see on the site. Listing the columns one by one</span>
+<span class="cmt">// means a private column added later (like organiserId) never leaks by accident</span>
+const publicFields = {
+  slug: markets.slug,
+  name: markets.name,
+  area: markets.area,
+  address: markets.address,
+  lat: markets.lat,
+  lng: markets.lng,
+  dayOfWeek: markets.dayOfWeek,
+  opensAt: markets.opensAt,
+  closesAt: markets.closesAt,
+  seasonFrom: markets.seasonFrom,
+  seasonTo: markets.seasonTo,
+};
+
+<span class="cmt">// The same fallback as the sitemap in step 10.4</span>
+const withUrl = &lt;T extends { slug: string }&gt;(m: T) =&gt; ({
+  ...m,
+  url: `${process.env.SITE_URL ?? 'http://localhost:3000'}/markets/${m.slug}`,
+});
+
+export async function getPublicMarkets() {
+  'use cache';
+  cacheLife('max');
+  cacheTag('markets');
+
+  const rows = await db.select(publicFields).from(markets).orderBy(asc(markets.name));
+  return rows.map(withUrl);
+}
+
+export async function getPublicMarket(slug: string) {
+  'use cache';
+  cacheLife('max');
+  cacheTag(`market:${slug}`);
+
+  const [row] = await db.select(publicFields).from(markets).where(eq(markets.slug, slug)).limit(1);
+  return row ? withUrl(row) : null;
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/api/markets/[slug]/route.ts</div><pre><code>import { getPublicMarket } from '@/lib/data/public';
+
+export async function GET(_request: Request, ctx: RouteContext&lt;'/api/markets/[slug]'&gt;) {
+  const { slug } = await ctx.params;
+  const market = await getPublicMarket(slug);
+  <span class="cmt">// JSON, not the HTML 404 page: whoever calls this expects JSON either way</span>
+  if (!market) return Response.json({ error: 'No market with that slug' }, { status: 404 });
+  return Response.json(market);
+}</code></pre></div>
+    <div class="code cp"><div class="file">marketmap/api.http</div><pre><code><span class="cmt">### All markets</span>
+GET http://localhost:3000/api/markets
+
+<span class="cmt">### One market</span>
+GET http://localhost:3000/api/markets/metrotown-saturday
+
+<span class="cmt">### An unknown slug: expect a 404</span>
+GET http://localhost:3000/api/markets/no-such-market</code></pre></div>
+    </div>
+    <p>In <code>api.http</code>, <code>###</code> separates requests, and a "Send Request" link appears above each one.</p>
+  </details>
   </div>
   <div class="do"><b class="dl">Decide and log</b>
   <p>Should other sites' JavaScript be allowed to read this feed (an <code>Access-Control-Allow-Origin: *</code> header)? It's public and read-only. What would change your answer?</p>
@@ -2452,7 +4709,37 @@ export async function GET(_request: Request, ctx: RouteContext&lt;'/markets/[slu
   </div>
   <div class="do"><b class="dl">Do this</b>
   <ol>
-    <li><b>Your turn:</b> <code>nextMarketDates(market, from, count)</code> in <code>lib/schedule.ts</code>: the next <code>count</code> dates, as <code>YYYY-MM-DD</code> in Vancouver time, that fall on the market's day and in its season. Pure, so phase 11 can test it.</li>
+    <li><b>Your turn:</b> <code>nextMarketDates(market, from, count)</code> in <code>lib/schedule.ts</code>: the next <code>count</code> dates, as <code>YYYY-MM-DD</code> in Vancouver time, that fall on the market's day and in its season. Pure, so phase 11 can test it.
+      <details class="sol"><summary>Solution</summary>
+        <p>One way to do it. Add this to <code>/lib/schedule.ts</code>, below <code>isOpenNow</code>:</p>
+        <div class="code"><div class="file">marketmap/lib/schedule.ts</div><pre><code><span class="cmt">// 'en-CA' writes dates as 2026-12-06</span>
+const vancouverDate = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Vancouver',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+export function nextMarketDates(market: Schedule, from: Date, count: number) {
+  <span class="cmt">// Which calendar day it is in Vancouver right now</span>
+  const p = Object.fromEntries(vancouverDate.formatToParts(from).map((x) =&gt; [x.type, x.value]));
+  <span class="cmt">// That day at midnight UTC. From here on only the calendar matters, so the</span>
+  <span class="cmt">// UTC methods are safe: no clock changes, no time zones</span>
+  const day = new Date(Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day)));
+
+  const dates: string[] = [];
+  <span class="cmt">// 800 days is enough to reach any season, and stops the loop if nothing ever matches</span>
+  for (let i = 0; i &lt; 800 &amp;&amp; dates.length &lt; count; i++) {
+    if (day.getUTCDay() === market.dayOfWeek &amp;&amp; inSeason(market, day.getUTCMonth() + 1)) {
+      dates.push(day.toISOString().slice(0, 10));
+    }
+    day.setUTCDate(day.getUTCDate() + 1);
+  }
+  return dates;
+}</code></pre></div>
+        <p>Today counts if it's a market day, even after closing time. Calendar apps show past events too, so that's fine here.</p>
+      </details>
+    </li>
     <li>Link to it from the market page with a plain <code>&lt;a href&gt;</code>, not <code>Link</code>: it's a file, not a page.</li>
   </ol>
   </div>
@@ -2566,6 +4853,29 @@ export default async function Image(props: { params: Promise&lt;{ slug: string }
     <li><code>app/robots.ts</code>: allow everything except <code>/account</code>, <code>/organiser</code> and <code>/api/</code>, and point to the sitemap.</li>
     <li>Add <code>SITE_URL</code> to your env files, and <code>metadataBase: new URL(process.env.SITE_URL ?? 'http://localhost:3000')</code> to the root metadata, so preview image URLs are absolute.</li>
   </ol>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. A new file, one line in the root layout, and one in each env file. The tabs switch between them.</p>
+    <div class="tabs">
+    <div class="code"><div class="file">marketmap/app/robots.ts</div><pre><code>import type { MetadataRoute } from 'next';
+
+export default function robots(): MetadataRoute.Robots {
+  const base = process.env.SITE_URL ?? 'http://localhost:3000';
+  return {
+    <span class="cmt">// /organiser also covers /organiser/metrotown-saturday: rules match the start of the path</span>
+    rules: { userAgent: '*', allow: '/', disallow: ['/account', '/organiser', '/api/'] },
+    sitemap: `${base}/sitemap.xml`,
+  };
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/layout.tsx</div><pre><code>export const metadata: Metadata = {
+  <span class="cmt">// Turns relative image URLs, like the preview card's, into full ones</span>
+  metadataBase: new URL(process.env.SITE_URL ?? 'http://localhost:3000'),
+  title: { default: 'MarketMap', template: '%s · MarketMap' },
+  description: 'Farmers markets in Metro Vancouver: who is open, who is selling, and where.',
+};</code></pre></div>
+    <div class="code cp"><div class="file">marketmap/.env</div><pre><code>SITE_URL=http://localhost:3000</code></pre></div>
+    </div>
+    <p>Add the same <code>SITE_URL</code> line to <code>/.env.example</code>. It doesn't go in <code>/lib/env.ts</code>: every use has a fallback, so a missing value can't break the build.</p>
+  </details>
   </div>
   <p>The image is drawn from JSX with inline styles, using a subset of CSS (flexbox, no grid). It's rendered once per market and cached like a page.</p>
   <div class="dw"><b>Done when</b><ul><li><code>/sitemap.xml</code> lists every market; <code>/robots.txt</code> shows your rules.</li><li><code>/markets/{slug}/opengraph-image</code> shows a card; view source on the market page has an <code>og:image</code> with a full URL.</li></ul></div>
@@ -2625,6 +4935,117 @@ export function Modal({ children }: { children: React.ReactNode }) {
     <li>Both <code>vendors/[vendorId]/page.tsx</code> files render it inside <code>&lt;Suspense&gt;</code>; the <code>@modal</code> one wraps it in <code>&lt;Modal&gt;</code>.</li>
     <li>Each vendor in the market's list becomes a <code>Link</code> to <code>/markets/{slug}/vendors/{id}</code>.</li>
   </ol>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. The tabs switch between the files: the data function, the component, the two pages, the slot's default, and the vendor list.</p>
+    <div class="tabs">
+    <div class="code"><div class="file">marketmap/lib/data/vendors.ts</div><pre><code><span class="cmt">// Add and to the drizzle-orm import, and markets to the schema import</span>
+
+export async function getVendorInMarket(slug: string, vendorId: number) {
+  'use cache';
+  cacheLife('max');
+  <span class="cmt">// The market's name is on the page, so its tag too</span>
+  cacheTag(`market:${slug}`);
+
+  const [row] = await db
+    .select({
+      id: vendors.id,
+      name: vendors.name,
+      category: vendors.category,
+      description: vendors.description,
+      marketId: vendors.marketId,
+      marketName: markets.name,
+    })
+    .from(vendors)
+    .innerJoin(markets, eq(vendors.marketId, markets.id))
+    <span class="cmt">// Both conditions: vendor 5 under the wrong market is a 404, not vendor 5</span>
+    .where(and(eq(markets.slug, slug), eq(vendors.id, vendorId)))
+    .limit(1);
+
+  <span class="cmt">// cacheTag works after an await. The market id is only known now, and</span>
+  <span class="cmt">// addVendor and removeVendor update this tag</span>
+  if (row) cacheTag(`vendors:${row.marketId}`);
+  return row ?? null;
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/components/vendor-details.tsx</div><pre><code>import { notFound } from 'next/navigation';
+import { getVendorInMarket } from '@/lib/data/vendors';
+import { CATEGORY_LABELS } from '@/lib/vendor-categories';
+
+type Params = Promise&lt;{ slug: string; vendorId: string }&gt;;
+
+export async function VendorDetails({ params }: { params: Params }) {
+  const { slug, vendorId } = await params;
+  <span class="cmt">// The id comes from the URL, so it can be anything. Up to nine digits</span>
+  <span class="cmt">// also keeps it inside Postgres's integer range</span>
+  if (!/^\d{1,9}$/.test(vendorId)) notFound();
+
+  const vendor = await getVendorInMarket(slug, Number(vendorId));
+  if (!vendor) notFound();
+
+  return (
+    &lt;&gt;
+      &lt;h1 className="text-2xl font-bold"&gt;{vendor.name}&lt;/h1&gt;
+      &lt;p className="mt-1 text-sm"&gt;
+        {CATEGORY_LABELS[vendor.category]} · at {vendor.marketName}
+      &lt;/p&gt;
+      {vendor.description &amp;&amp; &lt;p className="mt-4"&gt;{vendor.description}&lt;/p&gt;}
+    &lt;/&gt;
+  );
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/markets/[slug]/vendors/[vendorId]/page.tsx</div><pre><code>import { Suspense } from 'react';
+import { VendorDetails } from '@/components/vendor-details';
+
+<span class="cmt">// Direct visits and refreshes: a page of its own, under the site header</span>
+export default function VendorPage(props: PageProps&lt;'/markets/[slug]/vendors/[vendorId]'&gt;) {
+  return (
+    &lt;main className="mx-auto max-w-3xl px-4 py-10"&gt;
+      &lt;Suspense fallback={&lt;p&gt;Loading…&lt;/p&gt;}&gt;
+        &lt;VendorDetails params={props.params} /&gt;
+      &lt;/Suspense&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/markets/[slug]/@modal/(.)vendors/[vendorId]/page.tsx</div><pre><code>import { Suspense } from 'react';
+import { Modal } from '@/components/modal';
+import { VendorDetails } from '@/components/vendor-details';
+
+<span class="cmt">// PageProps only knows real URLs, and this folder isn't one, so the type is written out</span>
+type Props = { params: Promise&lt;{ slug: string; vendorId: string }&gt; };
+
+<span class="cmt">// Clicks from inside the app: the same details, over the market page</span>
+export default function VendorModal({ params }: Props) {
+  return (
+    &lt;Modal&gt;
+      &lt;Suspense fallback={&lt;p&gt;Loading…&lt;/p&gt;}&gt;
+        &lt;VendorDetails params={params} /&gt;
+      &lt;/Suspense&gt;
+    &lt;/Modal&gt;
+  );
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/markets/[slug]/@modal/default.tsx</div><pre><code><span class="cmt">// The slot on every other visit: no modal</span>
+export default function Default() {
+  return null;
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/app/(site)/markets/[slug]/page.tsx</div><pre><code><span class="cmt">// Add Link to the imports, and pass the slug: &lt;VendorList marketId={market.id} slug={slug} /&gt;</span>
+
+async function VendorList({ marketId, slug }: { marketId: number; slug: string }) {
+  const vendors = await getVendors(marketId);
+  if (vendors.length === 0) return &lt;p&gt;No vendors listed yet.&lt;/p&gt;;
+
+  return (
+    &lt;ul className="list-disc pl-5"&gt;
+      {vendors.map((v) =&gt; (
+        &lt;li key={v.id}&gt;
+          &lt;Link href={`/markets/${slug}/vendors/${v.id}`} className="underline"&gt;
+            {v.name}
+          &lt;/Link&gt;
+        &lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre></div>
+    </div>
+    <p>The modal has no link back to the market on purpose: the market is already behind it, and Close goes back to it.</p>
+  </details>
   </div>
   <p>The native <code>&lt;dialog&gt;</code> gives you focus trapping and Escape to close for free. Closing it calls <code>router.back()</code>, which takes the URL back to the market and the slot back to <code>default.tsx</code>.</p>
   <div class="dw"><b>Done when</b><ul><li>Clicking a vendor opens the modal over the market, and the URL changes.</li><li>Escape, Close and the browser's Back button all close it.</li><li>Refreshing on a vendor URL shows the full page; so does pasting it into a new tab.</li><li>Keyboard only: Tab stays inside the open modal.</li></ul></div>
@@ -2650,9 +5071,10 @@ export function Modal({ children }: { children: React.ReactNode }) {
 <article class="step" id="s11-1">
   <h3><span class="n">11.1</span> Unit tests for the logic that's easy to get wrong</h3>
   <div class="do"><b class="dl">Do this</b>
-  <p>Install Vitest and Testing Library:</p>
-  <div class="code sh"><pre><code>npm install -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom @testing-library/user-event @testing-library/jest-dom</code></pre></div>
+  <p>Install Vitest and Testing Library, and update the Node types to match the Node you run:</p>
+  <div class="code sh"><pre><code>npm install -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom @testing-library/user-event @testing-library/jest-dom @types/node@24</code></pre></div>
   </div>
+  <p class="mute">Why <code>@types/node@24</code>: create-next-app sets the Node types to version 20, and Vitest won't install next to anything older than 22. Without it, npm stops with an <code>ERESOLVE</code> error.</p>
   <div class="do"><b class="dl">Do this</b>
   <p>Make two new files, <code>/vitest.config.mts</code> and <code>/tests/unit/setup.ts</code> (in new <code>tests/unit</code> folders). The tabs switch between them.</p>
   <div class="tabs">
@@ -2682,35 +5104,81 @@ const saturday: Schedule = { dayOfWeek: 6, opensAt: '09:00:00', closesAt: '14:00
 const wednesdayEvening: Schedule = { ...saturday, dayOfWeek: 3, opensAt: '15:00:00', closesAt: '19:00:00' };
 
 describe('isOpenNow', () =&gt; {
-  it('is open at 10:00 on a winter Saturday', () =&gt; {
-    // 12 Dec 2026 is a Saturday. Vancouver is UTC-8 in winter: 10:00 there is 18:00 UTC.
-    expect(isOpenNow(saturday, new Date('2026-12-12T18:00:00Z'))).toBe(true);
+  it('is open at 10:00 on a Saturday', () =&gt; {
+    <span class="cmt">// 12 Dec 2026 is a Saturday. Vancouver is UTC-7 all year now: 10:00 there is 17:00 UTC.</span>
+    expect(isOpenNow(saturday, new Date('2026-12-12T17:00:00Z'))).toBe(true);
   });
 
-  it('is open at 10:00 on a summer Saturday', () =&gt; {
-    // 11 Jul 2026 is a Saturday. Vancouver is UTC-7 in summer: 10:00 there is 17:00 UTC.
-    expect(isOpenNow(saturday, new Date('2026-07-11T17:00:00Z'))).toBe(true);
+  it('is open at 10:00 on a Saturday from before the clocks stopped changing', () =&gt; {
+    <span class="cmt">// 10 Jan 2026 is a Saturday. That winter Vancouver was still UTC-8: 10:00 there was 18:00 UTC.</span>
+    expect(isOpenNow(saturday, new Date('2026-01-10T18:00:00Z'))).toBe(true);
   });
 
   it('is closed at closing time', () =&gt; {
-    expect(isOpenNow(saturday, new Date('2026-12-12T22:00:00Z'))).toBe(false);
+    expect(isOpenNow(saturday, new Date('2026-12-12T21:00:00Z'))).toBe(false);
   });
 
   it('uses the Vancouver day, not the UTC day', () =&gt; {
-    // 18:00 on Wednesday 16 Dec in Vancouver is already Thursday in UTC.
-    expect(isOpenNow(wednesdayEvening, new Date('2026-12-17T02:00:00Z'))).toBe(true);
+    <span class="cmt">// 18:00 on Wednesday 16 Dec in Vancouver is already Thursday in UTC.</span>
+    expect(isOpenNow(wednesdayEvening, new Date('2026-12-17T01:00:00Z'))).toBe(true);
   });
 
   it('is closed out of season', () =&gt; {
-    expect(isOpenNow({ ...saturday, seasonFrom: 5, seasonTo: 10 }, new Date('2026-12-12T18:00:00Z'))).toBe(false);
+    expect(isOpenNow({ ...saturday, seasonFrom: 5, seasonTo: 10 }, new Date('2026-12-12T17:00:00Z'))).toBe(false);
   });
 });</code></pre></div>
   </div>
   <div class="do"><b class="dl">Your turn</b>
   <p>Tests for <code>nextMarketDates</code> (right count, right weekday, skips the off-season, uses Vancouver dates) and for <code>safeNext</code> (allows <code>/markets</code>; refuses <code>https://evil.example</code>, <code>//evil.example</code>, <code>/\evil.example</code> and non-strings).</p>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. Add the first block to the end of <code>/tests/unit/schedule.test.ts</code>, and make the second a new file. The tabs switch between them.</p>
+    <div class="tabs">
+    <div class="code"><div class="file">marketmap/tests/unit/schedule.test.ts</div><pre><code><span class="cmt">// Add nextMarketDates to the import from '@/lib/schedule'</span>
+
+describe('nextMarketDates', () =&gt; {
+  <span class="cmt">// Sunday 6 Dec 2026, noon in Vancouver</span>
+  const sunday = new Date('2026-12-06T19:00:00Z');
+
+  it('gives the right number of dates, all on the market day', () =&gt; {
+    const dates = nextMarketDates(saturday, sunday, 4);
+    expect(dates).toEqual(['2026-12-12', '2026-12-19', '2026-12-26', '2027-01-02']);
+    <span class="cmt">// new Date('2026-12-12') is midnight UTC, so getUTCDay gives that calendar day</span>
+    for (const date of dates) expect(new Date(date).getUTCDay()).toBe(6);
+  });
+
+  it('skips the off-season', () =&gt; {
+    const summerOnly = { ...saturday, seasonFrom: 5, seasonTo: 10 };
+    expect(nextMarketDates(summerOnly, sunday, 2)).toEqual(['2027-05-01', '2027-05-08']);
+  });
+
+  it('uses the Vancouver date, not the UTC date', () =&gt; {
+    <span class="cmt">// 18:00 on Wednesday 16 Dec in Vancouver is already Thursday in UTC</span>
+    expect(nextMarketDates(wednesdayEvening, new Date('2026-12-17T01:00:00Z'), 1)).toEqual(['2026-12-16']);
+  });
+});</code></pre></div>
+    <div class="code"><div class="file">marketmap/tests/unit/safe-next.test.ts</div><pre><code>import { describe, expect, it } from 'vitest';
+import { safeNext } from '@/lib/safe-next';
+
+describe('safeNext', () =&gt; {
+  it('allows a path on this site', () =&gt; {
+    expect(safeNext('/markets')).toBe('/markets');
+  });
+
+  <span class="cmt">// it.each runs the same test once for each value; %s puts the value in the name</span>
+  it.each(['https://evil.example', '//evil.example', '/\\evil.example'])('refuses %s', (value) =&gt; {
+    expect(safeNext(value)).toBe('/account');
+  });
+
+  it.each([null, undefined, 42, ['/markets']])('refuses the non-string %s', (value) =&gt; {
+    expect(safeNext(value)).toBe('/account');
+  });
+});</code></pre></div>
+    </div>
+    <p>In a JavaScript string a backslash starts an escape, so <code>'/\\evil.example'</code> is the six characters <code>/\evil</code> and so on: the same text an attacker would type.</p>
+  </details>
   </div>
   <div class="dw"><b>Done when</b><ul><li><code>npm test</code> passes.</li><li>Break <code>isOpenNow</code> to use <code>now.getUTCDay()</code>: the Wednesday test fails. Put it back.</li></ul></div>
-  <details><summary>Stuck?</summary><p>The two Saturday tests depend on Vancouver still changing its clocks in spring and autumn. If British Columbia's rules ever change, the time zone data in Node changes with them, and these tests are the first place you'd notice.</p></details>
+  <details><summary>Stuck?</summary><p>British Columbia stopped changing its clocks in March 2026, so Vancouver is UTC-7 all year now. The January test checks a date from before that, when winter was UTC-8. Node's time zone data has both rules, which is why the code never does the arithmetic itself. If the December tests are an hour off, your Node's time zone data is older than the change: update to the latest Node 24.</p></details>
   <p class="cm">Commit: <code>Test the schedule and redirect logic with Vitest</code></p>
   <label class="tick"><input type="checkbox" id="c11-1"> Step done</label>
 </article>
@@ -2744,6 +5212,61 @@ it('flips at once, then rolls back when the server says no', async () =&gt; {
   </div>
   <div class="do"><b class="dl">Your turn</b>
   <p>Tests for <code>SuggestionInput</code> and <code>MarketInput</code>: one valid case each, and one per rule you'd hate to break (empty website allowed, closing before opening refused, half a season refused).</p>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. Each case starts from a valid object and changes one thing, so a failure points at that one rule:</p>
+    <div class="code"><div class="file">marketmap/tests/unit/schemas.test.ts</div><pre><code>import { describe, expect, it } from 'vitest';
+import { MarketInput, SuggestionInput } from '@/lib/schemas';
+
+describe('SuggestionInput', () =&gt; {
+  const valid = { name: 'Main Street Market', area: 'Vancouver', website: 'https://example.com', email: '', note: '' };
+
+  it('accepts a valid suggestion', () =&gt; {
+    expect(SuggestionInput.safeParse(valid).success).toBe(true);
+  });
+
+  it('allows an empty website', () =&gt; {
+    expect(SuggestionInput.safeParse({ ...valid, website: '' }).success).toBe(true);
+  });
+
+  it('refuses a website that is not http or https', () =&gt; {
+    expect(SuggestionInput.safeParse({ ...valid, website: 'ftp://example.com' }).success).toBe(false);
+  });
+});
+
+describe('MarketInput', () =&gt; {
+  <span class="cmt">// What the form sends: every value is a string</span>
+  const valid = {
+    description: 'A friendly market with local farms and bakers.',
+    dayOfWeek: '6',
+    opensAt: '09:00',
+    closesAt: '14:00',
+    seasonFrom: '',
+    seasonTo: '',
+  };
+
+  it('accepts a valid market, and turns the strings into numbers and nulls', () =&gt; {
+    const result = MarketInput.safeParse(valid);
+    expect(result.success).toBe(true);
+    expect(result.data).toMatchObject({ dayOfWeek: 6, seasonFrom: null, seasonTo: null });
+  });
+
+  it('refuses closing before opening, with the message on closesAt', () =&gt; {
+    const result = MarketInput.safeParse({ ...valid, closesAt: '08:00' });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0].path).toEqual(['closesAt']);
+  });
+
+  it('refuses half a season', () =&gt; {
+    const result = MarketInput.safeParse({ ...valid, seasonFrom: '5' });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0].path).toEqual(['seasonTo']);
+  });
+
+  it('accepts a whole season', () =&gt; {
+    expect(MarketInput.safeParse({ ...valid, seasonFrom: '5', seasonTo: '10' }).success).toBe(true);
+  });
+});</code></pre></div>
+  </details>
   </div>
   <p><b>What you can't test here:</b> async Server Components and anything that calls <code>cookies()</code> or the database. Unit testing them means faking half of Next.js. Keep the logic in plain functions you can test (as with <code>lib/schedule.ts</code>), and let Playwright test the pages.</p>
   <div class="dw"><b>Done when</b><ul><li>The button test passes, and fails if you remove <code>useOptimistic</code> and set state only after the action.</li><li>Each schema has its valid case and its rule cases.</li></ul></div>
@@ -2758,15 +5281,16 @@ it('flips at once, then rolls back when the server says no', async () =&gt; {
   <div class="code sh"><pre><code>npm init playwright@latest
 npm install -D dotenv-cli</code></pre></div>
   <p>Playwright asks a few questions. Answer: TypeScript, tests in <code>e2e</code>, no GitHub Actions workflow (you'll write your own in phase 12), install browsers yes.</p>
+  <p>The scripts call it <code>dotenv-cli</code>, not <code>dotenv</code>: the <code>dotenv</code> package from step 4.2 now has a command of its own with that name, and whichever installed last owns <code>dotenv</code>. <code>dotenv-cli</code> always means this tool.</p>
   <p>Then three changes; the tabs switch between them. Make a new <code>/.env.test</code> with the test database and test-only secrets (it's committed, so nothing real goes in it). In <code>/package.json</code>, add the two lines inside <code>"scripts"</code>. In <code>/playwright.config.ts</code>, make the parts shown here match and leave the rest.</p>
   <div class="tabs">
-  <div class="code"><div class="file">marketmap/.env.test</div><pre><code>DATABASE_URL=postgres://marketmap:marketmap@localhost:5433/marketmap_test
+  <div class="code cp"><div class="file">marketmap/.env.test</div><pre><code>DATABASE_URL=postgres://marketmap:marketmap@localhost:5433/marketmap_test
 BETTER_AUTH_SECRET=test-only-secret-test-only-secret-1234
 BETTER_AUTH_URL=http://localhost:3000
 REVALIDATE_SECRET=test-only-revalidate-secret-12345678
 SITE_URL=http://localhost:3000
 DEMO_PASSWORD=marketmap-demo</code></pre></div>
-  <div class="code"><div class="file">marketmap/package.json</div><pre><code>"test:db": "dotenv -e .env.test -- drizzle-kit migrate &amp;&amp; dotenv -e .env.test -- tsx db/seed.ts",
+  <div class="code"><div class="file">marketmap/package.json</div><pre><code>"test:db": "dotenv-cli -e .env.test -- drizzle-kit migrate &amp;&amp; dotenv-cli -e .env.test -- tsx db/seed.ts",
 "e2e": "playwright test"</code></pre></div>
   <div class="code"><div class="file">marketmap/playwright.config.ts</div><pre><code>import { defineConfig, devices } from '@playwright/test';
 import dotenv from 'dotenv';
@@ -2821,6 +5345,91 @@ test('a visitor filters markets and opens one', async ({ page }) =&gt; {
     <li><b>Guarded pages:</b> signed out, <code>/account</code> lands on sign-in; as the member, someone else's <code>/organiser/{slug}</code> is a 404.</li>
     <li><b>The modal:</b> clicking a vendor opens a dialog; reloading shows the full vendor page.</li>
   </ol>
+  <details class="sol"><summary>Solution</summary>
+    <p>One way to do it. The helper, then one file per journey. The tabs switch between them.</p>
+    <div class="tabs">
+    <div class="code"><div class="file">marketmap/e2e/helpers.ts</div><pre><code>import type { Page } from '@playwright/test';
+
+<span class="cmt">// Signs in through the real form, the way a person would</span>
+export async function signIn(page: Page, email: string, next = '/account') {
+  await page.goto(`/sign-in?next=${encodeURIComponent(next)}`);
+  await page.getByLabel('Email').fill(email);
+  await page.getByLabel('Password').fill(process.env.DEMO_PASSWORD ?? '');
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  <span class="cmt">// ** matches the start of the address: http://localhost:3000</span>
+  await page.waitForURL(`**${next}`);
+}</code></pre></div>
+    <div class="code"><div class="file">marketmap/e2e/member.spec.ts</div><pre><code>import { expect, test } from '@playwright/test';
+import { signIn } from './helpers';
+
+test('a member saves a market and reviews it', async ({ page }) =&gt; {
+  await signIn(page, 'member@marketmap.test');
+  await page.goto('/markets/richmond-wednesday');
+
+  <span class="cmt">// The button flips before the server answers, so wait for the answer itself</span>
+  const saved = page.waitForResponse((r) =&gt; r.request().method() === 'POST');
+  <span class="cmt">// exact: true, or 'Save' would also match 'Saved'</span>
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await saved;
+
+  await page.goto('/account');
+  await expect(page.getByRole('listitem').filter({ hasText: 'Richmond Wednesday Market' })).toBeVisible();
+
+  await page.goto('/markets/richmond-wednesday');
+  const text = 'Great dumplings, and the fish was landed that morning.';
+  await page.getByLabel('Rating').selectOption('4');
+  await page.getByLabel('Your review').fill(text);
+  await page.getByRole('button', { name: 'Post review' }).click();
+  <span class="cmt">// A list item, because the text box also holds the text after saving</span>
+  await expect(page.getByRole('listitem').filter({ hasText: text })).toBeVisible();
+});</code></pre></div>
+    <div class="code"><div class="file">marketmap/e2e/organiser.spec.ts</div><pre><code>import { expect, test } from '@playwright/test';
+import { signIn } from './helpers';
+
+test('an organiser changes the closing time, and the public page shows it', async ({ page }) =&gt; {
+  await signIn(page, 'organiser@marketmap.test', '/organiser/metrotown-saturday');
+  await page.getByLabel('Closes').fill('15:30');
+  await page.getByRole('button', { name: 'Save changes' }).click();
+
+  <span class="cmt">// updateMarket redirects to the public page</span>
+  await page.waitForURL('**/markets/metrotown-saturday');
+  await expect(page.getByText('3:30 p.m.')).toBeVisible();
+
+  <span class="cmt">// And again on a fresh load, straight from the cache</span>
+  await page.reload();
+  await expect(page.getByText('3:30 p.m.')).toBeVisible();
+});</code></pre></div>
+    <div class="code"><div class="file">marketmap/e2e/guarded.spec.ts</div><pre><code>import { expect, test } from '@playwright/test';
+import { signIn } from './helpers';
+
+test('signed out, the account page sends you to sign in', async ({ page }) =&gt; {
+  await page.goto('/account');
+  await expect(page).toHaveURL(/\/sign-in\?next=%2Faccount/);
+});
+
+test('a member gets a 404 for an organiser page', async ({ page }) =&gt; {
+  await signIn(page, 'member@marketmap.test');
+  await page.goto('/organiser/metrotown-saturday');
+  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+});</code></pre></div>
+    <div class="code"><div class="file">marketmap/e2e/modal.spec.ts</div><pre><code>import { expect, test } from '@playwright/test';
+
+test('a vendor opens in a modal, and as a page after a reload', async ({ page }) =&gt; {
+  await page.goto('/markets/metrotown-saturday');
+  await page.getByRole('button', { name: 'Vendors' }).click();
+  await page.getByRole('link', { name: 'Kingsway Bakehouse' }).click();
+
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('heading', { name: 'Kingsway Bakehouse' })).toBeVisible();
+  await expect(page).toHaveURL(/\/markets\/metrotown-saturday\/vendors\/\d+$/);
+
+  await page.reload();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 1, name: 'Kingsway Bakehouse' })).toBeVisible();
+});</code></pre></div>
+    </div>
+    <p>Each test works on a different market, or only reads, so Playwright can run the files side by side without one changing what another checks.</p>
+  </details>
   </div>
   <p>Find things the way a person does: by role, label and visible text. If a test is hard to write that way, the page is probably hard to use with a screen reader too.</p>
   <div class="dw"><b>Done when</b><ul><li><code>npm run e2e</code> passes twice in a row (the seed resets the data between runs).</li><li>Remove the <code>updateTag</code> calls from <code>updateMarket</code>: the organiser test fails. Put them back.</li></ul></div>
@@ -2906,8 +5515,8 @@ jobs:
     <li><b>Neon:</b> make a project with PostgreSQL 17 in <b>AWS US West 2 (Oregon)</b>, the closest region to Vancouver. Copy two connection strings: the <b>pooled</b> one (its host has <code>-pooler</code>) for the app, and the <b>direct</b> one for migrations.</li>
     <li>Make <code>.env.neon</code> locally (ignored by <code>.env*</code>) with the direct URL, a <b>new</b> <code>BETTER_AUTH_SECRET</code>, <code>DEMO_PASSWORD</code>, <code>BETTER_AUTH_URL</code> set to your future Vercel address, and every other key <code>lib/env.ts</code> requires. Then, <b>once, before anyone uses the site</b>, migrate and seed. The seed empties every table: never run it against production again.</li>
   </ol>
-  <div class="code sh"><pre><code>npx dotenv -e .env.neon -- drizzle-kit migrate
-npx dotenv -e .env.neon -- tsx db/seed.ts</code></pre></div>
+  <div class="code sh"><pre><code>npx dotenv-cli -e .env.neon -- drizzle-kit migrate
+npx dotenv-cli -e .env.neon -- tsx db/seed.ts</code></pre></div>
   <ol start="3">
     <li><b>Vercel:</b> sign in with GitHub, add a new project and import <code>marketmap</code>. It recognises Next.js by itself.</li>
     <li>Before deploying, add the Production environment variables: <code>DATABASE_URL</code> (the <b>pooled</b> URL), <code>BETTER_AUTH_SECRET</code> (the new one), <code>BETTER_AUTH_URL</code>, <code>REVALIDATE_SECRET</code> (new) and <code>SITE_URL</code>. The build itself needs the database, for <code>generateStaticParams</code> and the prerendered pages.</li>
@@ -2928,7 +5537,16 @@ npx dotenv -e .env.neon -- tsx db/seed.ts</code></pre></div>
   <h3><span class="n">12.3</span> Check it like a stranger would</h3>
   <div class="do"><b class="dl">Do this</b>
   <ol>
-    <li><b>Your turn:</b> print the demo logins on the sign-in page: "Try it: <code>member@marketmap.test</code> or <code>organiser@marketmap.test</code>, password <code>marketmap-demo</code>".</li>
+    <li><b>Your turn:</b> print the demo logins on the sign-in page: "Try it: <code>member@marketmap.test</code> or <code>organiser@marketmap.test</code>, password <code>marketmap-demo</code>".
+      <details class="sol"><summary>Solution</summary>
+        <p>One way to do it. In <code>/app/(auth)/sign-in/page.tsx</code>, under the heading:</p>
+        <div class="code"><div class="file">marketmap/app/(auth)/sign-in/page.tsx</div><pre><code>      &lt;p className="mt-2 text-sm"&gt;
+        Try it: &lt;code&gt;member@marketmap.test&lt;/code&gt; or &lt;code&gt;organiser@marketmap.test&lt;/code&gt;, password{' '}
+        &lt;code&gt;marketmap-demo&lt;/code&gt;
+      &lt;/p&gt;</code></pre></div>
+        <p>It goes outside the <code>&lt;Suspense&gt;</code>, so it's part of the static shell and shows at once.</p>
+      </details>
+    </li>
     <li>On the live site, as the organiser, change a closing time; check the public page shows it on the next load. Change it back.</li>
     <li>Send the revalidation webhook to the live site from <code>api.http</code>, with the production secret kept in a local <code>.env</code> entry, not in the file.</li>
     <li>Run Lighthouse (mobile) on a market page. Fix anything under 90 for accessibility and SEO, and look at what holds performance back.</li>

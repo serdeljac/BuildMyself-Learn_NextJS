@@ -149,6 +149,14 @@
     armed = setTimeout(() => { armed = null; reset.textContent = 'Reset ticks'; }, 4000);
   });
 
+  // Keep each Copy button on the code itself: below a file label, and clear of the
+  // scroll bar a long block gets
+  const fitCopy = () => $$('.code > .copy').forEach((b) => {
+    const pre = $('pre', b.parentNode);
+    b.style.top = pre.offsetTop + 7 + 'px';
+    b.style.right = 7 + pre.offsetWidth - pre.clientWidth + 'px';
+  });
+
   // Several files at once: turn each file label into a tab and show one file at a time
   $$('.tabs').forEach((box, t) => {
     const panels = $$(':scope > .code', box);
@@ -175,6 +183,7 @@
         panels[i].hidden = i !== n;
       });
       if (focus) tabs[n].focus();
+      fitCopy();
     };
     tabs.forEach((b, i) => b.addEventListener('click', () => show(i)));
     list.addEventListener('keydown', (e) => {
@@ -206,6 +215,10 @@
     });
     wrap.appendChild(b);
   });
+  fitCopy();
+  addEventListener('resize', fitCopy);
+  document.addEventListener('toggle', fitCopy, true); // a solution opening shows its code
+  document.fonts?.ready.then(fitCopy);
 
   render();
 }

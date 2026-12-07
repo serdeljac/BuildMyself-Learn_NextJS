@@ -1,3 +1,22 @@
+## v1.3
+
+-Sidebar navigation is too short. Expand the width and add a left padding to keep the scroll bar overlapping with any content.
+-Code boxes should have a max height of 750px, otherwise they need to scroll.
+- Below when testing the user, add a solution button.
+
+## 2.1 Sample data and the markets list
+- Define what 'seed' is and add a copy button to the code. Any code that purely data related can be copied.
+- Remove the your turn where we add data. We already understand objects at this point and is time consuming.
+
+## V1.2
+
+-Change the title of the site to "BuildMyself - Learn Next.JS"
+-Remove 'RouteDesk' in the intro (the app name is 'MarketMap')
+-The visual demonstration below "A market guide you'd actually use" should extend under both columns.
+-Make the headers of each step stand out more
+-The navigation on the left should include a dropdown of the substeps when clicked.
+    -Example: When "Your first app" is clicked, show the 4 steps and a checkmark if it was completed or not.
+
 ## V1.1
 
 ## Styling
