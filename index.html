@@ -1096,9 +1096,24 @@ export default function SiteLayout({ children }: LayoutProps&lt;'/'&gt;) {
 
 <article class="step" id="s2-4">
   <h3><span class="n">2.4</span> Photos with next/image</h3>
+  <p>Each market in <code>/lib/sample-markets.ts</code> has a <code>photo</code> path, like <code>'/markets/metrotown.jpg'</code>. Files in <code>public/</code> are served from the site's root, so that path is the file <code>/public/markets/metrotown.jpg</code>. That folder doesn't exist yet. Without it, every <code>&lt;Image&gt;</code> in this step fails and the terminal prints an error for each missing photo.</p>
   <div class="do"><b class="dl">Do this</b>
-  <p>Put eight photos of produce or market stalls in <code>public/markets/</code>, named to match each <code>photo</code> path. Your own phone photos are best; Unsplash photos are fine (note the photographer in your README later). About 2000 pixels wide is plenty.</p>
+  <p>Make the folder. In <code>/</code>, run:</p>
+  <div class="code sh"><pre><code><span class="cmt"># The folder the eight market photos go in</span>
+mkdir public/markets</code></pre></div>
+  <p>Then save the eight sample photos below into <code>/public/markets/</code>, keeping their names. Right-click each one and choose "Save image as". They're also in this guide's <code>images</code> folder, next to <code>index.html</code>, if you'd rather copy all eight at once in File Explorer.</p>
+  <ul class="pics">
+    <li><a href="images/metrotown.jpg" target="_blank"><img src="images/metrotown.jpg" alt="Orange placeholder with a circle" width="1200" height="800" loading="lazy"><span>metrotown.jpg</span></a></li>
+    <li><a href="images/kitsilano.jpg" target="_blank"><img src="images/kitsilano.jpg" alt="Navy placeholder with a square" width="1200" height="800" loading="lazy"><span>kitsilano.jpg</span></a></li>
+    <li><a href="images/richmond.jpg" target="_blank"><img src="images/richmond.jpg" alt="Green placeholder with a triangle" width="1200" height="800" loading="lazy"><span>richmond.jpg</span></a></li>
+    <li><a href="images/surrey.jpg" target="_blank"><img src="images/surrey.jpg" alt="Sand placeholder with a diamond" width="1200" height="800" loading="lazy"><span>surrey.jpg</span></a></li>
+    <li><a href="images/coquitlam.jpg" target="_blank"><img src="images/coquitlam.jpg" alt="Purple placeholder with a ring" width="1200" height="800" loading="lazy"><span>coquitlam.jpg</span></a></li>
+    <li><a href="images/new-west.jpg" target="_blank"><img src="images/new-west.jpg" alt="Teal placeholder with four bars" width="1200" height="800" loading="lazy"><span>new-west.jpg</span></a></li>
+    <li><a href="images/lonsdale.jpg" target="_blank"><img src="images/lonsdale.jpg" alt="Red placeholder with a cross" width="1200" height="800" loading="lazy"><span>lonsdale.jpg</span></a></li>
+    <li><a href="images/langley.jpg" target="_blank"><img src="images/langley.jpg" alt="Blue placeholder with nine dots" width="1200" height="800" loading="lazy"><span>langley.jpg</span></a></li>
+  </ul>
   </div>
+  <p>They're plain placeholders, each one different so you can tell them apart. You can swap any of them for a real photo later, saved under the same name. Your own phone photos of produce or stalls are best; Unsplash photos are fine (note the photographer in your README later). About 2000 pixels wide is plenty.</p>
   <div class="do"><b class="dl">Do this</b>
   <p>In <code>/app/(site)/markets/[slug]/page.tsx</code>, add <code>import Image from 'next/image';</code> at the top. Then put this inside the <code>&lt;main&gt;</code>, between the hours and the description:</p>
   <div class="code"><div class="file">marketmap/app/(site)/markets/[slug]/page.tsx</div><pre><code>&lt;Image
@@ -1255,35 +1270,66 @@ git rm app/favicon.ico</code></pre></div>
   <p>Every component you've written so far is a <b>Server Component</b>: it runs on the server, and its JavaScript never reaches the browser. Prove it, then make your first <b>Client Component</b>.</p>
   <div class="do"><b class="dl">Do this</b>
   <ol>
-    <li>In the market page, add <code>console.log('rendering', slug)</code> to <code>MarketDetails</code>, below the line that reads <code>slug</code>. Open a market. The line prints in the terminal, not the browser console.</li>
+    <li>In the market page, add <code>console.log('rendering', slug)</code> to <code>MarketDetails</code>, below the line that reads <code>slug</code>. Open a market. The line prints in the terminal. The browser console shows it too, with a grey <b>Prerender</b> label in front. That's only a copy: in development, Next.js copies Server Component logs into the browser console, and the label says they came from the server.</li>
     <li>Make a new file, <code>/components/share-button.tsx</code>, with the code below. Import <code>ShareButton</code> in the market page and put <code>&lt;ShareButton /&gt;</code> under the market's heading.</li>
-    <li>Add <code>console.log('share button')</code> inside <code>ShareButton</code>, reload, and look in both places. It prints in the terminal <i>and</i> the browser.</li>
+    <li>In <code>ShareButton</code>, add <code>console.log('share button')</code> on a new line under <code>const [copied, setCopied] = useState(false);</code>. Reload and look in both places. It prints in the terminal <i>and</i> the browser, with no label: the browser ran this one itself.</li>
   </ol>
-  <div class="code"><div class="file">marketmap/components/share-button.tsx</div><pre><code>'use client';
+  <div class="code"><div class="file">marketmap/components/share-button.tsx</div><pre><code>'use client'; <span class="cmt">// this component runs in the browser too</span>
+
+<span class="cmt">// Add 'use client' only when a component needs clicks,</span>
+<span class="cmt">// state (useState) or browser things like window</span>
 
 import { useState } from 'react';
 
 export function ShareButton() {
+  <span class="cmt">// State needs 'use client'</span>
   const [copied, setCopied] = useState(false);
 
+  <span class="cmt">// Runs when the button is clicked, so only ever in the browser</span>
   async function share() {
     await navigator.clipboard.writeText(window.location.href);
     setCopied(true);
+    <span class="cmt">// Back to "Copy link" after two seconds</span>
     setTimeout(() =&gt; setCopied(false), 2000);
   }
 
   return (
+    <span class="cmt">// Clicks need 'use client'</span>
     &lt;button type="button" onClick={share} className="rounded border px-3 py-1"&gt;
       {copied ? 'Link copied' : 'Copy link'}
     &lt;/button&gt;
   );
 }</code></pre></div>
   </div>
-  <p>That's the key fact: <code>'use client'</code> doesn't mean "browser only". A Client Component is also rendered on the server once, to make the first HTML, and then its JavaScript is sent so it can <b>hydrate</b>, which means take over that HTML and respond to clicks. The directive marks a boundary: this file, and everything it imports, goes to the browser.</p>
+  <p>That's the key fact: <code>'use client'</code> doesn't mean "browser only". A Client Component is also rendered on the server, to make the first HTML, and then its JavaScript is sent so it can <b>hydrate</b>. The directive marks a boundary: this file, and everything it imports, goes to the browser.</p>
+  <div class="note"><b>What does "hydrate" mean?</b>
+  <p>The HTML from the server shows the button straight away, but it's only markup. Click it before the JavaScript arrives and nothing happens: no <code>onClick</code> is attached yet. Then the browser downloads the component's JavaScript, and React runs <code>ShareButton</code> again, in the browser this time. It checks that the result matches the HTML already on the page, keeps that HTML, and attaches the click handler and the state to it. That's <b>hydration</b>: the "dry" HTML gets its JavaScript added, like adding water. From then on the button works.</p>
+  <p>The two renders must produce the same HTML. If they don't, for example because the component shows the current time or a random number, React reports a hydration error.</p>
+  </div>
+  <h4>Why "share button" prints five times</h4>
+  <p>Reload a market page in development and count: three times in the terminal, twice in the browser. Here's what each one is:</p>
+  <ol>
+    <li><b>Terminal: building the page.</b> You press F5 and the server starts building the page as HTML. To write the HTML for the button, it has to run <code>ShareButton</code>, so the log prints in the terminal. This happens before anything is sent to the browser.</li>
+    <li><b>Browser: making the button clickable.</b> The HTML arrives and the button shows up, but clicking it does nothing yet. Then the button's JavaScript loads, and React runs <code>ShareButton</code> again, this time in the browser, to attach the click handler. That run prints the log in the browser. This step is called hydration.</li>
+    <li><b>Browser, greyed out: a bug check.</b> Straight after step 2, React runs <code>ShareButton</code> a second time, only in dev, to catch mistakes in your component. React greys out this log so you can tell it's the check. This is <b>Strict Mode</b>.</li>
+    <li><b>Terminal: background check, typed URL.</b> Once the page has been sent, Next.js quietly builds it again in the background. It's checking that the page would load instantly in production for someone who typed the URL. This build runs <code>ShareButton</code> too, so the log prints.</li>
+    <li><b>Terminal: background check, clicked link.</b> The same check again, this time pretending someone arrived by clicking a link from another page.</li>
+  </ol>
+  <div class="scroll"><table>
+    <thead><tr><th>#</th><th>Where</th><th>What it's doing</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Terminal</td><td>Building the page's HTML</td></tr>
+      <tr><td>2</td><td>Browser</td><td>Making the button clickable</td></tr>
+      <tr><td>3</td><td>Browser (grey)</td><td>Dev-only bug check</td></tr>
+      <tr><td>4</td><td>Terminal</td><td>Dev-only check: typed URL</td></tr>
+      <tr><td>5</td><td>Terminal</td><td>Dev-only check: clicked link</td></tr>
+    </tbody>
+  </table></div>
+  <p>Only 1 and 2 are the real work. 3, 4 and 5 are development checks. In production (<code>npm run build</code>, then <code>npm run start</code>) a visit prints it once, in the browser. The terminal stays quiet, because this page was prerendered during the build.</p>
   <div class="do"><b class="dl">Break it on purpose</b>
   <p>Move <code>window.location.href</code> into a variable at the top of the component body, outside <code>share</code>. Reload: "window is not defined". The server render has no <code>window</code>. Browser-only things belong in event handlers or effects, which only run in the browser. Undo it.</p>
   </div>
-  <div class="dw"><b>Done when</b><ul><li>The button copies the page link.</li><li>React DevTools' Components tab shows <code>ShareButton</code>, but not <code>MarketPage</code> or <code>MarketDetails</code>: Server Components don't exist in the browser.</li><li>You can say why the log in <code>ShareButton</code> prints twice.</li></ul></div>
+  <div class="dw"><b>Done when</b><ul><li>The button copies the page link.</li><li>React DevTools' Components tab shows <code>ShareButton</code>, but not <code>MarketPage</code> or <code>MarketDetails</code>: Server Components don't exist in the browser.</li><li>You can say why the log in <code>ShareButton</code> prints in both places, and why development prints it more than once in each.</li></ul></div>
   <p class="cm">Commit: <code>Add a share button, the first Client Component</code></p>
   <label class="tick"><input type="checkbox" id="c3-1"> Step done</label>
 </article>

@@ -1,4 +1,15 @@
-## v1.5 --------------------------------------------------------------------- NEW
+## v1.6 --------------------------------------------------------------------- NEW
+
+  # Other
+    -Add instructions to create the folder directory and save sample images into the folder.
+
+  # 3.1 Where your code runs
+    -Add comments into the code box, explain 'use client' and when its used
+    -Add explanation on the meaning "hydrate"
+    -Step 3, tell the user to place console.log('share button') under the const
+    -Add explanation on why the user is seeing 5 outputs of 'share button';
+
+## v1.5 ---------------------------------------------------------------------
 
   # 2.3 Route groups and nested layouts
     - Small note added regarding closed div tags in 2.2

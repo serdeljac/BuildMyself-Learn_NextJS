@@ -172,6 +172,13 @@ pre .cmt{color:#8fb59a}
 .sol>summary+*{margin-top:12px}
 .sol>:not(summary){margin-left:0}
 .sol>:last-child{margin-bottom:0}
+/* Sample photos: thumbnails that open the full image; right-click one to save it */
+.step .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;list-style:none;padding:0;margin:0 0 14px}
+.step .pics li{margin:0}
+.pics a{display:block;text-decoration:none;font:13px/1.4 var(--mono)}
+.pics img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border:2px solid var(--ink)}
+.pics a:hover img{border-color:var(--acc)}
+.pics span{display:block;padding-top:4px;overflow-wrap:anywhere}
 .cmds td{vertical-align:middle}
 .cmds .code{margin:0}
 .dw{background:var(--soft);padding:14px 16px;margin:0 0 12px}
