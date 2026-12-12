@@ -1,9 +1,14 @@
-## V1.7 --------------------------------------------------------------------- NEW
+## v1.8 --------------------------------------------------------------------- NEW
+
+  # 3.4 The market map
+    - Correct note about Leaflet and include explanation on what Leaflet is.
+
+## v1.7 ---------------------------------------------------------------------
 
   # Other
     - Fixed image loading issue
 
-  # 3.3  Filters that live in the URL
+  # 3.3 Filters that live in the URL
     - Changed the tutorial from 1 step to 4 steps.
     - Remove the user practice test
 

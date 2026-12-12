@@ -1750,7 +1750,12 @@ async function MarketResults({ searchParams }: { searchParams: SearchParams }) {
 
 <article class="step" id="s3-4">
   <h3><span class="n">3.4</span> The market map</h3>
-  <p>You know Leaflet. The new part is that Leaflet reaches for <code>window</code> the moment it's imported, so it can't even be loaded during the server render. You load it in the browser only, with <code>next/dynamic</code> and <code>ssr: false</code>.</p>
+  <p>The <code>/map</code> page shows every market as a dot on a map of Metro Vancouver. Click a dot, and a popup links to that market's page.</p>
+  <div class="note"><b>What's Leaflet?</b>
+  <p><b>Leaflet</b> is a free JavaScript library for interactive maps, the kind you can drag and zoom, like a small Google Maps. It doesn't include any map pictures itself. It downloads small square images called <b>tiles</b> from a tile server, here OpenStreetMap's free one, and fits them together into a map. Then it draws your own things on top, like dots and popups. <b>react-leaflet</b> wraps Leaflet in React components, so you write <code>&lt;MapContainer&gt;</code> and <code>&lt;CircleMarker&gt;</code> instead of calling Leaflet's functions yourself.</p>
+  <p><b>You don't need Leaflet to learn Next.js.</b> It's only here because MarketMap needs a map. Type the map code in as shown; the comments say what each part does, and you don't need to remember any of it.</p>
+  </div>
+  <p>The Next.js lesson in this step is how to load a library that only works in the browser. Leaflet reaches for <code>window</code>, an object only browsers have, the moment it's imported. The server has no <code>window</code>, so Leaflet can't even be loaded during the server render, and remember from step 3.1 that Client Components render on the server too. So you load it in the browser only, with <code>next/dynamic</code> and <code>ssr: false</code>.</p>
   <div class="do"><b class="dl">Do this</b>
   <p>Install Leaflet and its React wrapper:</p>
   <div class="code sh"><pre><code>npm install leaflet react-leaflet
@@ -1759,23 +1764,36 @@ npm install -D @types/leaflet</code></pre></div>
   <div class="do"><b class="dl">Do this</b>
   <p>Make two new files in <code>/components/</code>: <code>map-view.tsx</code> and <code>map-view-lazy.tsx</code>. The tabs switch between them.</p>
   <div class="tabs">
-  <div class="code"><div class="file">marketmap/components/map-view.tsx</div><pre><code>'use client';
+  <div class="code"><div class="file">marketmap/components/map-view.tsx</div><pre><code>'use client'; <span class="cmt">// a map you can drag and zoom needs the browser</span>
 
+<span class="cmt">// Leaflet's own styles. Without them, the map's tiles end up scattered</span>
 import 'leaflet/dist/leaflet.css';
 import Link from 'next/link';
+<span class="cmt">// The four react-leaflet pieces this map uses, explained where they're used</span>
 import { CircleMarker, MapContainer, Popup, TileLayer } from 'react-leaflet';
 
+<span class="cmt">// What the map needs for each market. lat and lng (latitude and longitude)</span>
+<span class="cmt">// are its position on the globe</span>
 export type MapMarket = { slug: string; name: string; lat: number; lng: number };
 
 export default function MapView({ markets }: { markets: MapMarket[] }) {
   return (
+    <span class="cmt">// The map itself. center is where it starts: [latitude, longitude] of</span>
+    <span class="cmt">// Metro Vancouver. zoom={10} shows the whole region; higher numbers are closer.</span>
+    <span class="cmt">// scrollWheelZoom={false} lets the page scroll past without zooming the map.</span>
+    <span class="cmt">// The className gives it a height: a map with no height doesn't show</span>
     &lt;MapContainer center={[49.24, -122.98]} zoom={10} scrollWheelZoom={false} className="h-[70vh] w-full"&gt;
+      <span class="cmt">{/* The map pictures. Leaflet downloads each square tile from this address:</span>
+          <span class="cmt">{z} is the zoom level, {x} and {y} the tile's place on the grid.</span>
+          <span class="cmt">attribution is the credit OpenStreetMap requires in the corner */}</span>
       &lt;TileLayer
         attribution='&amp;copy; &lt;a href="https://www.openstreetmap.org/copyright"&gt;OpenStreetMap&lt;/a&gt; contributors'
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
       /&gt;
+      <span class="cmt">{/* One dot per market, drawn at its position. radius is its size in pixels */}</span>
       {markets.map((m) =&gt; (
         &lt;CircleMarker key={m.slug} center={[m.lat, m.lng]} radius={9}&gt;
+          <span class="cmt">{/* The little box that opens when you click the dot */}</span>
           &lt;Popup&gt;
             &lt;Link href={`/markets/${m.slug}`}&gt;{m.name}&lt;/Link&gt;
           &lt;/Popup&gt;
@@ -1784,12 +1802,16 @@ export default function MapView({ markets }: { markets: MapMarket[] }) {
     &lt;/MapContainer&gt;
   );
 }</code></pre></div>
-  <div class="code"><div class="file">marketmap/components/map-view-lazy.tsx</div><pre><code>'use client';
+  <div class="code"><div class="file">marketmap/components/map-view-lazy.tsx</div><pre><code>'use client'; <span class="cmt">// ssr: false below is only allowed in a Client Component</span>
 
 import dynamic from 'next/dynamic';
 
+<span class="cmt">// dynamic loads map-view.tsx later, in the browser, instead of with the page.</span>
+<span class="cmt">// import('./map-view') written like a function means "fetch this file when asked"</span>
 export const MapViewLazy = dynamic(() =&gt; import('./map-view'), {
+  <span class="cmt">// Skip the server render, where Leaflet would crash looking for window</span>
   ssr: false,
+  <span class="cmt">// What shows until the map arrives: a pale box the same size as the map</span>
   loading: () =&gt; &lt;div className="h-[70vh] w-full animate-pulse bg-leaf-soft" /&gt;,
 });</code></pre></div>
   </div>
@@ -1821,7 +1843,7 @@ export default function MapPage() {
   </details>
   </div>
   <p><b>Why only four fields:</b> props going from a Server Component to a Client Component are written into the page for the browser. View source and search for one of your market names. Anything you pass is public, and extra fields are extra bytes.</p>
-  <p><code>ssr: false</code> is only allowed inside a Client Component, which is why the small <code>map-view-lazy.tsx</code> file exists. <code>CircleMarker</code> avoids Leaflet's default pin images, which break with bundlers.</p>
+  <p><code>ssr: false</code> is only allowed inside a Client Component, which is why the small <code>map-view-lazy.tsx</code> file exists. The dots are <code>CircleMarker</code>s, not Leaflet's usual pins: a pin is an image file, and Leaflet can't find those files once Next.js has bundled the app, so you'd see broken images. A <code>CircleMarker</code> is drawn by Leaflet itself, so it needs no image.</p>
   <div class="dw"><b>Done when</b><ul><li><code>/map</code> shows eight dots; each popup links to its market.</li><li>The page loads with no "window is not defined" error, and the grey placeholder shows briefly first.</li><li>The OpenStreetMap credit shows in the corner (their tile policy requires it).</li></ul></div>
   <details><summary>Stuck?</summary><p>Map tiles scattered in strips? The Leaflet CSS didn't load: check the <code>import 'leaflet/dist/leaflet.css'</code> line. A map with no height shows nothing; the <code>h-[70vh]</code> class gives it one.</p></details>
   <p class="cm">Commit: <code>Add the market map with react-leaflet</code></p>
