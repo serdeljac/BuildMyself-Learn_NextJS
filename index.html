@@ -1179,6 +1179,9 @@ export default function MarketsPage() {
     <p><code>w-30</code> is 120 pixels: Tailwind 4 makes a width for any number, at 4 pixels a step.</p>
   </details>
   </div>
+  <div class="note"><b>A warning about "Largest Contentful Paint"?</b>
+  <p>After you add the thumbnails, the terminal may warn that an image "was detected as the Largest Contentful Paint (LCP)" and suggest <code>loading="eager"</code>. It's a performance tip, not an error, and the page works as it is. <a href="#s3-3">Step 3.3</a> explains what it means and adds the fix, so leave it for now.</p>
+  </div>
   <div class="dw"><b>Done when</b><ul><li>In the Network tab, images come from <code>/_next/image?url=...&amp;w=...</code> as WebP (the Type column), much smaller than your originals.</li><li>On a narrow window the market page asks for a smaller width than on a wide one.</li><li>Every image has <code>alt</code> text that describes it.</li></ul></div>
   <p class="cm">Commit: <code>Add market photos with next/image</code></p>
   <label class="tick"><input type="checkbox" id="c2-4"> Step done</label>
@@ -1406,65 +1409,210 @@ export function SiteHeader() {
 
 <article class="step" id="s3-3">
   <h3><span class="n">3.3</span> Filters that live in the URL</h3>
-  <p>Filter <code>/markets</code> by day and area with <code>?day=6&amp;area=Burnaby</code>. Search parameters belong to the request, so they can't be known at build time. Cache Components asks you to say where the page may wait for them: wrap that part in <code>&lt;Suspense&gt;</code>, and everything outside it stays static. It's the pattern from the market page in step 2.2: the page passes the promise to a child that awaits it inside the boundary.</p>
+  <p>You'll filter <code>/markets</code> by day and area. The filter lives in the URL, like <code>/markets?day=6&amp;area=Burnaby</code>, not in React state. So a filtered list can be bookmarked, shared, refreshed and undone with the back button, with no extra code.</p>
+  <p>You'll build it in four small parts, and the page works after each one:</p>
+  <ol>
+    <li><b>Read the URL</b> and show what arrived.</li>
+    <li><b>Filter by day</b>, typing the URL yourself.</li>
+    <li><b>Filter by area</b> as well.</li>
+    <li><b>Add a form</b> that writes the URL for you.</li>
+  </ol>
+
+  <h4>Part 1: Read the URL</h4>
+  <p>The part of a URL after the <code>?</code> is the <b>search params</b>, also called the query string. It's a list of <code>name=value</code> pairs joined by <code>&amp;</code>. Next.js gives every page a <code>searchParams</code> prop that holds them as an object, so <code>/markets?day=6&amp;area=Burnaby</code> becomes <code>{ day: '6', area: 'Burnaby' }</code>.</p>
+  <p>Two things to know about that prop:</p>
+  <ul>
+    <li><b>It's a Promise.</b> You <code>await</code> it to get the object, like <code>params</code> on the market page in step 2.2.</li>
+    <li><b>It only exists once someone visits.</b> Search params come with each request, so they can't be known at build time. Cache Components asks you to wrap the part of the page that waits for them in <code>&lt;Suspense&gt;</code>. Everything outside it, like the heading, stays static and shows at once. It's the same pattern as step 2.2: the page passes the promise to a child component, which awaits it inside the boundary.</li>
+  </ul>
   <div class="do"><b class="dl">Do this</b>
-  <p>Replace <code>/app/(site)/markets/page.tsx</code> with this. Move the cards you wrote in step 2.1 to where the last comment says:</p>
-  <div class="code"><div class="file">marketmap/app/(site)/markets/page.tsx</div><pre><code>import Form from 'next/form';
+  <p>Replace <code>/app/(site)/markets/page.tsx</code> with this. The cards are the ones from step 2.4; they've only moved into <code>MarketResults</code>.</p>
+  <div class="code"><div class="file">marketmap/app/(site)/markets/page.tsx</div><pre><code><span class="cmt">// Metadata is a TypeScript type from Next.js. It describes what a page</span>
+<span class="cmt">// can put in its &lt;head&gt;: a title, a description and more.</span>
+<span class="cmt">// "import type" brings in only the type, which is removed before the code runs</span>
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
 import { Suspense } from 'react';
 import { DAY_NAMES } from '@/lib/days';
 import { sampleMarkets } from '@/lib/sample-markets';
 
+<span class="cmt">// Next.js looks for an export with exactly this name in a page or layout file,</span>
+<span class="cmt">// and writes it into the page's &lt;head&gt;. It only works in Server Components.</span>
+<span class="cmt">// ": Metadata" makes TypeScript check the object, so a typo like titel is an error.</span>
+<span class="cmt">// title is the text on the browser tab. The layout's template from step 2.5</span>
+<span class="cmt">// turns it into "Markets · MarketMap"</span>
+export const metadata: Metadata = { title: 'Markets' };
+
+<span class="cmt">// What Next.js gives you for the part of the URL after the ?:</span>
+<span class="cmt">// a Promise of an object like { day: '6', area: 'Burnaby' }</span>
 type SearchParams = Promise&lt;Record&lt;string, string | string[] | undefined&gt;&gt;;
 
+<span class="cmt">// The page doesn't wait for anything, so the heading shows at once</span>
 export default function MarketsPage(props: PageProps&lt;'/markets'&gt;) {
   return (
-    &lt;main className="mx-auto max-w-5xl px-4 py-10"&gt;
-      &lt;h1 className="text-3xl font-bold"&gt;Markets&lt;/h1&gt;
-      &lt;Suspense fallback={&lt;p className="mt-6"&gt;Loading markets…&lt;/p&gt;}&gt;
+    &lt;main className="mx-auto w-full max-w-5xl px-4 py-12"&gt;
+      &lt;h1 className="text-4xl font-bold"&gt;Markets&lt;/h1&gt;
+      <span class="cmt">{/* Only this part waits for the URL. The fallback shows until it's ready */}</span>
+      &lt;Suspense fallback={&lt;p className="mt-8"&gt;Loading markets…&lt;/p&gt;}&gt;
         &lt;MarketResults searchParams={props.searchParams} /&gt;
       &lt;/Suspense&gt;
     &lt;/main&gt;
   );
 }
 
+<span class="cmt">// async, because it waits for the search params</span>
 async function MarketResults({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
-  const day = typeof sp.day === 'string' &amp;&amp; /^[0-6]$/.test(sp.day) ? Number(sp.day) : undefined;
-  const area = typeof sp.area === 'string' &amp;&amp; sp.area ? sp.area : undefined;
-
-  const markets = sampleMarkets.filter(
-    (m) =&gt; (day === undefined || m.dayOfWeek === day) &amp;&amp; (!area || m.area === area),
-  );
 
   return (
     &lt;&gt;
-      &lt;Form action="/markets" className="mt-6 flex flex-wrap items-end gap-3"&gt;
-        &lt;label className="grid"&gt;
-          Day
-          &lt;select name="day" defaultValue={day ?? ''} className="rounded border p-2"&gt;
-            &lt;option value=""&gt;Any day&lt;/option&gt;
-            {DAY_NAMES.map((name, i) =&gt; (
-              &lt;option key={name} value={i}&gt;{name}&lt;/option&gt;
-            ))}
-          &lt;/select&gt;
-        &lt;/label&gt;
-        {/* Your turn: the area select */}
-        &lt;button className="rounded bg-leaf px-4 py-2 text-white"&gt;Filter&lt;/button&gt;
-      &lt;/Form&gt;
-      {/* the cards from step 2.1, from `markets` */}
+      <span class="cmt">{/* For now, show what arrived from the URL. Part 4 removes this line */}</span>
+      &lt;p className="mt-4 font-mono text-sm"&gt;{JSON.stringify({ day: sp.day, area: sp.area })}&lt;/p&gt;
+
+      &lt;ul className="mt-8 grid gap-4 sm:grid-cols-2"&gt;
+        <span class="cmt">{/* i is each card's position in the list: 0, 1, 2… */}</span>
+        {sampleMarkets.map((m, i) =&gt; (
+          &lt;li key={m.slug} className="flex gap-4 rounded border p-4"&gt;
+            &lt;Image
+              src={m.photo}
+              alt={`Stalls at ${m.name}`}
+              width={120}
+              height={80}
+              <span class="cmt">// The top row (two cards on a wide screen) is visible straight away,</span>
+              <span class="cmt">// so download those photos at once. The rest wait until they're</span>
+              <span class="cmt">// about to scroll into view, which is what lazy means</span>
+              loading={i &lt; 2 ? 'eager' : 'lazy'}
+              className="h-20 w-30 flex-none rounded object-cover"
+            /&gt;
+            &lt;div&gt;
+              &lt;Link href={`/markets/${m.slug}`} className="text-lg font-semibold text-leaf hover:underline"&gt;
+                {m.name}
+              &lt;/Link&gt;
+              &lt;p className="mt-1 text-sm"&gt;
+                {m.area} · {DAY_NAMES[m.dayOfWeek]}s {m.opensAt} to {m.closesAt}
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
     &lt;/&gt;
   );
 }</code></pre></div>
   </div>
-  <ul>
-    <li><b><code>next/form</code></b> is a normal GET form that Next.js turns into a client-side navigation. It still works with JavaScript off.</li>
-    <li><b>The form sits inside the Suspense part</b> because it needs the current values for <code>defaultValue</code>.</li>
-  </ul>
-  <div class="do"><b class="dl">Your turn</b>
-  <p>The area select, from the distinct areas in the data, and a "No markets match" message.</p>
-  <details class="sol"><summary>Solution</summary>
-    <p>One way to do it. The whole file, with the cards from step 2.4:</p>
-    <div class="code"><div class="file">marketmap/app/(site)/markets/page.tsx</div><pre><code>import type { Metadata } from 'next';
+  <div class="do"><b class="dl">Try it</b>
+  <p>Type each of these after <code>localhost:3000</code> in the address bar, and look at the line under the heading:</p>
+  <ol>
+    <li><code>/markets?day=6&amp;area=Burnaby</code> shows <code>{"day":"6","area":"Burnaby"}</code>.</li>
+    <li><code>/markets?area=Burnaby&amp;area=Surrey</code> shows <code>{"area":["Burnaby","Surrey"]}</code>.</li>
+    <li><code>/markets</code> shows <code>{}</code>.</li>
+  </ol>
+  </div>
+  <p>That's the <code>SearchParams</code> type at work. Each value is one of three things:</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Type</th><th>When</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><code>string</code></td><td>The name appears once</td><td><code>?day=6</code> gives <code>'6'</code></td></tr>
+      <tr><td><code>string[]</code></td><td>The name appears more than once</td><td><code>?area=Burnaby&amp;area=Surrey</code> gives a list</td></tr>
+      <tr><td><code>undefined</code></td><td>The name isn't in the URL</td><td><code>/markets</code> has no <code>day</code></td></tr>
+    </tbody>
+  </table></div>
+  <p>Notice that <code>day</code> is the text <code>'6'</code>, not the number 6: a URL only ever holds text. And <code>Record&lt;string, …&gt;</code> means "an object with any names as keys", because anyone can type any <code>?name=</code> into the address bar.</p>
+  <div class="note"><b>Why the photos have <code>loading</code></b>
+  <p>Without it, the terminal warns that an image "was detected as the Largest Contentful Paint (LCP)". <b>LCP</b> is how long the biggest thing on the screen takes to appear, and browsers use it to judge how fast a page feels. Here the biggest thing is often a thumbnail: filter down to one market and its photo is bigger than the heading. <code>next/image</code> loads photos lazily by default, and for the biggest one on screen that wait slows the page down. <code>loading="eager"</code> downloads it straight away. The warning comes from the browser; in development, Next.js copies browser warnings into the terminal.</p>
+  <p>Only the first two get it, because the top row is always on screen. It isn't <code>preload</code>, which the market page uses: the Next.js docs say not to use <code>preload</code> when the biggest image can change, and here it changes with the filter and the screen size.</p>
+  </div>
+
+  <h4>Part 2: Filter by day</h4>
+  <p>The days in the data are numbers, 0 for Sunday up to 6 for Saturday. The URL gives text, like <code>'6'</code>. To compare the two, turn the market's day into text with <code>String(m.dayOfWeek)</code>, so <code>6</code> becomes <code>'6'</code>.</p>
+  <p>Anyone can type anything into the address bar, so decide what each kind of value means:</p>
+  <div class="scroll"><table>
+    <thead><tr><th>URL</th><th>Means</th><th>Shows</th></tr></thead>
+    <tbody>
+      <tr><td><code>/markets</code> or <code>/markets?day=</code></td><td>No day chosen</td><td>All eight markets</td></tr>
+      <tr><td><code>/markets?day=6</code></td><td>Saturday</td><td>The Saturday markets</td></tr>
+      <tr><td><code>/markets?day=9</code> or <code>?day=banana</code></td><td>A day that doesn't exist</td><td>"No markets match"</td></tr>
+    </tbody>
+  </table></div>
+  <div class="do"><b class="dl">Do this</b>
+  <ol>
+    <li>Under the <code>type SearchParams</code> line, add this function. It works for any search param, so part 3 uses it for the area too:
+      <div class="code"><div class="file">marketmap/app/(site)/markets/page.tsx</div><pre><code><span class="cmt">// Reads one search param. undefined means "nothing chosen": no filter</span>
+function readParam(value: string | string[] | undefined) {
+  <span class="cmt">// Not in the URL, or empty (?day=): nothing chosen</span>
+  if (value === undefined || value === '') return undefined;
+  <span class="cmt">// In the URL twice (?day=1&amp;day=2) gives a list: use the first one</span>
+  if (Array.isArray(value)) return value[0];
+  <span class="cmt">// Otherwise it's the text after the =, like '6' or 'banana'</span>
+  return value;
+}</code></pre></div></li>
+    <li>In <code>MarketResults</code>, under <code>const sp = await searchParams;</code>, add:
+      <div class="code"><div class="file">marketmap/app/(site)/markets/page.tsx</div><pre><code>const day = readParam(sp.day);
+
+<span class="cmt">// filter keeps each market the function returns true for</span>
+const markets = sampleMarkets.filter((m) =&gt; {
+  <span class="cmt">// Keep it if no day was chosen, or if it's on the chosen day.</span>
+  <span class="cmt">// String() turns the market's day into text: 6 becomes '6'</span>
+  return day === undefined || String(m.dayOfWeek) === day;
+});</code></pre></div></li>
+    <li>In the list, change <code>sampleMarkets.map</code> to <code>markets.map</code>, so the cards come from the filtered list.</li>
+    <li>Just above the <code>&lt;ul&gt;</code>, add a message for when nothing matches:
+      <div class="code"><div class="file">marketmap/app/(site)/markets/page.tsx</div><pre><code>{markets.length === 0 &amp;&amp; &lt;p className="mt-8"&gt;No markets match. Try another day or area.&lt;/p&gt;}</code></pre></div></li>
+  </ol>
+  </div>
+  <p><code>.filter</code> goes through the markets one at a time and builds a new list of the ones the function returns <code>true</code> for. <code>sampleMarkets</code> itself doesn't change. <code>||</code> means "or": with no day chosen, the left side is <code>true</code>, so every market is kept. With a day chosen, only markets on that day pass the right side.</p>
+  <p>A day that doesn't exist, like <code>'9'</code>, never equals any market's day, so the list comes out empty and the message shows. In the message, <code>&amp;&amp;</code> is a shortcut: React shows the <code>&lt;p&gt;</code> only when the left side is <code>true</code>.</p>
+  <div class="do"><b class="dl">Try it</b>
+  <ol>
+    <li><code>/markets?day=6</code> shows the four Saturday markets.</li>
+    <li><code>/markets?day=0</code> shows the three Sunday markets.</li>
+    <li><code>/markets?day=9</code> shows "No markets match": there's no day 9. Sunday is 0, so the days run from 0 to 6.</li>
+    <li><code>/markets?day=banana</code> shows "No markets match" too.</li>
+    <li><code>/markets?day=</code> shows all eight: empty means no day chosen. The form in part 4 sends this for "Any day".</li>
+  </ol>
+  </div>
+
+  <h4>Part 3: Filter by area too</h4>
+  <p>Area needs no new function: <code>readParam</code> works for it too. There's nothing to convert either, because the area in the data is already text. And an area that doesn't exist matches nothing, just like a day that doesn't exist.</p>
+  <div class="do"><b class="dl">Do this</b>
+  <p>In <code>MarketResults</code>, replace the <code>const day</code> line and the whole <code>const markets</code> part with:</p>
+  <div class="code"><div class="file">marketmap/app/(site)/markets/page.tsx</div><pre><code>const day = readParam(sp.day);
+const area = readParam(sp.area);
+
+const markets = sampleMarkets.filter((m) =&gt; {
+  const dayMatches = day === undefined || String(m.dayOfWeek) === day;
+  const areaMatches = area === undefined || m.area === area;
+  <span class="cmt">// Keep it only if both match</span>
+  return dayMatches &amp;&amp; areaMatches;
+});</code></pre></div>
+  </div>
+  <p>Each check reads like the day filter in part 2: "nothing chosen, or it matches". <code>&amp;&amp;</code> means "and", so a market stays only when both checks pass.</p>
+  <div class="do"><b class="dl">Try it</b>
+  <ol>
+    <li><code>/markets?day=6&amp;area=Burnaby</code> shows only Metrotown.</li>
+    <li><code>/markets?day=0&amp;area=Burnaby</code> shows "No markets match": Burnaby's market is on Saturday.</li>
+    <li><code>/markets?area=Banana</code> shows "No markets match": there's no area called Banana.</li>
+    <li><code>/markets?area=burnaby</code> shows "No markets match" as well: <code>'burnaby'</code> and <code>'Burnaby'</code> are different text. The form in part 4 always sends the exact spelling.</li>
+  </ol>
+  </div>
+
+  <h4>Part 4: A form that writes the URL</h4>
+  <p>Nobody wants to type <code>?day=6</code> by hand. A form can write it for you, and plain HTML already knows how. Take this form:</p>
+  <div class="code"><pre><code>&lt;form action="/markets"&gt;
+  &lt;select name="day"&gt;
+    &lt;option value="6"&gt;Saturday&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;button type="submit"&gt;Filter&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+  <p>When you click Filter, the browser takes each field's <code>name</code> and chosen <code>value</code>, writes them after a <code>?</code>, and opens that URL: <code>/markets?day=6</code>. Every browser does this, with no JavaScript.</p>
+  <p><b><code>&lt;Form&gt;</code> from <code>next/form</code></b> is that same form with one upgrade. Once the page's JavaScript has loaded, Next.js handles the click itself, the way <code>&lt;Link&gt;</code> handles a link: it fetches only the new results and swaps them in, so the header doesn't reload and the page doesn't flash. With JavaScript off, it falls back to what the browser does, so filtering still works.</p>
+  <p>Your file doesn't need <code>'use client'</code> for this. <code>Form</code> is already a Client Component inside Next.js, and you're only using it, like <code>Link</code>.</p>
+  <div class="do"><b class="dl">Do this</b>
+  <p>Replace <code>/app/(site)/markets/page.tsx</code> with the finished version. Compared with part 3, it imports <code>Form</code>, adds <code>AREAS</code>, adds the form, and deletes the line that showed the URL:</p>
+  <div class="code"><div class="file">marketmap/app/(site)/markets/page.tsx</div><pre><code><span class="cmt">// Metadata is a TypeScript type from Next.js. It describes what a page</span>
+<span class="cmt">// can put in its &lt;head&gt;: a title, a description and more.</span>
+<span class="cmt">// "import type" brings in only the type, which is removed before the code runs</span>
+import type { Metadata } from 'next';
 import Form from 'next/form';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -1472,39 +1620,61 @@ import { Suspense } from 'react';
 import { DAY_NAMES } from '@/lib/days';
 import { sampleMarkets } from '@/lib/sample-markets';
 
+<span class="cmt">// Next.js looks for an export with exactly this name in a page or layout file,</span>
+<span class="cmt">// and writes it into the page's &lt;head&gt;. It only works in Server Components.</span>
+<span class="cmt">// ": Metadata" makes TypeScript check the object, so a typo like titel is an error.</span>
+<span class="cmt">// title is the text on the browser tab. The layout's template from step 2.5</span>
+<span class="cmt">// turns it into "Markets · MarketMap"</span>
 export const metadata: Metadata = { title: 'Markets' };
 
+<span class="cmt">// What Next.js gives you for the part of the URL after the ?:</span>
+<span class="cmt">// a Promise of an object like { day: '6', area: 'Burnaby' }</span>
 type SearchParams = Promise&lt;Record&lt;string, string | string[] | undefined&gt;&gt;;
 
 <span class="cmt">// Each area once (a Set drops repeats), sorted A to Z</span>
 const AREAS = [...new Set(sampleMarkets.map((m) =&gt; m.area))].sort();
 
+<span class="cmt">// Reads one search param. undefined means "nothing chosen": no filter</span>
+function readParam(value: string | string[] | undefined) {
+  if (value === undefined || value === '') return undefined;
+  if (Array.isArray(value)) return value[0];
+  return value;
+}
+
+<span class="cmt">// The page doesn't wait for anything, so the heading shows at once</span>
 export default function MarketsPage(props: PageProps&lt;'/markets'&gt;) {
   return (
-    &lt;main className="mx-auto max-w-5xl px-4 py-10"&gt;
-      &lt;h1 className="text-3xl font-bold"&gt;Markets&lt;/h1&gt;
-      &lt;Suspense fallback={&lt;p className="mt-6"&gt;Loading markets…&lt;/p&gt;}&gt;
+    &lt;main className="mx-auto w-full max-w-5xl px-4 py-12"&gt;
+      &lt;h1 className="text-4xl font-bold"&gt;Markets&lt;/h1&gt;
+      <span class="cmt">{/* Only this part waits for the URL. The fallback shows until it's ready */}</span>
+      &lt;Suspense fallback={&lt;p className="mt-8"&gt;Loading markets…&lt;/p&gt;}&gt;
         &lt;MarketResults searchParams={props.searchParams} /&gt;
       &lt;/Suspense&gt;
     &lt;/main&gt;
   );
 }
 
+<span class="cmt">// async, because it waits for the search params</span>
 async function MarketResults({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
-  const day = typeof sp.day === 'string' &amp;&amp; /^[0-6]$/.test(sp.day) ? Number(sp.day) : undefined;
-  const area = typeof sp.area === 'string' &amp;&amp; sp.area ? sp.area : undefined;
+  const day = readParam(sp.day);
+  const area = readParam(sp.area);
 
-  const markets = sampleMarkets.filter(
-    (m) =&gt; (day === undefined || m.dayOfWeek === day) &amp;&amp; (!area || m.area === area),
-  );
+  const markets = sampleMarkets.filter((m) =&gt; {
+    const dayMatches = day === undefined || String(m.dayOfWeek) === day;
+    const areaMatches = area === undefined || m.area === area;
+    return dayMatches &amp;&amp; areaMatches;
+  });
 
   return (
     &lt;&gt;
+      <span class="cmt">{/* Clicking Filter opens /markets?day=…&amp;area=… with the chosen values */}</span>
       &lt;Form action="/markets" className="mt-6 flex flex-wrap items-end gap-3"&gt;
         &lt;label className="grid"&gt;
           Day
+          <span class="cmt">{/* name="day" becomes day= in the URL. defaultValue keeps the current choice */}</span>
           &lt;select name="day" defaultValue={day ?? ''} className="rounded border p-2"&gt;
+            <span class="cmt">{/* value="" gives ?day=, which readParam treats as nothing chosen */}</span>
             &lt;option value=""&gt;Any day&lt;/option&gt;
             {DAY_NAMES.map((name, i) =&gt; (
               &lt;option key={name} value={i}&gt;{name}&lt;/option&gt;
@@ -1513,7 +1683,6 @@ async function MarketResults({ searchParams }: { searchParams: SearchParams }) {
         &lt;/label&gt;
         &lt;label className="grid"&gt;
           Area
-          <span class="cmt">{/* Same pattern as the day: '' means any, and the current value stays selected */}</span>
           &lt;select name="area" defaultValue={area ?? ''} className="rounded border p-2"&gt;
             &lt;option value=""&gt;Any area&lt;/option&gt;
             {AREAS.map((a) =&gt; (
@@ -1521,43 +1690,60 @@ async function MarketResults({ searchParams }: { searchParams: SearchParams }) {
             ))}
           &lt;/select&gt;
         &lt;/label&gt;
-        &lt;button className="rounded bg-leaf px-4 py-2 text-white"&gt;Filter&lt;/button&gt;
+        &lt;button type="submit" className="rounded bg-leaf px-4 py-2 text-white"&gt;Filter&lt;/button&gt;
       &lt;/Form&gt;
 
-      {markets.length === 0 ? (
-        &lt;p className="mt-8"&gt;No markets match. Try another day or area.&lt;/p&gt;
-      ) : (
-        &lt;ul className="mt-8 grid gap-4 sm:grid-cols-2"&gt;
-          {markets.map((m) =&gt; (
-            &lt;li key={m.slug} className="flex gap-4 rounded border p-4"&gt;
-              &lt;Image
-                src={m.photo}
-                alt={`Stalls at ${m.name}`}
-                width={120}
-                height={80}
-                className="h-20 w-30 flex-none rounded object-cover"
-              /&gt;
-              &lt;div&gt;
-                &lt;Link href={`/markets/${m.slug}`} className="text-lg font-semibold text-leaf hover:underline"&gt;
-                  {m.name}
-                &lt;/Link&gt;
-                &lt;p className="mt-1 text-sm"&gt;
-                  {m.area} · {DAY_NAMES[m.dayOfWeek]}s {m.opensAt} to {m.closesAt}
-                &lt;/p&gt;
-              &lt;/div&gt;
-            &lt;/li&gt;
-          ))}
-        &lt;/ul&gt;
-      )}
+      {markets.length === 0 &amp;&amp; &lt;p className="mt-8"&gt;No markets match. Try another day or area.&lt;/p&gt;}
+
+      &lt;ul className="mt-8 grid gap-4 sm:grid-cols-2"&gt;
+        <span class="cmt">{/* i is each card's position in the list: 0, 1, 2… */}</span>
+        {markets.map((m, i) =&gt; (
+          &lt;li key={m.slug} className="flex gap-4 rounded border p-4"&gt;
+            &lt;Image
+              src={m.photo}
+              alt={`Stalls at ${m.name}`}
+              width={120}
+              height={80}
+              <span class="cmt">// The top row (two cards on a wide screen) is visible straight away,</span>
+              <span class="cmt">// so download those photos at once. The rest wait until they're</span>
+              <span class="cmt">// about to scroll into view, which is what lazy means</span>
+              loading={i &lt; 2 ? 'eager' : 'lazy'}
+              className="h-20 w-30 flex-none rounded object-cover"
+            /&gt;
+            &lt;div&gt;
+              &lt;Link href={`/markets/${m.slug}`} className="text-lg font-semibold text-leaf hover:underline"&gt;
+                {m.name}
+              &lt;/Link&gt;
+              &lt;p className="mt-1 text-sm"&gt;
+                {m.area} · {DAY_NAMES[m.dayOfWeek]}s {m.opensAt} to {m.closesAt}
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
     &lt;/&gt;
   );
 }</code></pre></div>
-    <p><code>AREAS</code> is worked out once, when the file loads, not on every request. In phase 4 the areas come from the database instead.</p>
-  </details>
   </div>
+  <ul>
+    <li><b><code>name="day"</code></b> on the select becomes <code>day=</code> in the URL. Each option's <code>value</code> is what goes after the <code>=</code>.</li>
+    <li><b>"Any day" has <code>value=""</code></b>, so choosing it gives <code>?day=</code>, which is empty. That's why <code>readParam</code> treats <code>''</code> as "nothing chosen" and shows every market.</li>
+    <li><b><code>defaultValue</code></b> makes each select start on the current filter. Filter by Saturday, and the page comes back with "Saturday" still chosen.</li>
+    <li><b>The form sits inside <code>MarketResults</code></b>, in the Suspense part, because <code>defaultValue</code> needs the values from the URL.</li>
+    <li><b><code>AREAS</code></b> lists each area once: a <code>Set</code> drops repeats, and <code>.sort()</code> puts them A to Z. It's worked out once, when the file loads, not on every visit. In phase 4 the areas come from the database instead.</li>
+    <li><b>A space in an area</b>, like "New Westminster", shows as <code>New+Westminster</code> in the URL. The browser encodes it and Next.js turns it back, so <code>sp.area</code> is <code>'New Westminster'</code>.</li>
+  </ul>
+  <h4>What happens when you click Filter</h4>
+  <ol>
+    <li>The browser builds the URL from the form: <code>/markets?day=6&amp;area=Burnaby</code>.</li>
+    <li><code>Form</code> asks the server for that URL, and the address bar changes to it.</li>
+    <li>On the server, <code>MarketResults</code> runs with <code>sp</code> set to <code>{ day: '6', area: 'Burnaby' }</code>. It reads both values, filters the markets and builds the new list.</li>
+    <li>The browser swaps in the new results. The heading and the site header stay as they are.</li>
+  </ol>
+  <p>The URL is the only place the filter is kept. Refresh, and the server reads it again. Press back, and the previous URL gives the previous list.</p>
   <div class="from"><b>Coming from RouteDesk</b>There, filters lived in React state and TanStack Query refetched from the API. Here the URL is the state and the server renders the result. Back, forward, refresh and sharing the link all work with no extra code.</div>
-  <div class="dw"><b>Done when</b><ul><li>Filtering changes the URL, and the back button undoes a filter.</li><li>Pasting <code>/markets?day=0</code> into a new tab shows only Sunday markets, with "Sunday" selected.</li><li>With JavaScript disabled (DevTools, Ctrl+Shift+P, "Disable JavaScript"), filtering still works.</li></ul></div>
-  <details><summary>Stuck?</summary><p>Remove the <code>&lt;Suspense&gt;</code> to see what Cache Components does: the dev overlay reports that the route is blocked by data from the request, and offers the fix you just wrote. Read it, then put the boundary back.</p></details>
+  <div class="dw"><b>Done when</b><ul><li>Typing <code>/markets?day=6</code> into the address bar shows only the four Saturday markets.</li><li><code>/markets?day=9</code> and <code>/markets?area=Banana</code> show "No markets match".</li><li>Filtering with the form changes the URL, and the back button undoes a filter.</li><li>Pasting <code>/markets?day=0</code> into a new tab shows only Sunday markets, with "Sunday" selected.</li><li>With JavaScript disabled (DevTools, Ctrl+Shift+P, "Disable JavaScript"), filtering still works: the whole page reloads instead.</li><li>You can say what happens between clicking Filter and seeing the new list.</li></ul></div>
+  <details><summary>Stuck?</summary><p>"Any day" shows "No markets match"? The form sends an empty value, <code>?day=</code>, and your <code>readParam</code> isn't treating <code>''</code> as nothing chosen. Check its first <code>if</code>.</p><p>No day ever matches, even <code>?day=6</code>? Check for <code>String(m.dayOfWeek)</code>. Without <code>String()</code>, the number <code>6</code> is compared with the text <code>'6'</code>, and <code>===</code> says they're different. VS Code underlines that comparison in red too.</p><p>Curious what the <code>&lt;Suspense&gt;</code> is for? Remove it: the dev overlay reports that the route is blocked by data from the request, and offers the fix you just wrote. Read it, then put the boundary back.</p></details>
   <p class="cm">Commit: <code>Filter markets by day and area through the URL</code></p>
   <label class="tick"><input type="checkbox" id="c3-3"> Step done</label>
 </article>
